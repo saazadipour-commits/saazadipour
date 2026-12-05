@@ -1,498 +1,375 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Laboratory Culture Media | Azadipour</title>
+  <meta name="description" content="Azadipour supplies a broad range of prepared culture media, including standard petri dishes, multi-compartment plates, and tube formats for clinical microbiology.">
+  <meta name="keywords" content="culture media, blood agar, macconkey agar, XLD agar, clinical microbiology, IVD, laboratory media, Azadipour Medical">
+  <meta name="theme-color" content="#08090b">
+  <link rel="canonical" href="https://azadipourmedical.com/medical-laboratory-culture-media">
+  <link rel="icon" type="image/png" href="assets/logo-transparent.png">
 
-    <!-- SEO -->
-    <title>Medical Laboratory Culture Media | Azadipour Medical</title>
-    <meta name="description" content="High-quality prepared culture media for clinical microbiology, hospitals, and research laboratories. Blood Agar, MacConkey, XLD, and more. Competitive pricing and full technical support from Azadipour Medical.">
-    <meta name="keywords" content="culture media, blood agar, macconkey agar, XLD agar, clinical microbiology, IVD, laboratory media, Azadipour Medical">
-    <link rel="canonical" href="https://azadipourmedical.com/medical-laboratory-culture-media">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 
-    <!-- Schema.org for MedicalDevice -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["Product", "MedicalDevice"],
-      "name": "Prepared Culture Media for Clinical Microbiology",
-      "description": "A comprehensive range of prepared culture media including standard plates and multi-compartment formats for diagnostic and research applications.",
-      "category": "In Vitro Diagnostic (IVD) Reagents",
-      "brand": {
-        "@type": "Brand",
-        "name": "Azadipour Medical"
-      },
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "IRR",
-        "availability": "https://schema.org/InStock",
-        "seller": {
-          "@type": "Organization",
-          "name": "Azadipour Medical"
-        }
-      }
+  <!-- Custom Styles specifically for the Lab Products Page (Matching Dark Luxury Theme) -->
+  <style>
+    /* Page Hero matching your Inner-Hero */
+    .lab-hero {
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      padding: 85px 24px;
+      overflow: hidden;
+      background: linear-gradient(120deg, #050607, #0d1115);
+      border-bottom: 1px solid var(--border);
     }
-    </script>
+    .lab-hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(var(--container), 100%);
+      margin: auto;
+    }
+    .lab-hero h1 {
+      max-width: 850px;
+      margin-bottom: 20px;
+      font-size: clamp(40px, 6vw, 65px);
+      color: var(--text);
+    }
+    .lab-hero h1 span { color: var(--silver); display: block; }
+    .lab-hero p {
+      max-width: 650px;
+      font-size: 15px;
+      color: var(--text-soft);
+    }
 
-    <style>
-        /* ============ GLOBAL ============ */
-        :root {
-            --navy: #0B2545;
-            --teal: #0E7C7B;
-            --gold: #C9A227;
-            --bg: #F7F9FC;
-            --text: #2C3E50;
-            --muted: #6C757D;
-            --border: #E2E8F0;
-            --radius: 16px;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-        }
+    /* Custom Table Styles for Dark Theme */
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 40px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg-card);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+    
+    .product-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 700px;
+    }
+    
+    .product-table th {
+      background: #090c0f;
+      color: var(--silver);
+      padding: 18px 24px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    
+    .product-table td {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    
+    .product-table tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+      color: #fff;
+    }
+    
+    .product-code {
+      font-family: monospace;
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    /* Category Cards matching your Technology Cards */
+    .lab-category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    
+    .lab-category-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    
+    .lab-category-card:hover {
+      border-color: var(--silver-dark);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    }
+    
+    .lab-category-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--text);
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+    
+    .lab-category-card p {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 15px;
+    }
+    
+    .lab-category-card ul {
+      font-size: 12px;
+      color: var(--silver-dark);
+      font-family: monospace;
+      line-height: 1.8;
+    }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            direction: ltr;
-        }
+    /* Features / Benefits Grid */
+    .lab-benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+    
+    .lab-benefit-item {
+      padding: 25px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-align: center;
+    }
+    
+    .lab-benefit-item h4 {
+      color: var(--gold);
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .lab-benefit-item p {
+      color: var(--text-soft);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+    }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* ============ HEADER ============ */
-        .page-header {
-            background: var(--navy);
-            color: #fff;
-            padding: 60px 0 50px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .page-header::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, var(--teal), var(--gold));
-        }
-
-        .page-header h1 {
-            font-size: clamp(1.8rem, 4vw, 2.8rem);
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            margin-bottom: 12px;
-        }
-
-        .page-header p {
-            font-size: 1.1rem;
-            color: #CBD5E1;
-            max-width: 750px;
-            margin: 0 auto 24px;
-        }
-
-        .badge-row {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 8px 18px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--gold);
-        }
-
-        /* ============ INTRO ============ */
-        .intro {
-            text-align: center;
-            padding: 50px 0 20px;
-        }
-
-        .intro h2 {
-            font-size: 1.6rem;
-            color: var(--navy);
-            margin-bottom: 16px;
-            display: inline-block;
-            border-bottom: 3px solid var(--teal);
-            padding-bottom: 6px;
-        }
-
-        .intro p {
-            max-width: 800px;
-            margin: 0 auto;
-            color: var(--muted);
-            font-size: 1.05rem;
-        }
-
-        /* ============ CATEGORY GRID ============ */
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            padding: 30px 0 40px;
-        }
-
-        .category-card {
-            background: #fff;
-            border-radius: var(--radius);
-            padding: 24px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .category-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--teal);
-        }
-
-        .category-card h3 {
-            font-size: 1.1rem;
-            color: var(--navy);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .category-card h3 span {
-            background: var(--teal);
-            color: #fff;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            flex-shrink: 0;
-        }
-
-        .category-card p {
-            font-size: 0.9rem;
-            color: var(--muted);
-            margin-bottom: 14px;
-        }
-
-        .sample-list {
-            background: #EEF2F7;
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-family: 'SF Mono', 'Courier New', monospace;
-            font-size: 0.82rem;
-            color: var(--navy);
-            direction: ltr;
-            text-align: left;
-            line-height: 1.5;
-        }
-
-        /* ============ TABLE ============ */
-        .table-wrap {
-            background: #fff;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow-x: auto;
-            margin-bottom: 40px;
-        }
-
-        .product-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 600px;
-        }
-
-        .product-table thead {
-            background: var(--navy);
-            color: #fff;
-        }
-
-        .product-table th {
-            padding: 14px 20px;
-            text-align: left;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .product-table td {
-            padding: 13px 20px;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.92rem;
-        }
-
-        .product-table tbody tr:nth-child(even) {
-            background: #FAFCFE;
-        }
-
-        .product-table tbody tr:hover {
-            background: #F0F7F7;
-        }
-
-        .code {
-            font-family: 'SF Mono', 'Courier New', monospace;
-            font-weight: 600;
-            color: var(--teal);
-            direction: ltr;
-            letter-spacing: 0.3px;
-        }
-
-        .table-note {
-            font-size: 0.82rem;
-            color: var(--muted);
-            margin-top: 10px;
-            text-align: left;
-        }
-
-        /* ============ BENEFITS ============ */
-        .benefits {
-            background: #fff;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            padding: 40px;
-            margin-bottom: 40px;
-        }
-
-        .benefits h2 {
-            text-align: center;
-            color: var(--navy);
-            font-size: 1.6rem;
-            margin-bottom: 28px;
-        }
-
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 24px;
-        }
-
-        .benefit {
-            text-align: center;
-        }
-
-        .benefit .icon {
-            font-size: 2rem;
-            margin-bottom: 10px;
-            color: var(--gold);
-        }
-
-        .benefit h4 {
-            font-size: 1rem;
-            color: var(--navy);
-            margin-bottom: 6px;
-        }
-
-        .benefit p {
-            font-size: 0.88rem;
-            color: var(--muted);
-        }
-
-        /* ============ CTA ============ */
-        .cta {
-            background: linear-gradient(135deg, var(--navy), #1A3A5C);
-            border-radius: var(--radius);
-            padding: 48px 32px;
-            text-align: center;
-            color: #fff;
-            margin-bottom: 40px;
-        }
-
-        .cta h2 {
-            font-size: 1.6rem;
-            margin-bottom: 12px;
-            color: var(--gold);
-        }
-
-        .cta p {
-            color: #CBD5E1;
-            margin-bottom: 24px;
-            font-size: 1rem;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            background: var(--gold);
-            color: var(--navy);
-            padding: 14px 44px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: background 0.25s ease;
-        }
-
-        .cta-btn:hover {
-            background: #B08D1E;
-        }
-
-        /* ============ RESPONSIVE ============ */
-        @media (max-width: 768px) {
-            .page-header {
-                padding: 40px 0 36px;
-            }
-            .category-grid {
-                grid-template-columns: 1fr;
-            }
-            .benefits {
-                padding: 24px;
-            }
-            .product-table th,
-            .product-table td {
-                padding: 10px 12px;
-                font-size: 0.82rem;
-            }
-            .cta {
-                padding: 32px 20px;
-            }
-        }
-    </style>
+    /* Responsive */
+    @media (max-width: 1050px) {
+      .lab-category-grid { grid-template-columns: repeat(2, 1fr); }
+      .lab-benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 650px) {
+      .lab-category-grid { grid-template-columns: 1fr; }
+      .lab-benefits-grid { grid-template-columns: 1fr; }
+      .lab-hero { padding: 60px 20px; min-height: 300px; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- ======== HEADER ======== -->
-    <header class="page-header">
-        <div class="container">
-            <h1>Medical Laboratory Culture Media</h1>
-            <p>Prepared plates and tube media for clinical microbiology, hospitals, and research laboratories.</p>
-            <div class="badge-row">
-                <span class="badge">✔ Clinical Standards</span>
-                <span class="badge">✔ Competitive Pricing</span>
-                <span class="badge">✔ Full Support</span>
-            </div>
+  <!-- EXACT HEADER FROM YOUR INDEX.HTML -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Azadipour Home">
+        <img src="assets/logo-transparent.png" alt="Azadipour">
+        <span>AZADIPOUR</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <div class="nav-dropdown">
+          <a href="medical.html" class="nav-dropdown-toggle active">Medical Technology ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="robotic.html">Robotic Surgery</a>
+            <a href="cardiac.html">Cardiovascular</a>
+            <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+          </div>
         </div>
-    </header>
+        <a href="partners.html">Global Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="media.html">Media</a>
+        <a href="investors.html">Investors</a>
+        <a href="contact.html" class="nav-contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- ======== INTRO ======== -->
-    <main class="container">
-        <section class="intro">
-            <h2>Precision Solutions for Microbiology</h2>
-            <p>
-                <strong>Azadipour Medical</strong> supplies a broad range of prepared culture media, including standard petri dishes, multi-compartment plates, and tube formats. 
-                All products are designed to reduce preparation time, ensure reproducibility, and support accurate diagnostic results. 
-                <strong>Competitive pricing and full technical support are guaranteed.</strong>
-            </p>
-        </section>
+  <main>
+    <!-- INNER HERO SECTION -->
+    <section class="lab-hero">
+      <div class="lab-hero-content">
+        <div class="section-label">MEDICAL TECHNOLOGY — LABORATORY PRODUCTS</div>
+        <h1>Medical Laboratory <span>Culture Media.</span></h1>
+        <p>Prepared plates and tube media for clinical microbiology, hospitals, and research laboratories. Supplied by Azadipour with competitive pricing and full technical support.</p>
+      </div>
+    </section>
 
-        <!-- ======== CATEGORIES ======== -->
-        <section>
-            <div class="category-grid">
-                <div class="category-card">
-                    <h3><span>1</span> General &amp; Base Media</h3>
-                    <p>For the cultivation and maintenance of a wide range of microorganisms.</p>
-                    <div class="sample-list">Nutrient Agar<br>Trypticasein Soy Agar</div>
-                </div>
-                <div class="category-card">
-                    <h3><span>2</span> Selective &amp; Differential Media</h3>
-                    <p>For the isolation and identification of specific pathogens from clinical specimens.</p>
-                    <div class="sample-list">MacConkey Agar<br>XLD Agar<br>SS Agar</div>
-                </div>
-                <div class="category-card">
-                    <h3><span>3</span> Blood-Enriched &amp; Specialized Media</h3>
-                    <p>For fastidious organisms and antimicrobial susceptibility testing.</p>
-                    <div class="sample-list">Blood Agar<br>Chocolate Agar<br>Muller Hinton Agar</div>
-                </div>
-                <div class="category-card">
-                    <h3><span>4</span> Mycology &amp; Industrial Media</h3>
-                    <p>For fungal isolation, quality control, and environmental monitoring.</p>
-                    <div class="sample-list">Sabouraud Dextrose Agar<br>Potato Dextrose Agar</div>
-                </div>
+    <!-- MAIN CONTENT -->
+    <section class="section">
+      <div class="container">
+        
+        <!-- CATEGORIES -->
+        <div class="section-label">01 — PRODUCT CATEGORIES</div>
+        <div class="section-heading">
+          <h2>Precision Solutions for <span>Microbiology.</span></h2>
+          <p>A broad range of prepared culture media, including standard petri dishes, multi-compartment plates, and tube formats. Designed to reduce preparation time and ensure reproducibility.</p>
+        </div>
+
+        <div class="lab-category-grid">
+          <div class="lab-category-card">
+            <h3>General & Base Media</h3>
+            <p>For the cultivation and maintenance of a wide range of microorganisms.</p>
+            <ul>
+              <li>• Nutrient Agar</li>
+              <li>• Trypticasein Soy Agar</li>
+            </ul>
+          </div>
+          <div class="lab-category-card">
+            <h3>Selective & Differential</h3>
+            <p>For the isolation and identification of specific pathogens from clinical specimens.</p>
+            <ul>
+              <li>• MacConkey Agar</li>
+              <li>• XLD Agar</li>
+              <li>• SS Agar</li>
+            </ul>
+          </div>
+          <div class="lab-category-card">
+            <h3>Blood & Specialized</h3>
+            <p>For fastidious organisms and antimicrobial susceptibility testing.</p>
+            <ul>
+              <li>• Blood Agar</li>
+              <li>• Chocolate Agar</li>
+              <li>• Muller Hinton</li>
+            </ul>
+          </div>
+          <div class="lab-category-card">
+            <h3>Mycology & Industrial</h3>
+            <p>For fungal isolation, quality control, and environmental monitoring.</p>
+            <ul>
+              <li>• Sabouraud Dextrose</li>
+              <li>• Potato Dextrose</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PRODUCT TABLE -->
+        <div style="margin-top: 80px;">
+          <div class="section-label">02 — PRODUCT CODES</div>
+          <div class="section-heading">
+            <h2>Selected <span>Plate Formats.</span></h2>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="product-table">
+              <thead>
+                <tr>
+                  <th>Product Code</th>
+                  <th>Product Name</th>
+                  <th>Size / Format</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="product-code">8007877662963308-10</td><td>Blood Agar</td><td>10 cm</td></tr>
+                <tr><td class="product-code">6060502291779757-10</td><td>Chocolate Agar</td><td>10 cm</td></tr>
+                <tr><td class="product-code">5150421812600507-10</td><td>MacConkey Agar</td><td>10 cm</td></tr>
+                <tr><td class="product-code">3650640097752918-10</td><td>Eosin Methylene Blue Agar (EMB)</td><td>10 cm</td></tr>
+                <tr><td class="product-code">1665420094906882-10</td><td>Mannitol Salt Agar (MSA)</td><td>10 cm</td></tr>
+                <tr><td class="product-code">1195809525679567-8</td><td>Xylose Lysine Deoxycholate (XLD) Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">7904650918084650-8</td><td>Salmonella Shigella (SS) Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">6688497817828942-8</td><td>TCBS Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">0000000000000106-8</td><td>Hektoen Enteric Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">2450514676090720-8</td><td>Nutrient Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">9926436471145944-10</td><td>Trypticasein Soy Agar</td><td>10 cm</td></tr>
+                <tr><td class="product-code">8292623842562108-12</td><td>Muller Hinton Agar</td><td>12 cm</td></tr>
+                <tr><td class="product-code">8670342739265541-12</td><td>Muller Hinton Agar + 5% Sheep Blood</td><td>12 cm</td></tr>
+                <tr><td class="product-code">6052408182393231-8</td><td>Sabouraud Dextrose Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">6052408182393233-8-2ch</td><td>Sabouraud with Chloramphenicol Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">0000000000000183-8</td><td>Potato Dextrose Agar (PDA)</td><td>8 cm</td></tr>
+                <tr><td class="product-code">5589685941084412-8</td><td>Brain Heart Infusion Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">0000000000000033-8</td><td>Brucella Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">0000000000000043-8</td><td>Cetrimide Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">1568294577957324-8</td><td>Baird Parker Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">3088436482901008-6</td><td>Bile Esculin Agar</td><td>6 cm</td></tr>
+                <tr><td class="product-code">1087578736384177-8</td><td>DNAse Test Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">0000000000000136-8</td><td>Lactobacillus MRS Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">0000000000000181-8</td><td>Plate Count Agar</td><td>8 cm</td></tr>
+                <tr><td class="product-code">0000000000000041-8</td><td>Candida Chromogenic Agar</td><td>8 cm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 11px; color: var(--silver-dark); margin-top: 15px; text-align: left;">* Additional tube formats and multi-compartment plates are available upon request.</p>
+        </div>
+
+        <!-- BENEFITS -->
+        <div style="margin-top: 80px;">
+          <div class="section-label">03 — WHY CHOOSE AZADIPOUR</div>
+          <div class="section-heading">
+            <h2>Reliability & <span>Technical Support.</span></h2>
+          </div>
+          
+          <div class="lab-benefits-grid">
+            <div class="lab-benefit-item">
+              <h4>Competitive Pricing</h4>
+              <p>Suitable for hospitals, clinics, and diagnostic laboratories of all sizes.</p>
             </div>
-        </section>
-
-        <!-- ======== PRODUCT TABLE ======== -->
-        <section>
-            <div class="table-wrap">
-                <table class="product-table">
-                    <thead>
-                        <tr>
-                            <th>Product Code</th>
-                            <th>Product Name</th>
-                            <th>Size / Format</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td class="code">8007877662963308-10</td><td>Blood Agar</td><td>10 cm</td></tr>
-                        <tr><td class="code">6060502291779757-10</td><td>Chocolate Agar</td><td>10 cm</td></tr>
-                        <tr><td class="code">5150421812600507-10</td><td>MacConkey Agar</td><td>10 cm</td></tr>
-                        <tr><td class="code">3650640097752918-10</td><td>Eosin Methylene Blue Agar (EMB)</td><td>10 cm</td></tr>
-                        <tr><td class="code">1665420094906882-10</td><td>Mannitol Salt Agar (MSA)</td><td>10 cm</td></tr>
-                        <tr><td class="code">1195809525679567-8</td><td>Xylose Lysine Deoxycholate (XLD) Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">7904650918084650-8</td><td>Salmonella Shigella (SS) Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">6688497817828942-8</td><td>TCBS Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">0000000000000106-8</td><td>Hektoen Enteric Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">2450514676090720-8</td><td>Nutrient Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">9926436471145944-10</td><td>Trypticasein Soy Agar</td><td>10 cm</td></tr>
-                        <tr><td class="code">8292623842562108-12</td><td>Muller Hinton Agar</td><td>12 cm</td></tr>
-                        <tr><td class="code">8670342739265541-12</td><td>Muller Hinton Agar + 5% Sheep Blood</td><td>12 cm</td></tr>
-                        <tr><td class="code">6052408182393231-8</td><td>Sabouraud Dextrose Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">6052408182393233-8-2ch</td><td>Sabouraud with Chloramphenicol Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">0000000000000183-8</td><td>Potato Dextrose Agar (PDA)</td><td>8 cm</td></tr>
-                        <tr><td class="code">5589685941084412-8</td><td>Brain Heart Infusion Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">0000000000000033-8</td><td>Brucella Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">0000000000000043-8</td><td>Cetrimide Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">1568294577957324-8</td><td>Baird Parker Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">3088436482901008-6</td><td>Bile Esculin Agar</td><td>6 cm</td></tr>
-                        <tr><td class="code">1087578736384177-8</td><td>DNAse Test Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">0000000000000136-8</td><td>Lactobacillus MRS Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">0000000000000181-8</td><td>Plate Count Agar</td><td>8 cm</td></tr>
-                        <tr><td class="code">0000000000000041-8</td><td>Candida Chromogenic Agar</td><td>8 cm</td></tr>
-                    </tbody>
-                </table>
+            <div class="lab-benefit-item">
+              <h4>Full Support</h4>
+              <p>Expert consultation for media selection and clinical applications.</p>
             </div>
-            <p class="table-note">* Additional tube formats and multi-compartment plates are available upon request.</p>
-        </section>
-
-        <!-- ======== BENEFITS ======== -->
-        <section class="benefits">
-            <h2>Why Choose Azadipour Medical?</h2>
-            <div class="benefits-grid">
-                <div class="benefit">
-                    <div class="icon">💰</div>
-                    <h4>Competitive Pricing</h4>
-                    <p>Suitable for hospitals, clinics, and diagnostic laboratories.</p>
-                </div>
-                <div class="benefit">
-                    <div class="icon">📞</div>
-                    <h4>Full Technical Support</h4>
-                    <p>Expert consultation for media selection and clinical applications.</p>
-                </div>
-                <div class="benefit">
-                    <div class="icon">🚚</div>
-                    <h4>Reliable Supply</h4>
-                    <p>Fast delivery and consistent stock to avoid laboratory downtime.</p>
-                </div>
-                <div class="benefit">
-                    <div class="icon">📦</div>
-                    <h4>Wide Variety</h4>
-                    <p>Multiple sizes (6, 8, 10, 12 cm) and multi-compartment formats.</p>
-                </div>
+            <div class="lab-benefit-item">
+              <h4>Reliable Supply</h4>
+              <p>Fast delivery and consistent stock to avoid laboratory downtime.</p>
             </div>
-        </section>
+            <div class="lab-benefit-item">
+              <h4>Wide Variety</h4>
+              <p>Multiple sizes (6, 8, 10, 12 cm) and multi-compartment formats.</p>
+            </div>
+          </div>
+        </div>
 
-        <!-- ======== CTA ======== -->
-        <section class="cta">
-            <h2>Request a Quote or Check Availability</h2>
-            <p>Send us the product code, and our specialists will respond promptly.</p>
-            <a href="tel:+982100000000" class="cta-btn">📞 Contact Sales</a>
-        </section>
-    </main>
+        <!-- CTA -->
+        <div style="margin-top: 80px; padding: 60px 40px; border: 1px solid var(--border); background: var(--bg-soft); border-radius: 4px; text-align: center;">
+          <h2 style="font-size: 36px; margin-bottom: 15px;">Request a Quote or Check Availability</h2>
+          <p style="color: var(--text-soft); margin-bottom: 30px; max-width: 600px; margin-inline: auto;">Send us the product code, and our specialists will respond promptly with pricing and availability.</p>
+          <a href="contact.html" class="btn-primary">Contact Sales <span>↗</span></a>
+        </div>
 
+      </div>
+    </section>
+  </main>
+
+  <!-- EXACT FOOTER FROM YOUR INDEX.HTML -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><img src="assets/logo-transparent.png" alt="Azadipour Logo"><h3>AZADIPOUR</h3><p>Global Medical Technology & Hospital Solutions</p></div>
+      <div class="footer-column"><h4>COMPANY</h4><a href="about.html">About Us</a><a href="index.html#global-network">Global Presence</a><a href="partners.html">Partnerships</a><a href="projects.html">Projects</a></div>
+      <div class="footer-column"><h4>TECHNOLOGY</h4><a href="robotic.html">Robotic Surgery</a><a href="cardiac.html">Cardiovascular</a><a href="medical.html">Medical Technology</a><a href="medical-laboratory-culture-media.html">Laboratory Products</a></div>
+      <div class="footer-column"><h4>CONTACT</h4><a href="mailto:info@azadipourmedical.com">Email</a><span>International</span></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span><span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span></div>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
