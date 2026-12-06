@@ -7,13 +7,43 @@
   <meta name="description" content="Azadipour supplies a broad range of prepared culture media, including standard petri dishes, multi-compartment plates, and tube formats for clinical microbiology.">
   <meta name="keywords" content="culture media, blood agar, macconkey agar, XLD agar, clinical microbiology, IVD, laboratory media, Azadipour Medical">
   <meta name="theme-color" content="#08090b">
-  <link rel="canonical" href="https://azadipourmedical.com/medical-laboratory-culture-media">
+  <link rel="canonical" href="https://azadipourmedical.com/medical-laboratory-culture-media.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- ✅ SEO Schema for Catalog Page (Prevents Google Search Console Errors) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://azadipourmedical.com/medical-laboratory-culture-media.html#webpage",
+        "url": "https://azadipourmedical.com/medical-laboratory-culture-media.html",
+        "name": "Medical Laboratory Culture Media | Azadipour",
+        "isPartOf": { "@id": "https://azadipourmedical.com/#website" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://azadipourmedical.com/medical-laboratory-culture-media.html#itemlist",
+        "name": "Medical Laboratory Culture Media Portfolio",
+        "description": "High-quality prepared culture media for clinical microbiology, hospitals, and research laboratories.",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Blood Agar" },
+          { "@type": "ListItem", "position": 2, "name": "Chocolate Agar" },
+          { "@type": "ListItem", "position": 3, "name": "MacConkey Agar" },
+          { "@type": "ListItem", "position": 4, "name": "Eosin Methylene Blue Agar (EMB)" },
+          { "@type": "ListItem", "position": 5, "name": "Mannitol Salt Agar (MSA)" },
+          { "@type": "ListItem", "position": 6, "name": "Xylose Lysine Deoxycholate (XLD) Agar" }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Custom Styles specifically for the Lab Products Page (Matching Dark Luxury Theme) -->
   <style>
@@ -184,7 +214,16 @@
 </head>
 <body>
 
-  <!-- EXACT HEADER FROM YOUR INDEX.HTML -->
+  <!-- ✅ ADDED INTRO SCREEN TO MATCH OTHER PAGES -->
+  <div class="intro-screen" id="intro">
+    <div class="intro-content">
+      <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+      <div class="intro-name">AZADIPOUR</div>
+      <p>GLOBAL MEDICAL TECHNOLOGY & HOSPITAL SOLUTIONS</p>
+    </div>
+  </div>
+
+  <!-- ✅ FIXED HEADER -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand" aria-label="Azadipour Home">
@@ -201,9 +240,11 @@
         <div class="nav-dropdown">
           <a href="medical.html" class="nav-dropdown-toggle active">Medical Technology ▾</a>
           <div class="nav-dropdown-menu">
+            <a href="medical.html">Technology Overview</a>
             <a href="robotic.html">Robotic Surgery</a>
             <a href="cardiac.html">Cardiovascular</a>
             <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+            <a href="periso-products.html">Periso Biomedical</a>
           </div>
         </div>
         <a href="partners.html">Global Partnerships</a>
@@ -359,15 +400,45 @@
     </section>
   </main>
 
-  <!-- EXACT FOOTER FROM YOUR INDEX.HTML -->
+  <!-- ✅ FIXED FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
-      <div class="footer-brand"><img src="assets/logo-transparent.png" alt="Azadipour Logo"><h3>AZADIPOUR</h3><p>Global Medical Technology & Hospital Solutions</p></div>
-      <div class="footer-column"><h4>COMPANY</h4><a href="about.html">About Us</a><a href="index.html#global-network">Global Presence</a><a href="partners.html">Partnerships</a><a href="projects.html">Projects</a></div>
-      <div class="footer-column"><h4>TECHNOLOGY</h4><a href="robotic.html">Robotic Surgery</a><a href="cardiac.html">Cardiovascular</a><a href="medical.html">Medical Technology</a><a href="medical-laboratory-culture-media.html">Laboratory Products</a></div>
-      <div class="footer-column"><h4>CONTACT</h4><a href="mailto:info@azadipourmedical.com">Email</a><span>International</span></div>
+      <div class="footer-brand">
+        <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+        <h3>AZADIPOUR</h3>
+        <p>Global Medical Technology &amp; Hospital Solutions</p>
+      </div>
+      
+      <div class="footer-column">
+        <h4>COMPANY</h4>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <a href="partners.html">Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="investors.html">Investors</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>TECHNOLOGY</h4>
+        <a href="medical.html">Technology Overview</a>
+        <a href="robotic.html">Robotic Surgery</a>
+        <a href="cardiac.html">Cardiovascular</a>
+        <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+        <a href="periso-products.html">Periso Biomedical</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <a href="mailto:info@azadipourmedical.com">Email</a>
+        <a href="contact.html">Contact Form</a>
+        <span>International</span>
+      </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span><span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span></div>
+    
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span>
+      <span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span>
+    </div>
   </footer>
 
   <script src="script.js" defer></script>
