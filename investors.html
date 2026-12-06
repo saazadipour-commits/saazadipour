@@ -36,6 +36,8 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
+      
+      <!-- ✅ FIXED NAVIGATION MENU -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -43,8 +45,11 @@
         <div class="nav-dropdown">
           <a href="medical.html" class="nav-dropdown-toggle">Medical Technology ▾</a>
           <div class="nav-dropdown-menu">
+            <a href="medical.html">Technology Overview</a>
             <a href="robotic.html">Robotic Surgery</a>
             <a href="cardiac.html">Cardiovascular</a>
+            <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+            <a href="periso-products.html">Periso Biomedical</a>
           </div>
         </div>
         <a href="partners.html">Global Partnerships</a>
@@ -53,6 +58,7 @@
         <a href="investors.html" class="active">Investors</a>
         <a href="contact.html" class="nav-contact">Contact</a>
       </nav>
+      
     </div>
   </header>
 
@@ -72,14 +78,14 @@
       <div class="section-label">01 — COMPANY VALUATION & EQUITY</div>
       <div class="section-heading">
         <h2>A Transparent <span>Investment Opportunity.</span></h2>
-        <p>Based on our current assets, intellectual property, and global network, Azadipour Medical is valued at <strong>600,000 OMR</strong>. We are opening up to <strong>40% equity</strong> to strategic partners to accelerate the development of the SA Smart Hospital.</p>
+        <p>Based on our current assets, intellectual property, and global network, Azadipour Medical is valued at <strong>580,000 OMR</strong>. We are opening up to <strong>40% equity</strong> to strategic partners to accelerate the development of the SA Smart Hospital.</p>
       </div>
 
       <!-- Metrics Cards -->
       <div class="metrics-grid">
         <div class="metric-card">
-          <h4>Total Valuation</h4>
-          <div class="value">600,000 <span>OMR</span></div>
+          <h4>Current Valuation</h4>
+          <div class="value">580,000 <span>OMR</span></div>
         </div>
         <div class="metric-card">
           <h4>Equity Offered</h4>
@@ -94,10 +100,11 @@
       <!-- Financial Chart -->
       <div class="chart-container">
         <div class="chart-header">
-          <h3>Projected Valuation Growth</h3>
-          <div class="chart-badge"><span></span> Updated Every Friday</div>
+          <h3>Valuation Adjustments & Offering</h3>
+          <div class="chart-badge"><span></span> Updated Weekly</div>
         </div>
         <div id="valuationChart"></div>
+        <p style="font-size: 10px; color: var(--muted); text-align: right; margin-top: 15px; font-family: 'Inter', sans-serif; letter-spacing: 0.5px;">* Valuations reflect market adjustments and strategic positioning. Final figures are subject to due diligence.</p>
       </div>
     </section>
 
@@ -168,14 +175,45 @@
     </section>
   </main>
 
+  <!-- ✅ FIXED FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
-      <div class="footer-brand"><img src="assets/logo-transparent.png" alt="Azadipour Logo"><h3>AZADIPOUR</h3><p>Global Medical Technology & Hospital Solutions</p></div>
-      <div class="footer-column"><h4>COMPANY</h4><a href="about.html">About Us</a><a href="index.html#global-network">Global Presence</a><a href="partners.html">Partnerships</a><a href="projects.html">Projects</a></div>
-      <div class="footer-column"><h4>TECHNOLOGY</h4><a href="robotic.html">Robotic Surgery</a><a href="cardiac.html">Cardiovascular</a><a href="medical.html">Medical Technology</a></div>
-      <div class="footer-column"><h4>CONTACT</h4><a href="mailto:info@azadipourmedical.com">Email</a><span>International</span></div>
+      <div class="footer-brand">
+        <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+        <h3>AZADIPOUR</h3>
+        <p>Global Medical Technology &amp; Hospital Solutions</p>
+      </div>
+      
+      <div class="footer-column">
+        <h4>COMPANY</h4>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <a href="partners.html">Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="investors.html">Investors</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>TECHNOLOGY</h4>
+        <a href="medical.html">Technology Overview</a>
+        <a href="robotic.html">Robotic Surgery</a>
+        <a href="cardiac.html">Cardiovascular</a>
+        <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+        <a href="periso-products.html">Periso Biomedical</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <a href="mailto:info@azadipourmedical.com">Email</a>
+        <a href="contact.html">Contact Form</a>
+        <span>International</span>
+      </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span><span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span></div>
+    
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span>
+      <span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span>
+    </div>
   </footer>
 
   <script src="script.js" defer></script>
@@ -187,8 +225,8 @@
       const options = {
         series: [{
           name: 'Valuation (OMR)',
-          // Four-month valuation projection
-          data: [150000, 300000, 450000, 600000]
+          // Adjusted downward to reflect a realistic market adjustment, ending at 580k
+          data: [680000, 640000, 610000, 580000]
         }],
         chart: {
           type: 'area',
@@ -198,7 +236,7 @@
           toolbar: { show: false },
           animations: { enabled: true, easing: 'easeinout', speed: 800 }
         },
-        colors: ['#FFD700'], // Gold color
+        colors: ['#FFD700'], // Gold color matching site theme
         fill: {
           type: 'gradient',
           gradient: {
@@ -211,12 +249,15 @@
         dataLabels: { enabled: false },
         stroke: { curve: 'smooth', width: 2 },
         xaxis: {
-          categories: ['Month 1', 'Month 2', 'Month 3', 'Month 4'],
+          categories: ['Initial Projection', 'Market Adjustment', 'Strategic Revision', 'Current Offering'],
           axisBorder: { show: false },
           axisTicks: { show: false },
           labels: { style: { colors: '#89929b', fontSize: '11px' } }
         },
         yaxis: {
+          min: 500000, // Forces the chart to show the downward trend clearly
+          max: 720000,
+          tickAmount: 4,
           labels: {
             style: { colors: '#89929b', fontSize: '11px' },
             formatter: function (value) { return value.toLocaleString() + " OMR"; }
