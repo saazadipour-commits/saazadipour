@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Robotic Surgery | Azadipour</title>
-  <meta name="description" content="Discover advanced robotic surgery platforms — WeMed ETcath and Brain Navi NaoTrac — represented by Azadipour across the GCC and Oman.">
+  <meta name="description" content="Discover advanced robotic surgery platforms — WeMed ETcath — represented by Azadipour across the GCC and Oman.">
   <meta name="theme-color" content="#08090b">
   <link rel="canonical" href="https://azadipourmedical.com/robotic.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
@@ -20,7 +20,7 @@
     .wemed-media-container {
       position: relative;
       width: 100%;
-      height: 280px;
+      height: 380px; /* Increased height slightly for a single-card layout */
       overflow: hidden;
       border-bottom: 1px solid rgba(255,255,255,0.06);
     }
@@ -133,10 +133,11 @@
     @media (max-width: 650px) {
       .wemed-features-grid { grid-template-columns: 1fr; }
       .wemed-hardware-gallery { grid-template-columns: 1fr; }
+      .wemed-media-container { height: 250px; }
     }
   </style>
 
-  <!-- ✅ FIXED SCHEMA: Changed from Product to ItemList to prevent Search Console Errors -->
+  <!-- ✅ UPDATED SCHEMA: ItemList with only WeMed (Brain Navi Removed) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -153,7 +154,7 @@
         "@type": "ItemList",
         "@id": "https://azadipourmedical.com/robotic.html#itemlist",
         "name": "Robotic & Digital Surgery Systems",
-        "description": "Advanced robotic platforms including the WeMed ETcath endovascular robotic system and the Brain Navi NaoTrac neurosurgical navigation robot.",
+        "description": "Advanced robotic platforms including the WeMed ETcath endovascular robotic system.",
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -163,16 +164,6 @@
               "name": "WeMed ETcath200 Interventional Robotic System",
               "description": "The world's first interventional robot built on an integrated Eye-Hand-Brain architecture.",
               "brand": { "@type": "Brand", "name": "WeMed" }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "Product",
-              "name": "Brain Navi NaoTrac Autonomous Neurosurgical Robot",
-              "description": "A breakthrough in skull-based neurosurgery integrating machine vision and AI algorithms.",
-              "brand": { "@type": "Brand", "name": "Brain Navi" }
             }
           }
         ]
@@ -210,7 +201,7 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ FIXED NAVIGATION (Added Periso) -->
+      <!-- ✅ NAVIGATION MENU -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -251,14 +242,12 @@
     <section class="section">
       <div class="section-label">01 — CURATED ROBOTIC PORTFOLIO</div>
       <div class="section-heading">
-        <h2>Two Platforms. <span>One Standard of Excellence.</span></h2>
+        <h2>Precision in Robotics. <span>One Standard of Excellence.</span></h2>
         <p>Azadipour selectively partners with manufacturers whose platforms redefine what is possible in minimally invasive surgery. Each system is chosen for clinical evidence, technological maturity, and the ability to elevate outcomes for patients and surgical teams alike.</p>
       </div>
 
-      <!-- PRODUCT CARDS -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; margin-top: 64px;">
-
-        <!-- WeMed ETcath (Updated with Images and Brochure) -->
+      <!-- SINGLE PRODUCT CARD (Centered & Refined) -->
+      <div style="max-width: 950px; margin: 64px auto 0;">
         <article style="background: #0d0f12; border: 1px solid rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 15px 40px rgba(0,0,0,0.5);">
           
           <!-- WEMED HERO IMAGE -->
@@ -266,13 +255,15 @@
             <img src="assets/wemed-hero.jpg" alt="WeMed ETcath200 Endovascular Robotic System">
           </div>
 
-          <div style="padding: 32px 32px 36px; display: flex; flex-direction: column; flex: 1;">
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #b8a47a; border: 1px solid rgba(184,164,122,0.35); padding: 5px 10px; border-radius: 2px;">Endovascular Robotics</span>
+          <div style="padding: 48px 48px 48px; display: flex; flex-direction: column; flex: 1;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+              <span style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #b8a47a; border: 1px solid rgba(184,164,122,0.35); padding: 6px 14px; border-radius: 2px;">Endovascular Robotics</span>
               <span style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b7280;">Beijing · China</span>
             </div>
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: #f0ede8; margin: 0 0 16px; line-height: 1.25;">ETcath200™ Interventional Robotic System</h3>
-            <p style="font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.75; color: #9ca3af; margin: 0 0 24px; flex: 1;">The world's first interventional robot built on an integrated <strong style="color: #d1d5db; font-weight: 500;">"Eye–Hand–Brain"</strong> architecture. ETcath200 combines DSA imaging, AI-driven lesion recognition, and sub-millimeter robotic catheter control — with pioneering force feedback that restores tactile sensation to the surgeon's console. Designed to reduce radiation exposure and extend complex coronary intervention beyond high-volume centres.</p>
+            
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 500; color: #f0ede8; margin: 0 0 20px; line-height: 1.2;">ETcath200™ Interventional Robotic System</h3>
+            
+            <p style="font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.85; color: #9ca3af; margin: 0 0 32px; flex: 1;">The world's first interventional robot built on an integrated <strong style="color: #d1d5db; font-weight: 500;">"Eye–Hand–Brain"</strong> architecture. ETcath200 combines DSA imaging, AI-driven lesion recognition, and sub-millimeter robotic catheter control — with pioneering force feedback that restores tactile sensation to the surgeon's console. Designed to reduce radiation exposure and extend complex coronary intervention beyond high-volume centres.</p>
             
             <!-- DOWNLOAD BROCHURE BUTTON -->
             <a href="assets/wemed-brochure.pdf" target="_blank" rel="noopener noreferrer" class="brochure-btn">
@@ -280,46 +271,18 @@
               Download Official Brochure (PDF)
             </a>
 
-            <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 16px;">
-              <div style="display: flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; font-size: 11px; color: #9ca3af; letter-spacing: 0.3px;">
-                <span style="color: #b8a47a;">◆</span> NMPA Class III Green Channel
+            <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; margin-top: 32px; display: flex; flex-wrap: wrap; gap: 24px;">
+              <div style="display: flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 12px; color: #9ca3af; letter-spacing: 0.3px;">
+                <span style="color: #b8a47a; font-size: 14px;">◆</span> NMPA Class III Green Channel
               </div>
-              <div style="display: flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; font-size: 11px; color: #9ca3af; letter-spacing: 0.3px;">
-                <span style="color: #b8a47a;">◆</span> ~100 Invention Patents
+              <div style="display: flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 12px; color: #9ca3af; letter-spacing: 0.3px;">
+                <span style="color: #b8a47a; font-size: 14px;">◆</span> ~100 Invention Patents
               </div>
             </div>
-            <p style="font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #b8a47a; margin: 20px 0 0;">Represented by Azadipour across the GCC</p>
+            
+            <p style="font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #b8a47a; margin: 28px 0 0;">Represented by Azadipour across the GCC</p>
           </div>
         </article>
-
-        <!-- Brain Navi NaoTrac -->
-        <article style="background: #0d0f12; border: 1px solid rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 15px 40px rgba(0,0,0,0.5);">
-          <div style="height: 280px; background: linear-gradient(145deg, #11141a 0%, #0a0c10 100%); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <div style="text-align: center; padding: 24px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #8a8f99; margin-bottom: 12px;">Dedicated Imagery Coming Soon</div>
-              <div style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #e8e6e1; letter-spacing: 1px;">Brain Navi <span style="font-weight: 300; color: #b8a47a;">NaoTrac</span></div>
-            </div>
-          </div>
-          <div style="padding: 32px 32px 36px; display: flex; flex-direction: column; flex: 1;">
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #b8a47a; border: 1px solid rgba(184,164,122,0.35); padding: 5px 10px; border-radius: 2px;">Neurosurgical Navigation</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b7280;">Hsinchu · Taiwan</span>
-            </div>
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; color: #f0ede8; margin: 0 0 16px; line-height: 1.25;">NaoTrac Autonomous Neurosurgical Robot</h3>
-            <p style="font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.75; color: #9ca3af; margin: 0 0 24px; flex: 1;">A breakthrough in skull-based neurosurgery, NaoTrac integrates <strong style="color: #d1d5db; font-weight: 500;">machine vision, AI algorithms, and a high-precision robotic arm</strong> to deliver real-time navigation and positioning. Its contactless, frameless registration and autonomous trajectory planning support biopsies, tumour ablation, endoscopic procedures, and deep brain stimulation — with accuracy below 0.5 mm. FDA-cleared, CE-marked, and clinically adopted across leading centres in Europe and Asia.</p>
-            <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 16px;">
-              <div style="display: flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; font-size: 11px; color: #9ca3af; letter-spacing: 0.3px;">
-                <span style="color: #b8a47a;">◆</span> FDA 510(k) Cleared
-              </div>
-              <div style="display: flex; align-items: center; gap: 6px; font-family: 'Inter', sans-serif; font-size: 11px; color: #9ca3af; letter-spacing: 0.3px;">
-                <span style="color: #b8a47a;">◆</span> CE Mark · Sub-0.5 mm Accuracy
-              </div>
-            </div>
-            <p style="font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #b8a47a; margin: 24px 0 0; border-top: 1px solid rgba(184,164,122,0.2); padding-top: 18px;">Development &amp; representation in Oman</p>
-            <a href="https://brainnavi.com" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #b8a47a; text-decoration: none; border-bottom: 1px solid rgba(184,164,122,0.4); padding-bottom: 4px; width: fit-content;">Explore Brain Navi <span style="font-size: 14px;">↗</span></a>
-          </div>
-        </article>
-
       </div>
 
       <!-- WEMED KEY FEATURES GRID -->
@@ -364,7 +327,7 @@
         <div style="padding: 28px 0;">
           <div style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: #b8a47a; line-height: 1; margin-bottom: 12px;">01</div>
           <h4 style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #e5e7eb; margin: 0 0 10px;">Dedicated Visual Assets</h4>
-          <p style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.7; color: #9ca3af; margin: 0;">Exclusive product photography and clinical imagery for both the ETcath and NaoTrac platforms are being curated and will be published shortly, giving partner hospitals a complete visual understanding of each system.</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.7; color: #9ca3af; margin: 0;">Exclusive product photography and clinical imagery for the ETcath platform are being curated and will be published shortly, giving partner hospitals a complete visual understanding of the system.</p>
         </div>
         <div style="padding: 28px 0;">
           <div style="font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: #b8a47a; line-height: 1; margin-bottom: 12px;">02</div>
@@ -389,7 +352,7 @@
 
   </main>
 
-  <!-- ✅ FIXED FOOTER (Added Periso) -->
+  <!-- ✅ FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
