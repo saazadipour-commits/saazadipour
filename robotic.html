@@ -136,27 +136,46 @@
     }
   </style>
 
+  <!-- ✅ FIXED SCHEMA: Changed from Product to ItemList to prevent Search Console Errors -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "@id": "https://azadipourmedical.com/robotic.html#product",
-        "name": "Robotic & Digital Surgery Systems",
-        "description": "Advanced robotic platforms including the WeMed ETcath endovascular robotic system and the Brain Navi NaoTrac neurosurgical navigation robot.",
-        "brand": { "@type": "Brand", "name": "Azadipour Medical" },
-        "manufacturer": { "@id": "https://azadipourmedical.com/#organization" },
-        "category": "Medical Equipment",
-        "url": "https://azadipourmedical.com/robotic.html"
-      },
-      {
-        "@type": "WebPage",
+        "@type": "CollectionPage",
         "@id": "https://azadipourmedical.com/robotic.html#webpage",
         "url": "https://azadipourmedical.com/robotic.html",
         "name": "Robotic Surgery | Azadipour",
         "isPartOf": { "@id": "https://azadipourmedical.com/#website" },
         "breadcrumb": { "@id": "https://azadipourmedical.com/robotic.html#breadcrumb" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://azadipourmedical.com/robotic.html#itemlist",
+        "name": "Robotic & Digital Surgery Systems",
+        "description": "Advanced robotic platforms including the WeMed ETcath endovascular robotic system and the Brain Navi NaoTrac neurosurgical navigation robot.",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Product",
+              "name": "WeMed ETcath200 Interventional Robotic System",
+              "description": "The world's first interventional robot built on an integrated Eye-Hand-Brain architecture.",
+              "brand": { "@type": "Brand", "name": "WeMed" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Product",
+              "name": "Brain Navi NaoTrac Autonomous Neurosurgical Robot",
+              "description": "A breakthrough in skull-based neurosurgery integrating machine vision and AI algorithms.",
+              "brand": { "@type": "Brand", "name": "Brain Navi" }
+            }
+          }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -191,7 +210,7 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- UPDATED NAVIGATION -->
+      <!-- ✅ FIXED NAVIGATION (Added Periso) -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -203,6 +222,7 @@
             <a href="robotic.html">Robotic Surgery</a>
             <a href="cardiac.html">Cardiovascular</a>
             <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+            <a href="periso-products.html">Periso Biomedical</a>
           </div>
         </div>
         <a href="partners.html">Global Partnerships</a>
@@ -369,7 +389,7 @@
 
   </main>
 
-  <!-- UPDATED FOOTER (Keeping "International") -->
+  <!-- ✅ FIXED FOOTER (Added Periso) -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -393,6 +413,7 @@
         <a href="robotic.html">Robotic Surgery</a>
         <a href="cardiac.html">Cardiovascular</a>
         <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+        <a href="periso-products.html">Periso Biomedical</a>
       </div>
       
       <div class="footer-column">
