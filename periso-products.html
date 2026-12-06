@@ -183,25 +183,69 @@
     }
   </style>
 
+  <!-- ✅ UPDATED SCHEMA: ItemList replaces Product to fix Google Search Console Error -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "@id": "https://azadipourmedical.com/periso-products.html#product",
-        "name": "Periso SA Diamagnetic Therapy Systems",
-        "description": "Swiss-made biomedical devices including CTU MEGA 20 and CTU SHOCK WAVE for non-invasive diamagnetic therapy and tissue regeneration.",
-        "brand": { "@type": "Brand", "name": "Periso SA" },
-        "manufacturer": { "@type": "Organization", "name": "Periso SA", "address": "Switzerland" },
-        "category": "Medical Equipment",
-        "url": "https://azadipourmedical.com/periso-products.html"
-      },
-      {
-        "@type": "WebPage",
+        "@type": "CollectionPage",
         "@id": "https://azadipourmedical.com/periso-products.html#webpage",
         "url": "https://azadipourmedical.com/periso-products.html",
-        "name": "Periso SA Products | Azadipour"
+        "name": "Periso SA Products | Diamagnetic Therapy Systems | Azadipour",
+        "isPartOf": { "@id": "https://azadipourmedical.com/#website" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://azadipourmedical.com/periso-products.html#itemlist",
+        "name": "Periso SA Biomedical Device Portfolio",
+        "description": "Swiss-made biomedical devices including CTU MEGA 20 and CTU SHOCK WAVE for non-invasive diamagnetic therapy.",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Product",
+              "name": "CTU MEGA 20 Diamagnetic Pump",
+              "description": "High-intensity pulsed magnetic field device up to 2 Tesla for tissue regeneration and pain management.",
+              "brand": { "@type": "Brand", "name": "Periso SA" },
+              "url": "https://azadipourmedical.com/periso-products.html#ctu-mega-20"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Product",
+              "name": "CTU SHOCK WAVE System",
+              "description": "Focal shockwave device with diamagnetic generator for orthopedic and pain therapy.",
+              "brand": { "@type": "Brand", "name": "Periso SA" },
+              "url": "https://azadipourmedical.com/periso-products.html#ctu-shock-wave"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Product",
+              "name": "CTU MEGA 20 NEURO",
+              "description": "Non-invasive neurological treatment platform (Coming Soon).",
+              "brand": { "@type": "Brand", "name": "Periso SA" },
+              "url": "https://azadipourmedical.com/periso-products.html#ctu-mega-20-neuro"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "Product",
+              "name": "CTU V-WAVE System",
+              "description": "Selective mechanical vibration device (50-150 Hz) for neuromuscular stimulation.",
+              "brand": { "@type": "Brand", "name": "Periso SA" },
+              "url": "https://azadipourmedical.com/periso-products.html#ctu-v-wave"
+            }
+          }
+        ]
       }
     ]
   }
@@ -226,6 +270,7 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
+      
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -246,6 +291,7 @@
         <a href="investors.html">Investors</a>
         <a href="contact.html" class="nav-contact">Contact</a>
       </nav>
+      
     </div>
   </header>
 
@@ -266,7 +312,7 @@
       <div class="section-label">01 — THE PERISO STANDARD</div>
       <div class="section-heading">
         <h2>Technology That <span>Evolves.</span></h2>
-        <p>Founded in Switzerland, Periso SA specializes in high-intensity pulsed magnetic fields and diamagnetic molecular acceleration (ADM). Their devices are TÜV-certified, ISO 13485 compliant, and carry the Swiss Made declaration of conformity — a guarantee of engineering excellence and clinical safety[reference:2].</p>
+        <p>Founded in Switzerland, Periso SA specializes in high-intensity pulsed magnetic fields and diamagnetic molecular acceleration (ADM). Their devices are TÜV-certified, ISO 13485 compliant, and carry the Swiss Made declaration of conformity — a guarantee of engineering excellence and clinical safety.</p>
       </div>
 
       <!-- CERTIFICATION BADGES -->
@@ -289,7 +335,7 @@
       <div class="periso-grid">
 
         <!-- CTU MEGA 20 -->
-        <article class="periso-card">
+        <article class="periso-card" id="ctu-mega-20">
           <div class="periso-card-media">
             <div class="placeholder-text">
               <span>Diamagnetic Pump</span>
@@ -299,7 +345,7 @@
           <div class="periso-card-body">
             <span class="periso-tag">Physiotherapy & Regeneration</span>
             <h3>CTU MEGA 20 Diamagnetic Pump</h3>
-            <p>The flagship Periso platform. Generates high-intensity pulsed magnetic fields up to <strong>2 Tesla</strong> at low frequencies (1–7 Hz) to stimulate cellular repair, accelerate bone healing, and reduce inflammation — completely painlessly. Integrated radiofrequency diathermy (capacitive and resistive modes) extends its therapeutic range to inflammatory and aesthetic applications[reference:3].</p>
+            <p>The flagship Periso platform. Generates high-intensity pulsed magnetic fields up to <strong>2 Tesla</strong> at low frequencies (1–7 Hz) to stimulate cellular repair, accelerate bone healing, and reduce inflammation — completely painlessly. Integrated radiofrequency diathermy (capacitive and resistive modes) extends its therapeutic range to inflammatory and aesthetic applications.</p>
             <div class="periso-specs">
               <div class="periso-spec-item"><span>◆</span> 2 Tesla Magnetic Field</div>
               <div class="periso-spec-item"><span>◆</span> 1–7 Hz Frequency</div>
@@ -309,7 +355,7 @@
         </article>
 
         <!-- CTU SHOCK WAVE -->
-        <article class="periso-card">
+        <article class="periso-card" id="ctu-shock-wave">
           <div class="periso-card-media">
             <div class="placeholder-text">
               <span>Focal Shockwave</span>
@@ -319,7 +365,7 @@
           <div class="periso-card-body">
             <span class="periso-tag">Pain Therapy & Orthopedics</span>
             <h3>CTU SHOCK WAVE System</h3>
-            <p>The world's first focal shockwave device with a diamagnetic generator. Combines acoustic shockwave precision with a 2-Tesla magnetic field to amplify bio-stimulation, reduce local inflammation, and accelerate recovery in orthopedic and musculoskeletal conditions — without the discomfort of traditional shockwave therapy[reference:4][reference:5].</p>
+            <p>The world's first focal shockwave device with a diamagnetic generator. Combines acoustic shockwave precision with a 2-Tesla magnetic field to amplify bio-stimulation, reduce local inflammation, and accelerate recovery in orthopedic and musculoskeletal conditions — without the discomfort of traditional shockwave therapy.</p>
             <div class="periso-specs">
               <div class="periso-spec-item"><span>◆</span> Diamagnetic Generator</div>
               <div class="periso-spec-item"><span>◆</span> Focal Acoustic Lenses</div>
@@ -329,7 +375,7 @@
         </article>
 
         <!-- CTU MEGA 20 NEURO -->
-        <article class="periso-card">
+        <article class="periso-card" id="ctu-mega-20-neuro">
           <div class="periso-card-media">
             <div class="placeholder-text">
               <span>Coming Soon</span>
@@ -339,7 +385,7 @@
           <div class="periso-card-body">
             <span class="periso-tag">Neurological Rehabilitation</span>
             <h3>CTU MEGA 20 NEURO</h3>
-            <p>A cutting-edge evolution of the MEGA 20 platform, specifically configured for non-invasive neurological treatment. Designed to support neurorehabilitation pathways through targeted diamagnetic stimulation — currently in advanced development and announced as "Coming Soon" by Periso SA[reference:6].</p>
+            <p>A cutting-edge evolution of the MEGA 20 platform, specifically configured for non-invasive neurological treatment. Designed to support neurorehabilitation pathways through targeted diamagnetic stimulation — currently in advanced development and announced as "Coming Soon" by Periso SA.</p>
             <div class="periso-specs">
               <div class="periso-spec-item"><span>◆</span> Neurological Focus</div>
               <div class="periso-spec-item"><span>◆</span> Non-Invasive</div>
@@ -349,7 +395,7 @@
         </article>
 
         <!-- CTU V-WAVE -->
-        <article class="periso-card">
+        <article class="periso-card" id="ctu-v-wave">
           <div class="periso-card-media">
             <div class="placeholder-text">
               <span>Selective Vibration</span>
@@ -359,11 +405,11 @@
           <div class="periso-card-body">
             <span class="periso-tag">Neuromuscular Stimulation</span>
             <h3>CTU V-WAVE System</h3>
-            <p>An electro-medical device delivering selective mechanical vibrations from <strong>50 Hz to 150 Hz</strong> to stimulate muscle spindles and activate motor neurons. Used for neuromuscular re-education, coordination recovery, and rehabilitation following injury, sedentary lifestyle, or age-related decline[reference:7].</p>
+            <p>An electro-medical device delivering selective mechanical vibrations from <strong>50 Hz to 150 Hz</strong> to stimulate muscle spindles and activate motor neurons. Used for neuromuscular re-education, coordination recovery, and rehabilitation following injury, sedentary lifestyle, or age-related decline.</p>
             <div class="periso-specs">
               <div class="periso-spec-item"><span>◆</span> 50–150 Hz Range</div>
               <div class="periso-spec-item"><span>◆</span> EMG Biofeedback</div>
-              <div class="periso-specs-item"><span>◆</span> Muscle Re-education</div>
+              <div class="periso-spec-item"><span>◆</span> Muscle Re-education</div>
             </div>
           </div>
         </article>
@@ -398,7 +444,7 @@
           </tbody>
         </table>
       </div>
-      <p style="font-size: 11px; color: #6b7280; margin-top: 14px;">* Specifications sourced from Periso SA official technical documentation. Configurations may vary by model and region[reference:8][reference:9].</p>
+      <p style="font-size: 11px; color: #6b7280; margin-top: 14px;">* Specifications sourced from Periso SA official technical documentation. Configurations may vary by model and region.</p>
     </section>
 
     <!-- CLINICAL APPLICATIONS -->
@@ -437,6 +483,7 @@
 
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -444,6 +491,7 @@
         <h3>AZADIPOUR</h3>
         <p>Global Medical Technology &amp; Hospital Solutions</p>
       </div>
+      
       <div class="footer-column">
         <h4>COMPANY</h4>
         <a href="about.html">About Us</a>
@@ -452,6 +500,7 @@
         <a href="projects.html">Projects</a>
         <a href="investors.html">Investors</a>
       </div>
+      
       <div class="footer-column">
         <h4>TECHNOLOGY</h4>
         <a href="medical.html">Technology Overview</a>
@@ -460,6 +509,7 @@
         <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
         <a href="periso-products.html">Periso Biomedical</a>
       </div>
+      
       <div class="footer-column">
         <h4>CONTACT</h4>
         <a href="mailto:info@azadipourmedical.com">Email</a>
@@ -467,12 +517,13 @@
         <span>International</span>
       </div>
     </div>
+    
     <div class="footer-bottom">
       <span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span>
       <span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span>
     </div>
   </footer>
-
+  
   <script src="script.js" defer></script>
 </body>
 </html>
