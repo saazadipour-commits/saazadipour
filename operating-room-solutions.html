@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operating Room Solutions | Azadipour</title>
+  <meta name="description" content="Discover advanced operating room solutions — surgical tables, examination lights, and intraoperative imaging systems engineered for modern clinical precision.">
+  <meta name="theme-color" content="#08090b">
+  <link rel="canonical" href="https://azadipourmedical.com/operating-room-solutions.html">
+  <link rel="icon" type="image/png" href="assets/logo-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .or-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 50px;
+    }
+    .or-card {
+      background: #0d0f12;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      transition: var(--transition);
+    }
+    .or-card:hover {
+      border-color: rgba(184,164,122,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    }
+    .or-card-media {
+      height: 220px;
+      background: linear-gradient(145deg, #11141a 0%, #0a0c10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+    .or-card-media .placeholder-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: #e8e6e1;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 20px;
+    }
+    .or-card-media .placeholder-text span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8a8f99;
+      margin-bottom: 10px;
+    }
+    .or-card-body {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .or-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b8a47a;
+      border: 1px solid rgba(184,164,122,0.35);
+      padding: 5px 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+    .or-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 500;
+      color: #f0ede8;
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+    .or-card-body p {
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #9ca3af;
+      margin: 0 0 20px;
+      flex: 1;
+    }
+    .or-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 18px;
+      margin-top: auto;
+    }
+    .or-spec-item {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .or-spec-item span { color: #b8a47a; }
+
+    .clinical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .clinical-card {
+      padding: 24px;
+      border-left: 2px solid #b8a47a;
+      background: rgba(255,255,255,0.02);
+      border-radius: 0 4px 4px 0;
+      transition: var(--transition);
+    }
+    .clinical-card:hover {
+      background: rgba(184,164,122,0.05);
+    }
+    .clinical-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      margin-bottom: 8px;
+    }
+    .clinical-card p {
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .or-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .or-card-body { padding: 22px; }
+      .or-card-body h3 { font-size: 23px; }
+      .clinical-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://azadipourmedical.com/operating-room-solutions.html#webpage",
+        "url": "https://azadipourmedical.com/operating-room-solutions.html",
+        "name": "Operating Room Solutions | Azadipour",
+        "description": "Advanced operating room solutions including surgical tables, examination lights, and intraoperative imaging systems.",
+        "isPartOf": { "@id": "https://azadipourmedical.com/#website" },
+        "about": { "@type": "MedicalSpecialty", "name": "Surgery" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://azadipourmedical.com/operating-room-solutions.html#itemlist",
+        "name": "Operating Room Portfolio",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Surgical Tables",
+              "description": "Mobile and stationary operating tables with modular accessories for complex surgical positioning.",
+              "purpose": "Surgical positioning"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Examination & Surgical Lights",
+              "description": "LED examination and surgical lighting systems with shadow-free illumination and adjustable color temperature.",
+              "purpose": "Surgical illumination"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Intraoperative Imaging Systems",
+              "description": "Mobile and ceiling-mounted C-arms for real-time fluoroscopic imaging during surgical procedures.",
+              "purpose": "Intraoperative imaging"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Modular Operating Room Integration",
+              "description": "Integrated OR solutions combining tables, lights, and imaging for seamless clinical workflows.",
+              "purpose": "Operating room integration"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <div class="intro-screen" id="intro">
+    <div class="intro-content">
+      <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+      <div class="intro-name">AZADIPOUR</div>
+      <p>GLOBAL MEDICAL TECHNOLOGY & HOSPITAL SOLUTIONS</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Azadipour Home">
+        <img src="assets/logo-transparent.png" alt="Azadipour">
+        <span>AZADIPOUR</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <div class="nav-dropdown">
+          <a href="medical.html" class="nav-dropdown-toggle active">Medical Technology ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="medical.html">Technology Overview</a>
+            <a href="robotic.html">Robotic Surgery</a>
+            <a href="cardiac.html">Cardiovascular</a>
+            <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+            <a href="periso-products.html">Periso Biomedical</a>
+            <a href="xishan-products.html">Xishan MIS & Power</a>
+            <a href="operating-room-solutions.html">Operating Room Solutions</a>
+            <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
+          </div>
+        </div>
+        <a href="partners.html">Global Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="media.html">Media</a>
+        <a href="investors.html">Investors</a>
+        <a href="contact.html" class="nav-contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="inner-hero">
+      <div class="inner-hero-content">
+        <div class="section-label" style="margin-bottom: 20px;">OPERATING ROOM SOLUTIONS</div>
+        <h1>Precision in Every Detail. <span>Confidence in Every Procedure.</span></h1>
+        <p>Azadipour delivers advanced operating room infrastructure — from modular surgical tables and high-performance examination lights to intraoperative imaging systems — engineered to meet the rigorous demands of modern surgery.</p>
+      </div>
+      <div class="inner-hero-decoration"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">01 — ENGINEERED FOR THE OPERATING ROOM</div>
+      <div class="section-heading">
+        <h2>Clinical Infrastructure <span>Built for Precision.</span></h2>
+        <p>Our operating room portfolio is developed around clinical requirements — combining modular flexibility, robust construction, and intuitive controls to support every surgical discipline.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="section-label">02 — PRODUCT PORTFOLIO</div>
+      <div class="section-heading">
+        <h2>Four Pillars. <span>One Integrated Workflow.</span></h2>
+        <p>Each system is designed to integrate seamlessly into your operating room environment, enhancing efficiency and clinical outcomes.</p>
+      </div>
+
+      <div class="or-grid">
+
+        <article class="or-card">
+          <div class="or-card-media">
+            <div class="placeholder-text">
+              <span>Modular Design</span>
+              Surgical Tables
+            </div>
+          </div>
+          <div class="or-card-body">
+            <span class="or-tag">Patient Positioning</span>
+            <h3>Surgical Tables & Accessories</h3>
+            <p>Mobile and stationary operating tables with modular accessory systems for precise patient positioning across general, orthopedic, and specialized surgeries. Compatible with intraoperative imaging systems.</p>
+            <div class="or-specs">
+              <div class="or-spec-item"><span>◆</span> Modular Accessories</div>
+              <div class="or-spec-item"><span>◆</span> High Load Capacity</div>
+              <div class="or-spec-item"><span>◆</span> Radiolucent Tops</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="or-card">
+          <div class="or-card-media">
+            <div class="placeholder-text">
+              <span>Shadow-Free Illumination</span>
+              Examination Lights
+            </div>
+          </div>
+          <div class="or-card-body">
+            <span class="or-tag">Surgical Lighting</span>
+            <h3>Examination & Surgical Lights</h3>
+            <p>LED examination and surgical lighting systems delivering shadow-free illumination with adjustable color temperature and intensity. Designed for optimal visibility during delicate procedures and routine examinations.</p>
+            <div class="or-specs">
+              <div class="or-spec-item"><span>◆</span> LED Technology</div>
+              <div class="or-spec-item"><span>◆</span> Adjustable Color Temp</div>
+              <div class="or-spec-item"><span>◆</span> Shadow-Free Optics</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="or-card">
+          <div class="or-card-media">
+            <div class="placeholder-text">
+              <span>Real-Time Fluoroscopy</span>
+              Intraoperative Imaging
+            </div>
+          </div>
+          <div class="or-card-body">
+            <span class="or-tag">Surgical Imaging</span>
+            <h3>Intraoperative Imaging Systems</h3>
+            <p>Mobile and ceiling-mounted C-arms providing real-time fluoroscopic imaging during surgical procedures. High-resolution detectors and intuitive controls support fast, precise intraoperative decision-making.</p>
+            <div class="or-specs">
+              <div class="or-spec-item"><span>◆</span> Real-Time Fluoroscopy</div>
+              <div class="or-spec-item"><span>◆</span> High-Resolution Detector</div>
+              <div class="or-spec-item"><span>◆</span> Mobile & Ceiling Mounted</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="or-card">
+          <div class="or-card-media">
+            <div class="placeholder-text">
+              <span>Seamless Integration</span>
+              Modular OR
+            </div>
+          </div>
+          <div class="or-card-body">
+            <span class="or-tag">OR Integration</span>
+            <h3>Modular Operating Room Solutions</h3>
+            <p>Integrated operating room environments that combine surgical tables, lighting, and imaging into a unified workflow. Designed to reduce setup time and enhance surgical team coordination.</p>
+            <div class="or-specs">
+              <div class="or-spec-item"><span>◆</span> Unified Workflow</div>
+              <div class="or-spec-item"><span>◆</span> Custom Configuration</div>
+              <div class="or-spec-item"><span>◆</span> Clinical Efficiency</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <div class="section-label">03 — CLINICAL APPLICATIONS</div>
+      <div class="section-heading">
+        <h2>Supporting Every <span>Surgical Discipline.</span></h2>
+      </div>
+      <div class="clinical-grid">
+        <div class="clinical-card">
+          <h4>General Surgery</h4>
+          <p>Flexible table configurations and shadow-free lighting for abdominal, thoracic, and soft-tissue procedures.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Orthopedics</h4>
+          <p>Radiolucent table tops and high-capacity positioning for joint replacement and trauma surgery.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Cardiovascular</h4>
+          <p>Integrated imaging and lighting systems for cardiac catheterization and vascular interventions.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Emergency & Trauma</h4>
+          <p>Rapid-deployment mobile tables and lighting for emergency surgical suites and trauma centers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="section-label">ELEVATE YOUR OR</div>
+      <h2 class="section-heading">Equip Your Surgical Suite <span>With Precision Infrastructure.</span></h2>
+      <p style="max-width: 600px; margin-bottom: 30px;">Speak with Azadipour about configuring operating room solutions tailored to your clinical requirements and spatial constraints.</p>
+      <a href="contact.html" class="btn-primary">Request Operating Room Consultation <span>↗</span></a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+        <h3>AZADIPOUR</h3>
+        <p>Global Medical Technology &amp; Hospital Solutions</p>
+      </div>
+      
+      <div class="footer-column">
+        <h4>COMPANY</h4>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <a href="partners.html">Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="investors.html">Investors</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>TECHNOLOGY</h4>
+        <a href="medical.html">Technology Overview</a>
+        <a href="robotic.html">Robotic Surgery</a>
+        <a href="cardiac.html">Cardiovascular</a>
+        <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+        <a href="periso-products.html">Periso Biomedical</a>
+        <a href="xishan-products.html">Xishan MIS & Power</a>
+        <a href="operating-room-solutions.html">Operating Room Solutions</a>
+        <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <a href="mailto:info@azadipourmedical.com">Email</a>
+        <a href="contact.html">Contact Form</a>
+        <span>International</span>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span>
+      <span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span>
+    </div>
+  </footer>
+  
+  <script src="script.js" defer></script>
+</body>
+</html>
