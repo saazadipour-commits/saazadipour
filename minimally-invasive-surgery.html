@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimally Invasive Surgery & Surgical Power | Xishan | Azadipour</title>
+  <meta name="description" content="Discover Xishan's advanced minimally invasive surgical systems, including 4K UHD endoscopy, high-speed surgical power tools, and ultrasonic bone scalpels, supplied by Azadipour.">
+  <meta name="keywords" content="minimally invasive surgery, surgical power tools, 4K endoscopy, ultrasonic bone scalpel, Xishan medical, neurosurgery equipment, Azadipour Medical">
+  <meta name="theme-color" content="#08090b">
+  <link rel="canonical" href="https://azadipourmedical.com/minimally-invasive-surgery.html">
+  <link rel="icon" type="image/png" href="assets/logo-transparent.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* MIS Product Cards */
+    .mis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 50px;
+    }
+    .mis-card {
+      background: #0d0f12;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      transition: var(--transition);
+    }
+    .mis-card:hover {
+      border-color: rgba(184,164,122,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    }
+    .mis-card-media {
+      height: 200px;
+      background: linear-gradient(145deg, #11141a 0%, #0a0c10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+    .mis-card-media .placeholder-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: #e8e6e1;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 20px;
+    }
+    .mis-card-media .placeholder-text span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8a8f99;
+      margin-bottom: 8px;
+    }
+    .mis-card-body {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .mis-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b8a47a;
+      border: 1px solid rgba(184,164,122,0.35);
+      padding: 5px 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+    .mis-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: #f0ede8;
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+    .mis-card-body p {
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #9ca3af;
+      margin: 0 0 20px;
+      flex: 1;
+    }
+    .mis-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 18px;
+      margin-top: auto;
+    }
+    .mis-spec-item {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mis-spec-item span { color: #b8a47a; }
+
+    /* Clinical Applications Grid */
+    .clinical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .clinical-card {
+      padding: 28px;
+      border-left: 2px solid #b8a47a;
+      background: rgba(255,255,255,0.02);
+      border-radius: 0 4px 4px 0;
+      transition: var(--transition);
+    }
+    .clinical-card:hover {
+      background: rgba(184,164,122,0.05);
+    }
+    .clinical-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+    .clinical-card p {
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .mis-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .mis-card-body { padding: 22px; }
+      .mis-card-body h3 { font-size: 22px; }
+      .clinical-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- ✅ SEO SCHEMA: MedicalWebPage & MedicalDevice -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://azadipourmedical.com/minimally-invasive-surgery.html#webpage",
+        "url": "https://azadipourmedical.com/minimally-invasive-surgery.html",
+        "name": "Minimally Invasive Surgery & Surgical Power | Xishan | Azadipour",
+        "description": "Advanced minimally invasive surgical systems, including 4K UHD endoscopy and high-speed surgical power tools.",
+        "isPartOf": { "@id": "https://azadipourmedical.com/#website" },
+        "about": { "@type": "MedicalSpecialty", "name": "Surgery" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://azadipourmedical.com/minimally-invasive-surgery.html#itemlist",
+        "name": "Xishan Surgical Portfolio",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Surgical Power Systems",
+              "description": "High-speed drills, saws, and micro-drills for neurosurgery, ENT, and spine procedures.",
+              "manufacturer": { "@type": "Organization", "name": "Xishan Medical" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "4K UHD Endoscopy Systems",
+              "description": "High-definition endoscopic visualization for minimally invasive procedures.",
+              "manufacturer": { "@type": "Organization", "name": "Xishan Medical" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Advanced Energy Systems",
+              "description": "Ultrasonic bone scalpels and RF/Plasma systems for precise cutting and hemostasis.",
+              "manufacturer": { "@type": "Organization", "name": "Xishan Medical" }
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <div class="intro-screen" id="intro">
+    <div class="intro-content">
+      <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+      <div class="intro-name">AZADIPOUR</div>
+      <p>GLOBAL MEDICAL TECHNOLOGY & HOSPITAL SOLUTIONS</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Azadipour Home">
+        <img src="assets/logo-transparent.png" alt="Azadipour">
+        <span>AZADIPOUR</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <div class="nav-dropdown">
+          <a href="medical.html" class="nav-dropdown-toggle active">Medical Technology ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="medical.html">Technology Overview</a>
+            <a href="robotic.html">Robotic Surgery</a>
+            <a href="cardiac.html">Cardiovascular</a>
+            <a href="minimally-invasive-surgery.html">Minimally Invasive Surgery</a>
+            <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+            <a href="periso-products.html">Periso Biomedical</a>
+          </div>
+        </div>
+        <a href="partners.html">Global Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="media.html">Media</a>
+        <a href="investors.html">Investors</a>
+        <a href="contact.html" class="nav-contact">Contact</a>
+      </nav>
+      
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="inner-hero">
+      <div class="inner-hero-content">
+        <div class="section-label" style="margin-bottom: 20px;">XISHAN MEDICAL — SURGICAL INNOVATION</div>
+        <h1>Minimally Invasive Surgery. <span>Surgical Power Systems.</span></h1>
+        <p>Azadipour brings Xishan's advanced surgical power tools, 4K UHD endoscopy systems, and ultrasonic platforms to the GCC and Oman — engineered for precision, safety, and optimal clinical outcomes in complex surgical procedures.</p>
+      </div>
+      <div class="inner-hero-decoration"></div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="section">
+      <div class="section-label">01 — THE XISHAN STANDARD</div>
+      <div class="section-heading">
+        <h2>Precision in Every <span>Detail.</span></h2>
+        <p>Nanjing Xishan Medical Equipment is a premier Chinese manufacturer specializing in high-tech surgical instruments. Their portfolio is built on a foundation of clinical research and technological innovation, providing surgeons with the tools they need to perform complex procedures with absolute confidence. Azadipour is proud to represent this cutting-edge portfolio across the region.</p>
+      </div>
+    </section>
+
+    <!-- PRODUCT PORTFOLIO -->
+    <section class="section" style="padding-top: 0;">
+      <div class="section-label">02 — SURGICAL DEVICE PORTFOLIO</div>
+      <div class="section-heading">
+        <h2>Advanced Platforms. <span>Clinical Excellence.</span></h2>
+        <p>Each Xishan system is designed to reduce surgical trauma, improve visualization, and enhance operative efficiency.</p>
+      </div>
+
+      <div class="mis-grid">
+
+        <!-- Surgical Power Systems -->
+        <article class="mis-card">
+          <div class="mis-card-media">
+            <div class="placeholder-text">
+              <span>High-Speed Precision</span>
+              Surgical Power Systems
+            </div>
+          </div>
+          <div class="mis-card-body">
+            <span class="mis-tag">Neurosurgery & Orthopedics</span>
+            <h3>Surgical Power Tools</h3>
+            <p>Comprehensive range of high-speed drills, saws, and micro-drills. Designed with advanced water-cooling mechanisms to prevent thermal necrosis during bone cutting. Ideal for precise osteotomy and cranial procedures where absolute accuracy is paramount.</p>
+            <div class="mis-specs">
+              <div class="mis-spec-item"><span>◆</span> Water-Cooled Drills</div>
+              <div class="mis-spec-item"><span>◆</span> High-Speed Micro-Drills</div>
+              <div class="mis-spec-item"><span>◆</span> Reduced Tissue Trauma</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4K UHD Endoscopy -->
+        <article class="mis-card">
+          <div class="mis-card-media">
+            <div class="placeholder-text">
+              <span>Ultra-HD Visualization</span>
+              4K UHD Endoscopy
+            </div>
+          </div>
+          <div class="mis-card-body">
+            <span class="mis-tag">Minimally Invasive Surgery</span>
+            <h3>4K UHD Endoscopy Systems</h3>
+            <p>Next-generation endoscopic imaging systems providing microscopic anatomical detail. With true 4K resolution, surgeons gain unparalleled clarity in complex procedures across neurosurgery, ENT, and spinal surgery, enhancing surgical safety and outcomes.</p>
+            <div class="mis-specs">
+              <div class="mis-spec-item"><span>◆</span> True 4K Resolution</div>
+              <div class="mis-spec-item"><span>◆</span> Advanced Light Source</div>
+              <div class="mis-spec-item"><span>◆</span> Ergonomic Design</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Advanced Energy Systems -->
+        <article class="mis-card">
+          <div class="mis-card-media">
+            <div class="placeholder-text">
+              <span>Precision Energy</span>
+              Advanced Energy Systems
+            </div>
+          </div>
+          <div class="mis-card-body">
+            <span class="mis-tag">Cutting & Hemostasis</span>
+            <h3>Ultrasonic & RF Platforms</h3>
+            <p>Featuring the Ultrasonic Bone Scalpel for precise bone cutting with minimal heat generation, alongside advanced RF and Plasma systems for rapid hemostasis and tissue dissection. Designed to maximize surgical efficiency while minimizing bleeding and recovery time.</p>
+            <div class="mis-specs">
+              <div class="mis-spec-item"><span>◆</span> Ultrasonic Bone Scalpel</div>
+              <div class="mis-spec-item"><span>◆</span> RF & Plasma Systems</div>
+              <div class="mis-spec-item"><span>◆</span> Minimal Thermal Spread</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Vacuum-Assisted Biopsy -->
+        <article class="mis-card">
+          <div class="mis-card-media">
+            <div class="placeholder-text">
+              <span>Diagnostic Precision</span>
+              Vacuum-Assisted Biopsy
+            </div>
+          </div>
+          <div class="mis-card-body">
+            <span class="mis-tag">Breast Care</span>
+            <h3>Vacuum-Assisted Breast Biopsy</h3>
+            <p>A minimally invasive diagnostic solution for breast lesions. The vacuum-assisted technology allows for continuous tissue sampling with high accuracy, reducing the need for multiple insertions and improving patient comfort during the diagnostic pathway.</p>
+            <div class="mis-specs">
+              <div class="mis-spec-item"><span>◆</span> High Accuracy</div>
+              <div class="mis-spec-item"><span>◆</span> Continuous Sampling</div>
+              <div class="mis-spec-item"><span>◆</span> Minimally Invasive</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CLINICAL APPLICATIONS -->
+    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <div class="section-label">03 — CLINICAL SPECIALTIES</div>
+      <div class="section-heading">
+        <h2>Empowering Surgeons. <span>Across Specialties.</span></h2>
+      </div>
+      <div class="clinical-grid">
+        <div class="clinical-card">
+          <h4>Neurosurgery</h4>
+          <p>High-precision drills and ultrasonic scalpels for delicate cranial and spinal procedures.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Orthopedics</h4>
+          <p>Surgical power tools for joint replacement, osteotomy, and trauma reconstruction.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>ENT (Otolaryngology)</h4>
+          <p>4K endoscopy and micro-drills designed for intricate sinus and ear surgeries.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Spine Surgery</h4>
+          <p>Advanced visualization and bone cutting technologies for minimally invasive spinal interventions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section contact-section">
+      <div class="section-label">EXPLORE XISHAN</div>
+      <h2 class="section-heading">Equip Your Operating Room <span>With Precision Power.</span></h2>
+      <p style="max-width: 600px; margin-bottom: 30px;">Speak with Azadipour about the availability, technical specifications, and clinical integration of Xishan surgical systems.</p>
+      <a href="contact.html" class="btn-primary">Request Xishan Catalog <span>↗</span></a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+        <h3>AZADIPOUR</h3>
+        <p>Global Medical Technology &amp; Hospital Solutions</p>
+      </div>
+      
+      <div class="footer-column">
+        <h4>COMPANY</h4>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <a href="partners.html">Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="investors.html">Investors</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>TECHNOLOGY</h4>
+        <a href="medical.html">Technology Overview</a>
+        <a href="robotic.html">Robotic Surgery</a>
+        <a href="cardiac.html">Cardiovascular</a>
+        <a href="minimally-invasive-surgery.html">Minimally Invasive Surgery</a>
+        <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+        <a href="periso-products.html">Periso Biomedical</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <a href="mailto:info@azadipourmedical.com">Email</a>
+        <a href="contact.html">Contact Form</a>
+        <span>International</span>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span>
+      <span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span>
+    </div>
+  </footer>
+  
+  <script src="script.js" defer></script>
+</body>
+  </html>
