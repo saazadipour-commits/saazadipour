@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimally Invasive Therapeutics | Azadipour</title>
+  <meta name="description" content="Discover advanced minimally invasive therapeutic systems — hemorrhoid treatment, biofeedback pelvic floor training, and intragastric balloon solutions for modern clinical practice.">
+  <meta name="theme-color" content="#08090b">
+  <link rel="canonical" href="https://azadipourmedical.com/minimally-invasive-therapeutics.html">
+  <link rel="icon" type="image/png" href="assets/logo-transparent.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .mit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 50px;
+    }
+    .mit-card {
+      background: #0d0f12;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      transition: var(--transition);
+    }
+    .mit-card:hover {
+      border-color: rgba(184,164,122,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    }
+    .mit-card-media {
+      height: 220px;
+      background: linear-gradient(145deg, #11141a 0%, #0a0c10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+    .mit-card-media .placeholder-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: #e8e6e1;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 20px;
+    }
+    .mit-card-media .placeholder-text span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8a8f99;
+      margin-bottom: 10px;
+    }
+    .mit-card-body {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .mit-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b8a47a;
+      border: 1px solid rgba(184,164,122,0.35);
+      padding: 5px 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+    .mit-card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 500;
+      color: #f0ede8;
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+    .mit-card-body p {
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #9ca3af;
+      margin: 0 0 20px;
+      flex: 1;
+    }
+    .mit-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 18px;
+      margin-top: auto;
+    }
+    .mit-spec-item {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mit-spec-item span { color: #b8a47a; }
+
+    .clinical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .clinical-card {
+      padding: 24px;
+      border-left: 2px solid #b8a47a;
+      background: rgba(255,255,255,0.02);
+      border-radius: 0 4px 4px 0;
+      transition: var(--transition);
+    }
+    .clinical-card:hover {
+      background: rgba(184,164,122,0.05);
+    }
+    .clinical-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      margin-bottom: 8px;
+    }
+    .clinical-card p {
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .mit-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .mit-card-body { padding: 22px; }
+      .mit-card-body h3 { font-size: 23px; }
+      .clinical-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": "https://azadipourmedical.com/minimally-invasive-therapeutics.html#webpage",
+        "url": "https://azadipourmedical.com/minimally-invasive-therapeutics.html",
+        "name": "Minimally Invasive Therapeutics | Azadipour",
+        "description": "Advanced minimally invasive therapeutic systems for hemorrhoid treatment, pelvic floor training, and weight management.",
+        "isPartOf": { "@id": "https://azadipourmedical.com/#website" },
+        "about": { "@type": "MedicalSpecialty", "name": "Minimally Invasive Therapy" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://azadipourmedical.com/minimally-invasive-therapeutics.html#itemlist",
+        "name": "Minimally Invasive Therapeutics Portfolio",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Hemorrhoid Treatment Systems",
+              "description": "Minimally invasive systems for the treatment of hemorrhoidal disease.",
+              "purpose": "Hemorrhoid treatment"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Biofeedback Pelvic Floor Training Systems",
+              "description": "Biofeedback devices for pelvic floor muscle training and rehabilitation.",
+              "purpose": "Pelvic floor rehabilitation"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "MedicalDevice",
+              "name": "Intragastric Balloon Systems",
+              "description": "Minimally invasive intragastric balloon systems for weight management.",
+              "purpose": "Weight management"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <div class="intro-screen" id="intro">
+    <div class="intro-content">
+      <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+      <div class="intro-name">AZADIPOUR</div>
+      <p>GLOBAL MEDICAL TECHNOLOGY & HOSPITAL SOLUTIONS</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Azadipour Home">
+        <img src="assets/logo-transparent.png" alt="Azadipour">
+        <span>AZADIPOUR</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <div class="nav-dropdown">
+          <a href="medical.html" class="nav-dropdown-toggle active">Medical Technology ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="medical.html">Technology Overview</a>
+            <a href="robotic.html">Robotic Surgery</a>
+            <a href="cardiac.html">Cardiovascular</a>
+            <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+            <a href="periso-products.html">Periso Biomedical</a>
+            <a href="xishan-products.html">Xishan MIS & Power</a>
+            <a href="operating-room-solutions.html">Operating Room Solutions</a>
+            <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
+          </div>
+        </div>
+        <a href="partners.html">Global Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="media.html">Media</a>
+        <a href="investors.html">Investors</a>
+        <a href="contact.html" class="nav-contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="inner-hero">
+      <div class="inner-hero-content">
+        <div class="section-label" style="margin-bottom: 20px;">MINIMALLY INVASIVE THERAPEUTICS</div>
+        <h1>Targeted Therapy. <span>Enhanced Recovery.</span></h1>
+        <p>Azadipour brings advanced minimally invasive therapeutic systems to modern clinical practice — spanning hemorrhoid treatment, pelvic floor rehabilitation, and weight management — designed to reduce patient discomfort and accelerate recovery.</p>
+      </div>
+      <div class="inner-hero-decoration"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">01 — THERAPEUTIC INNOVATION</div>
+      <div class="section-heading">
+        <h2>Minimally Invasive. <span>Maximally Effective.</span></h2>
+        <p>Our therapeutic portfolio focuses on procedures that minimize tissue trauma, reduce hospital stay, and improve patient outcomes across colorectal, gynecological, and bariatric care.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="section-label">02 — THERAPEUTIC PORTFOLIO</div>
+      <div class="section-heading">
+        <h2>Three Platforms. <span>One Goal: Recovery.</span></h2>
+        <p>Each system is engineered to deliver targeted therapy with minimal disruption to the patient's daily life.</p>
+      </div>
+
+      <div class="mit-grid">
+
+        <article class="mit-card">
+          <div class="mit-card-media">
+            <div class="placeholder-text">
+              <span>Colorectal Care</span>
+              Hemorrhoid Treatment
+            </div>
+          </div>
+          <div class="mit-card-body">
+            <span class="mit-tag">Hemorrhoid Treatment</span>
+            <h3>Hemorrhoid Treatment Systems</h3>
+            <p>Minimally invasive systems for the treatment of hemorrhoidal disease, designed to reduce post-operative pain and shorten recovery time compared to conventional surgical approaches.</p>
+            <div class="mit-specs">
+              <div class="mit-spec-item"><span>◆</span> Minimally Invasive</div>
+              <div class="mit-spec-item"><span>◆</span> Reduced Recovery Time</div>
+              <div class="mit-spec-item"><span>◆</span> Office-Based Option</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="mit-card">
+          <div class="mit-card-media">
+            <div class="placeholder-text">
+              <span>Pelvic Health</span>
+              Biofeedback Training
+            </div>
+          </div>
+          <div class="mit-card-body">
+            <span class="mit-tag">Pelvic Floor Rehabilitation</span>
+            <h3>Biofeedback Pelvic Floor Training Systems</h3>
+            <p>Biofeedback devices for pelvic floor muscle training and rehabilitation, supporting patients with incontinence, post-partum recovery, and pelvic floor dysfunction through real-time visual and auditory feedback.</p>
+            <div class="mit-specs">
+              <div class="mit-spec-item"><span>◆</span> Real-Time Biofeedback</div>
+              <div class="mit-spec-item"><span>◆</span> Non-Invasive</div>
+              <div class="mit-spec-item"><span>◆</span> Home & Clinic Use</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="mit-card">
+          <div class="mit-card-media">
+            <div class="placeholder-text">
+              <span>Weight Management</span>
+              Intragastric Balloon
+            </div>
+          </div>
+          <div class="mit-card-body">
+            <span class="mit-tag">Bariatric Care</span>
+            <h3>Intragastric Balloon Systems</h3>
+            <p>Minimally invasive intragastric balloon systems for weight management, placed endoscopically without surgery. Designed to support significant weight loss in conjunction with a supervised diet and lifestyle program.</p>
+            <div class="mit-specs">
+              <div class="mit-spec-item"><span>◆</span> Endoscopic Placement</div>
+              <div class="mit-spec-item"><span>◆</span> No Surgery Required</div>
+              <div class="mit-spec-item"><span>◆</span> Outpatient Procedure</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="mit-card">
+          <div class="mit-card-media">
+            <div class="placeholder-text">
+              <span>Integrated Care</span>
+              Therapeutic Suite
+            </div>
+          </div>
+          <div class="mit-card-body">
+            <span class="mit-tag">Comprehensive Solutions</span>
+            <h3>Integrated Therapeutic Suites</h3>
+            <p>Combined therapeutic configurations that integrate multiple minimally invasive systems into a single clinical suite — enabling multidisciplinary care for colorectal, gynecological, and bariatric patients within one environment.</p>
+            <div class="mit-specs">
+              <div class="mit-spec-item"><span>◆</span> Multidisciplinary</div>
+              <div class="mit-spec-item"><span>◆</span> Single-Suite Efficiency</div>
+              <div class="mit-spec-item"><span>◆</span> Patient-Centered</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <div class="section-label">03 — CLINICAL APPLICATIONS</div>
+      <div class="section-heading">
+        <h2>Where Targeted Therapy <span>Makes a Difference.</span></h2>
+      </div>
+      <div class="clinical-grid">
+        <div class="clinical-card">
+          <h4>Colorectal Surgery</h4>
+          <p>Minimally invasive hemorrhoid treatment with reduced post-operative pain and faster return to daily activities.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Urogynecology</h4>
+          <p>Biofeedback pelvic floor training for incontinence, post-partum recovery, and pelvic floor rehabilitation.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Bariatric Medicine</h4>
+          <p>Endoscopic intragastric balloon placement for non-surgical weight management and metabolic health.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Outpatient Care</h4>
+          <p>Office-based and outpatient therapeutic options that reduce hospital admissions and healthcare costs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="section-label">EXPLORE THERAPEUTICS</div>
+      <h2 class="section-heading">Bring Targeted Therapy <span>to Your Clinical Practice.</span></h2>
+      <p style="max-width: 600px; margin-bottom: 30px;">Speak with Azadipour about integrating minimally invasive therapeutic systems into your colorectal, gynecological, or bariatric service line.</p>
+      <a href="contact.html" class="btn-primary">Request Therapeutic Consultation <span>↗</span></a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+        <h3>AZADIPOUR</h3>
+        <p>Global Medical Technology &amp; Hospital Solutions</p>
+      </div>
+      
+      <div class="footer-column">
+        <h4>COMPANY</h4>
+        <a href="about.html">About Us</a>
+        <a href="index.html#global-network">Global Presence</a>
+        <a href="partners.html">Partnerships</a>
+        <a href="projects.html">Projects</a>
+        <a href="investors.html">Investors</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>TECHNOLOGY</h4>
+        <a href="medical.html">Technology Overview</a>
+        <a href="robotic.html">Robotic Surgery</a>
+        <a href="cardiac.html">Cardiovascular</a>
+        <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
+        <a href="periso-products.html">Periso Biomedical</a>
+        <a href="xishan-products.html">Xishan MIS & Power</a>
+        <a href="operating-room-solutions.html">Operating Room Solutions</a>
+        <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
+      </div>
+      
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <a href="mailto:info@azadipourmedical.com">Email</a>
+        <a href="contact.html">Contact Form</a>
+        <span>International</span>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span>
+      <span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span>
+    </div>
+  </footer>
+  
+  <script src="script.js" defer></script>
+</body>
+</html>
