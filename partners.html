@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Global Partnerships | Azadipour</title>
-  <meta name="description" content="Azadipour strengthens strategic alliances with international medical technology leaders — including WeMed in the GCC and Brain Navi in Oman — to deliver advanced surgical robotics and hospital solutions.">
+  <meta name="description" content="Azadipour strengthens strategic alliances with international medical technology leaders — including WeMed, Periso, Xishan, Brain Navi, IG Medical, and Smartmann Medical.">
   <meta name="theme-color" content="#08090b">
   <link rel="canonical" href="https://azadipourmedical.com/partners.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
@@ -22,7 +22,7 @@
         "@id": "https://azadipourmedical.com/partners.html#webpage",
         "url": "https://azadipourmedical.com/partners.html",
         "name": "Global Partnerships | Azadipour",
-        "description": "Azadipour strengthens strategic alliances with international medical technology leaders, including WeMed in the GCC and Brain Navi in Oman.",
+        "description": "Azadipour strengthens strategic alliances with international medical technology leaders.",
         "isPartOf": { "@id": "https://azadipourmedical.com/#website" },
         "breadcrumb": { "@id": "https://azadipourmedical.com/partners.html#breadcrumb" }
       },
@@ -39,22 +39,24 @@
   </script>
 
   <style>
-    /* ---- Partnership-specific enhancements ---- */
+    /* ---- Partnership Layout & Cards ---- */
     .partner-showcase {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
       margin-top: 50px;
     }
 
     .partner-card {
       position: relative;
-      padding: 48px 40px;
+      padding: 35px 30px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 4px;
       background: linear-gradient(160deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.005) 60%, transparent 100%);
       overflow: hidden;
       transition: border-color 0.5s ease, transform 0.5s ease;
+      display: flex;
+      flex-direction: column;
     }
 
     .partner-card::before {
@@ -62,7 +64,7 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 60px;
+      width: 40px;
       height: 1px;
       background: var(--accent, #c9a86a);
       transition: width 0.6s ease;
@@ -71,58 +73,77 @@
     .partner-card:hover {
       border-color: rgba(201, 168, 106, 0.35);
       transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
     }
 
     .partner-card:hover::before {
-      width: 120px;
+      width: 100px;
+    }
+
+    .partner-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      gap: 10px;
     }
 
     .partner-region {
       display: inline-block;
       font-family: 'Inter', sans-serif;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: #c9a86a;
-      margin-bottom: 22px;
-      padding: 6px 14px;
+      padding: 5px 10px;
       border: 1px solid rgba(201, 168, 106, 0.3);
       border-radius: 2px;
+      white-space: nowrap;
     }
+
+    /* Custom Status Badges */
+    .status-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .status-badge.active { background: rgba(40, 167, 69, 0.1); border: 1px solid rgba(40, 167, 69, 0.3); color: #28a745; }
+    .status-badge.coming { background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.3); color: #FFD700; }
+    .status-badge.special { background: rgba(135, 206, 235, 0.1); border: 1px solid rgba(135, 206, 235, 0.3); color: #87CEEB; }
+    .status-badge.project { background: rgba(203, 209, 215, 0.1); border: 1px solid rgba(203, 209, 215, 0.3); color: #cbd1d7; }
 
     .partner-card h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 34px;
+      font-size: 28px;
       font-weight: 500;
       color: #fff;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+      line-height: 1.2;
     }
 
     .partner-card .partner-tagline {
       font-family: 'Inter', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: rgba(255,255,255,0.45);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .partner-card p {
       font-family: 'Inter', sans-serif;
-      font-size: 14.5px;
-      line-height: 1.85;
+      font-size: 13.5px;
+      line-height: 1.8;
       color: rgba(255,255,255,0.65);
       margin: 0;
-    }
-
-    .partner-divider {
-      width: 40px;
-      height: 1px;
-      background: rgba(255,255,255,0.15);
-      margin: 24px 0;
+      flex: 1;
     }
 
     /* Expo banner */
@@ -233,11 +254,16 @@
       margin: 0;
     }
 
+    @media (max-width: 1050px) {
+      .partner-showcase { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 900px) {
-      .partner-showcase { grid-template-columns: 1fr; }
       .expo-strip { grid-template-columns: 1fr; text-align: left; padding: 34px 28px; }
       .growth-list { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+    }
+    @media (max-width: 650px) {
+      .partner-showcase { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -261,7 +287,6 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ FIXED NAVIGATION MENU -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -309,7 +334,7 @@
       </div>
     </section>
 
-    <!-- 02 — CURRENT PARTNERS -->
+    <!-- 02 — CURRENT PARTNERS (UPDATED WITH 6 PARTNERS & STATUSES) -->
     <section class="section about-vision">
       <div class="section-label">02 — OUR STRATEGIC PARTNERS</div>
       <div class="vision-content">
@@ -318,23 +343,73 @@
       </div>
 
       <div class="partner-showcase">
-        <!-- WeMed -->
+        
+        <!-- 1. WeMed (Oman & Project-Based) -->
         <article class="partner-card">
-          <span class="partner-region">GCC Region</span>
+          <div class="partner-card-header">
+            <span class="partner-region">GCC Region</span>
+            <span class="status-badge project">Project-Based</span>
+          </div>
           <h3>WeMed</h3>
-          <div class="partner-tagline">Advanced Medical Technology Partner</div>
-          <div class="partner-divider"></div>
-          <p>Through our strategic collaboration with <strong style="color:#fff;">WeMed</strong>, Azadipour delivers cutting-edge medical technology solutions across the Gulf Cooperation Council (GCC) region. This partnership strengthens our ability to support hospitals and healthcare institutions with innovative platforms, competitive terms, and dedicated regional expertise.</p>
+          <div class="partner-tagline">Advanced Medical Technology</div>
+          <p>In the Sultanate of Oman, our collaboration with <strong style="color:#fff;">WeMed</strong> is primarily project-based. We deliver cutting-edge medical technology solutions tailored to specific hospital infrastructure projects, ensuring dedicated regional expertise and competitive terms.</p>
         </article>
 
-        <!-- Brain Navi -->
+        <!-- 2. Periso (Active Partner) -->
         <article class="partner-card">
-          <span class="partner-region">Sultanate of Oman</span>
-          <h3>Brain Navi</h3>
-          <div class="partner-tagline">Surgical Robotics & Navigation Partner</div>
-          <div class="partner-divider"></div>
-          <p>In the Sultanate of Oman, we are proud to work alongside <strong style="color:#fff;">Brain Navi</strong> — a global innovator in surgical robotics and navigation. This collaboration enables us to introduce next-generation robotic precision and intelligent navigation systems to Omani hospitals, elevating surgical outcomes and clinical capability.</p>
+          <div class="partner-card-header">
+            <span class="partner-region">Switzerland</span>
+            <span class="status-badge active">Active Partner</span>
+          </div>
+          <h3>Periso SA</h3>
+          <div class="partner-tagline">Biomedical Engineering</div>
+          <p>Azadipour proudly represents <strong style="color:#fff;">Periso SA</strong>, a Swiss pioneer in non-invasive diamagnetic therapy and tissue regeneration systems, bringing advanced Swiss precision to rehabilitation and orthopedic clinics.</p>
         </article>
+
+        <!-- 3. Xishan (Specialized Projects) -->
+        <article class="partner-card">
+          <div class="partner-card-header">
+            <span class="partner-region">China</span>
+            <span class="status-badge special">Specialized Projects</span>
+          </div>
+          <h3>Xishan</h3>
+          <div class="partner-tagline">High-Tech Manufacturing</div>
+          <p>Our relationship with <strong style="color:#fff;">Xishan</strong> focuses on specialized projects, leveraging their advanced manufacturing capabilities to integrate high-tech medical equipment into complex, large-scale healthcare infrastructure developments.</p>
+        </article>
+
+        <!-- 4. Brain Navi (Active Partner) -->
+        <article class="partner-card">
+          <div class="partner-card-header">
+            <span class="partner-region">Taiwan / Oman</span>
+            <span class="status-badge active">Active Partner</span>
+          </div>
+          <h3>Brain Navi</h3>
+          <div class="partner-tagline">Surgical Robotics</div>
+          <p>We work alongside <strong style="color:#fff;">Brain Navi</strong> to introduce next-generation robotic precision and intelligent navigation systems to Omani hospitals, elevating surgical outcomes and clinical capability.</p>
+        </article>
+
+        <!-- 5. IG Medical (Coming Soon) -->
+        <article class="partner-card">
+          <div class="partner-card-header">
+            <span class="partner-region">Global</span>
+            <span class="status-badge coming">Coming Soon</span>
+          </div>
+          <h3>IG Medical</h3>
+          <div class="partner-tagline">Advanced Medical Equipment</div>
+          <p>Azadipour is in the final stages of formalizing a strategic alliance with <strong style="color:#fff;">IG Medical</strong>. This partnership will soon expand our portfolio with a new range of highly specialized medical and surgical equipment.</p>
+        </article>
+
+        <!-- 6. Smartmann Medical (Coming Soon) -->
+        <article class="partner-card">
+          <div class="partner-card-header">
+            <span class="partner-region">Global</span>
+            <span class="status-badge coming">Coming Soon</span>
+          </div>
+          <h3>Smartmann Medical</h3>
+          <div class="partner-tagline">Innovative Medical Supplies</div>
+          <p>Our upcoming collaboration with <strong style="color:#fff;">Smartmann Medical</strong> will focus on integrating innovative medical supplies and hospital solutions, further solidifying Azadipour's position as a complete healthcare supplier.</p>
+        </article>
+
       </div>
 
       <!-- Developing relationships -->
@@ -412,7 +487,7 @@
     </section>
   </main>
 
-  <!-- ✅ FIXED FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
