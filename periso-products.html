@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Periso SA Products | Diamagnetic Therapy Systems | Azadipour</title>
-  <meta name="description" content="Discover Periso SA's Swiss-made biomedical devices including CTU MEGA 20, CTU SHOCK WAVE, and CTU V-WAVE for non-invasive diamagnetic therapy, tissue regeneration, and pain management.">
+  <title>Physiotherapy & Rehabilitation Technology | Periso SA | Azadipour</title>
+  <meta name="description" content="Discover Periso SA's Swiss-made biomedical platforms for physiotherapy, pain management, and tissue regeneration. Explore CTU MEGA 20, CTU SHOCK WAVE, and CTU V-WAVE non-invasive therapies.">
+  <meta name="keywords" content="physiotherapy technology, rehabilitation equipment, diamagnetic therapy, shockwave therapy, CTU MEGA 20, tissue regeneration, pain management, Periso SA, Azadipour Medical">
   <meta name="theme-color" content="#08090b">
-  <link rel="canonical" href="https://azadipourmedical.com/periso-products.html">
+  <link rel="canonical" href="https://azadipourmedical.com/periso-physiotherapy.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,7 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* Periso Product Cards */
+    /* Physiotherapy Product Cards */
     .periso-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -116,6 +117,39 @@
     }
     .periso-spec-item span { color: #b8a47a; }
 
+    /* Clinical Indications Grid */
+    .clinical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .clinical-card {
+      padding: 28px;
+      border-left: 2px solid #b8a47a;
+      background: rgba(255,255,255,0.02);
+      border-radius: 0 4px 4px 0;
+      transition: var(--transition);
+    }
+    .clinical-card:hover {
+      background: rgba(184,164,122,0.05);
+    }
+    .clinical-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+    .clinical-card p {
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.6;
+      margin: 0;
+    }
+
     /* Technical Table */
     .periso-table-wrap {
       overflow-x: auto;
@@ -180,69 +214,60 @@
     @media (max-width: 650px) {
       .periso-card-body { padding: 22px; }
       .periso-card-body h3 { font-size: 23px; }
+      .clinical-grid { grid-template-columns: 1fr; }
     }
   </style>
 
-  <!-- ✅ UPDATED SCHEMA: ItemList replaces Product to fix Google Search Console Error -->
+  <!-- ✅ FIXED SCHEMA: MedicalWebPage & MedicalDevice (Removes Product errors) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CollectionPage",
-        "@id": "https://azadipourmedical.com/periso-products.html#webpage",
-        "url": "https://azadipourmedical.com/periso-products.html",
-        "name": "Periso SA Products | Diamagnetic Therapy Systems | Azadipour",
-        "isPartOf": { "@id": "https://azadipourmedical.com/#website" }
+        "@type": "MedicalWebPage",
+        "@id": "https://azadipourmedical.com/periso-physiotherapy.html#webpage",
+        "url": "https://azadipourmedical.com/periso-physiotherapy.html",
+        "name": "Physiotherapy & Rehabilitation Technology | Periso SA | Azadipour",
+        "description": "Swiss-made biomedical platforms for physiotherapy, pain management, and tissue regeneration.",
+        "isPartOf": { "@id": "https://azadipourmedical.com/#website" },
+        "about": { "@type": "MedicalSpecialty", "name": "Physiotherapy" }
       },
       {
         "@type": "ItemList",
-        "@id": "https://azadipourmedical.com/periso-products.html#itemlist",
-        "name": "Periso SA Biomedical Device Portfolio",
-        "description": "Swiss-made biomedical devices including CTU MEGA 20 and CTU SHOCK WAVE for non-invasive diamagnetic therapy.",
+        "@id": "https://azadipourmedical.com/periso-physiotherapy.html#itemlist",
+        "name": "Periso SA Physiotherapy & Rehabilitation Portfolio",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "item": {
-              "@type": "Product",
+              "@type": "MedicalDevice",
               "name": "CTU MEGA 20 Diamagnetic Pump",
-              "description": "High-intensity pulsed magnetic field device up to 2 Tesla for tissue regeneration and pain management.",
-              "brand": { "@type": "Brand", "name": "Periso SA" },
-              "url": "https://azadipourmedical.com/periso-products.html#ctu-mega-20"
+              "description": "High-intensity pulsed magnetic field device for physiotherapy, tissue regeneration, and pain management.",
+              "purpose": "Pain management and tissue regeneration",
+              "manufacturer": { "@type": "Organization", "name": "Periso SA" }
             }
           },
           {
             "@type": "ListItem",
             "position": 2,
             "item": {
-              "@type": "Product",
+              "@type": "MedicalDevice",
               "name": "CTU SHOCK WAVE System",
               "description": "Focal shockwave device with diamagnetic generator for orthopedic and pain therapy.",
-              "brand": { "@type": "Brand", "name": "Periso SA" },
-              "url": "https://azadipourmedical.com/periso-products.html#ctu-shock-wave"
+              "purpose": "Orthopedic pain therapy",
+              "manufacturer": { "@type": "Organization", "name": "Periso SA" }
             }
           },
           {
             "@type": "ListItem",
             "position": 3,
             "item": {
-              "@type": "Product",
-              "name": "CTU MEGA 20 NEURO",
-              "description": "Non-invasive neurological treatment platform (Coming Soon).",
-              "brand": { "@type": "Brand", "name": "Periso SA" },
-              "url": "https://azadipourmedical.com/periso-products.html#ctu-mega-20-neuro"
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "Product",
+              "@type": "MedicalDevice",
               "name": "CTU V-WAVE System",
-              "description": "Selective mechanical vibration device (50-150 Hz) for neuromuscular stimulation.",
-              "brand": { "@type": "Brand", "name": "Periso SA" },
-              "url": "https://azadipourmedical.com/periso-products.html#ctu-v-wave"
+              "description": "Selective mechanical vibration device for neuromuscular stimulation and rehabilitation.",
+              "purpose": "Neuromuscular rehabilitation",
+              "manufacturer": { "@type": "Organization", "name": "Periso SA" }
             }
           }
         ]
@@ -271,7 +296,6 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ PERFECTLY ALIGNED NAVIGATION MENU -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -302,18 +326,18 @@
     <section class="inner-hero">
       <div class="inner-hero-content">
         <div class="section-label" style="margin-bottom: 20px;">PERISO SA — SWISS BIOMEDICAL ENGINEERING</div>
-        <h1>Non-Invasive Therapy. <span>Swiss Precision.</span></h1>
-        <p>Azadipour brings Periso SA's advanced diamagnetic therapy systems to the GCC and Oman — Swiss-made biomedical devices engineered for tissue regeneration, pain management, and neurological rehabilitation without invasive procedures.</p>
+        <h1>Advancing Physiotherapy. <span>Restoring Movement.</span></h1>
+        <p>Azadipour brings Periso SA's advanced non-invasive therapy systems to the GCC and Oman — Swiss-made biomedical devices engineered specifically for physiotherapy, pain management, tissue regeneration, and neurological rehabilitation.</p>
       </div>
       <div class="inner-hero-decoration"></div>
     </section>
 
     <!-- INTRO / BRAND STATEMENT -->
     <section class="section">
-      <div class="section-label">01 — THE PERISO STANDARD</div>
+      <div class="section-label">01 — THE PERISO STANDARD IN REHABILITATION</div>
       <div class="section-heading">
-        <h2>Technology That <span>Evolves.</span></h2>
-        <p>Founded in Switzerland, Periso SA specializes in high-intensity pulsed magnetic fields and diamagnetic molecular acceleration (ADM). Their devices are TÜV-certified, ISO 13485 compliant, and carry the Swiss Made declaration of conformity — a guarantee of engineering excellence and clinical safety.</p>
+        <h2>Clinical Technology That <span>Evolves.</span></h2>
+        <p>Founded in Switzerland, Periso SA specializes in high-intensity pulsed magnetic fields and diamagnetic molecular acceleration (ADM). Their devices are TÜV-certified, ISO 13485 compliant, and carry the Swiss Made declaration of conformity — guaranteeing engineering excellence and clinical safety for physiotherapy and rehabilitation centers.</p>
       </div>
 
       <!-- CERTIFICATION BADGES -->
@@ -329,14 +353,14 @@
     <section class="section" style="padding-top: 0;">
       <div class="section-label">02 — BIOMEDICAL DEVICE PORTFOLIO</div>
       <div class="section-heading">
-        <h2>Four Platforms. <span>One Philosophy.</span></h2>
+        <h2>Three Platforms. <span>One Philosophy.</span></h2>
         <p>Each Periso system is built around the principle of selective biological interaction — delivering targeted physical energy to tissue without pain, without radiation, and without compromise.</p>
       </div>
 
       <div class="periso-grid">
 
         <!-- CTU MEGA 20 -->
-        <article class="periso-card" id="ctu-mega-20">
+        <article class="periso-card">
           <div class="periso-card-media">
             <div class="placeholder-text">
               <span>Diamagnetic Pump</span>
@@ -346,7 +370,7 @@
           <div class="periso-card-body">
             <span class="periso-tag">Physiotherapy & Regeneration</span>
             <h3>CTU MEGA 20 Diamagnetic Pump</h3>
-            <p>The flagship Periso platform. Generates high-intensity pulsed magnetic fields up to <strong>2 Tesla</strong> at low frequencies (1–7 Hz) to stimulate cellular repair, accelerate bone healing, and reduce inflammation — completely painlessly. Integrated radiofrequency diathermy (capacitive and resistive modes) extends its therapeutic range to inflammatory and aesthetic applications.</p>
+            <p>The flagship Periso platform. Generates high-intensity pulsed magnetic fields up to <strong>2 Tesla</strong> at low frequencies (1–7 Hz) to stimulate cellular repair, accelerate bone healing, and reduce inflammation. Indicated for fracture healing, musculoskeletal pain reduction, and post-traumatic edema drainage.</p>
             <div class="periso-specs">
               <div class="periso-spec-item"><span>◆</span> 2 Tesla Magnetic Field</div>
               <div class="periso-spec-item"><span>◆</span> 1–7 Hz Frequency</div>
@@ -356,7 +380,7 @@
         </article>
 
         <!-- CTU SHOCK WAVE -->
-        <article class="periso-card" id="ctu-shock-wave">
+        <article class="periso-card">
           <div class="periso-card-media">
             <div class="placeholder-text">
               <span>Focal Shockwave</span>
@@ -366,7 +390,7 @@
           <div class="periso-card-body">
             <span class="periso-tag">Pain Therapy & Orthopedics</span>
             <h3>CTU SHOCK WAVE System</h3>
-            <p>The world's first focal shockwave device with a diamagnetic generator. Combines acoustic shockwave precision with a 2-Tesla magnetic field to amplify bio-stimulation, reduce local inflammation, and accelerate recovery in orthopedic and musculoskeletal conditions — without the discomfort of traditional shockwave therapy.</p>
+            <p>The world's first focal shockwave device with a diamagnetic generator. Combines acoustic shockwave precision with a 2-Tesla magnetic field to amplify bio-stimulation, reduce local inflammation, and accelerate recovery in orthopedic conditions. Completely painless compared to traditional shockwave therapy.</p>
             <div class="periso-specs">
               <div class="periso-spec-item"><span>◆</span> Diamagnetic Generator</div>
               <div class="periso-spec-item"><span>◆</span> Focal Acoustic Lenses</div>
@@ -375,28 +399,8 @@
           </div>
         </article>
 
-        <!-- CTU MEGA 20 NEURO -->
-        <article class="periso-card" id="ctu-mega-20-neuro">
-          <div class="periso-card-media">
-            <div class="placeholder-text">
-              <span>Coming Soon</span>
-              CTU MEGA 20 NEURO
-            </div>
-          </div>
-          <div class="periso-card-body">
-            <span class="periso-tag">Neurological Rehabilitation</span>
-            <h3>CTU MEGA 20 NEURO</h3>
-            <p>A cutting-edge evolution of the MEGA 20 platform, specifically configured for non-invasive neurological treatment. Designed to support neurorehabilitation pathways through targeted diamagnetic stimulation — currently in advanced development and announced as "Coming Soon" by Periso SA.</p>
-            <div class="periso-specs">
-              <div class="periso-spec-item"><span>◆</span> Neurological Focus</div>
-              <div class="periso-spec-item"><span>◆</span> Non-Invasive</div>
-              <div class="periso-spec-item"><span>◆</span> Advanced Development</div>
-            </div>
-          </div>
-        </article>
-
         <!-- CTU V-WAVE -->
-        <article class="periso-card" id="ctu-v-wave">
+        <article class="periso-card">
           <div class="periso-card-media">
             <div class="placeholder-text">
               <span>Selective Vibration</span>
@@ -410,7 +414,6 @@
             <div class="periso-specs">
               <div class="periso-spec-item"><span>◆</span> 50–150 Hz Range</div>
               <div class="periso-spec-item"><span>◆</span> EMG Biofeedback</div>
-              <!-- ✅ FIXED TYPO: periso-specs-item -> periso-spec-item -->
               <div class="periso-spec-item"><span>◆</span> Muscle Re-education</div>
             </div>
           </div>
@@ -419,9 +422,35 @@
       </div>
     </section>
 
+    <!-- CLINICAL INDICATIONS -->
+    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <div class="section-label">03 — CLINICAL INDICATIONS</div>
+      <div class="section-heading">
+        <h2>Where Diamagnetic <span>Therapy Delivers.</span></h2>
+      </div>
+      <div class="clinical-grid">
+        <div class="clinical-card">
+          <h4>Orthopedics & Traumatology</h4>
+          <p>Fracture healing acceleration, bone callus formation, and post-surgical recovery.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Musculoskeletal Disorders</h4>
+          <p>Pain management, inflammation reduction, and tissue regeneration in rehabilitation settings.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Sports Medicine</h4>
+          <p>Accelerated recovery from soft-tissue injuries and performance-related strain.</p>
+        </div>
+        <div class="clinical-card">
+          <h4>Neurological Rehabilitation</h4>
+          <p>Supporting neurorehabilitation pathways and motor neuron activation through targeted stimulation.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- TECHNICAL SPECIFICATIONS (CTU MEGA 20) -->
     <section class="section" style="padding-top: 0;">
-      <div class="section-label">03 — TECHNICAL REFERENCE</div>
+      <div class="section-label">04 — TECHNICAL REFERENCE</div>
       <div class="section-heading">
         <h2>CTU MEGA 20 <span>Specifications.</span></h2>
       </div>
@@ -449,32 +478,6 @@
       <p style="font-size: 11px; color: #6b7280; margin-top: 14px;">* Specifications sourced from Periso SA official technical documentation. Configurations may vary by model and region.</p>
     </section>
 
-    <!-- CLINICAL APPLICATIONS -->
-    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">
-      <div class="section-label">04 — CLINICAL APPLICATIONS</div>
-      <div class="section-heading">
-        <h2>Where Diamagnetic <span>Therapy Delivers.</span></h2>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 40px;">
-        <div style="padding: 24px; border-left: 2px solid #b8a47a;">
-          <h4 style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #e5e7eb; margin-bottom: 8px;">Orthopedics</h4>
-          <p style="font-size: 13px; color: #9ca3af; line-height: 1.6; margin: 0;">Fracture healing acceleration, bone callus formation, and post-surgical recovery.</p>
-        </div>
-        <div style="padding: 24px; border-left: 2px solid #b8a47a;">
-          <h4 style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #e5e7eb; margin-bottom: 8px;">Physiotherapy</h4>
-          <p style="font-size: 13px; color: #9ca3af; line-height: 1.6; margin: 0;">Pain management, inflammation reduction, and tissue regeneration in rehabilitation settings.</p>
-        </div>
-        <div style="padding: 24px; border-left: 2px solid #b8a47a;">
-          <h4 style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #e5e7eb; margin-bottom: 8px;">Sports Medicine</h4>
-          <p style="font-size: 13px; color: #9ca3af; line-height: 1.6; margin: 0;">Accelerated recovery from soft-tissue injuries and performance-related strain.</p>
-        </div>
-        <div style="padding: 24px; border-left: 2px solid #b8a47a;">
-          <h4 style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #e5e7eb; margin-bottom: 8px;">Aesthetic Medicine</h4>
-          <p style="font-size: 13px; color: #9ca3af; line-height: 1.6; margin: 0;">Non-invasive diathermy applications for skin and connective tissue protocols.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- CTA -->
     <section class="section contact-section">
       <div class="section-label">EXPLORE PERISO</div>
@@ -485,7 +488,7 @@
 
   </main>
 
-  <!-- ✅ PERFECTLY ALIGNED FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
