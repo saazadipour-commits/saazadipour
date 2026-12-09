@@ -157,7 +157,7 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ FIXED NAVIGATION MENU -->
+      <!-- ✅ UPDATED NAVIGATION MENU (No Company Names in Products) -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -169,7 +169,10 @@
             <a href="robotic.html">Robotic Surgery</a>
             <a href="cardiac.html">Cardiovascular</a>
             <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
-            <a href="periso-products.html">Periso Biomedical</a>
+            <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
+            <a href="xishan-products.html">MIS & Surgical Power</a>
+            <a href="operating-room-solutions.html">Operating Room Solutions</a>
+            <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
           </div>
         </div>
         <a href="partners.html">Global Partnerships</a>
@@ -295,7 +298,7 @@
     </section>
   </main>
 
-  <!-- ✅ FIXED FOOTER -->
+  <!-- ✅ UPDATED FOOTER (No Company Names in Products) -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -319,7 +322,10 @@
         <a href="robotic.html">Robotic Surgery</a>
         <a href="cardiac.html">Cardiovascular</a>
         <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
-        <a href="periso-products.html">Periso Biomedical</a>
+        <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
+        <a href="xishan-products.html">MIS & Surgical Power</a>
+        <a href="operating-room-solutions.html">Operating Room Solutions</a>
+        <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
       </div>
       
       <div class="footer-column">
@@ -338,7 +344,7 @@
   
   <script src="script.js" defer></script>
 
-  <!-- ✅ LUXURY CHART INITIALIZATION -->
+  <!-- ✅ FULLY FIXED & LUXURY CHART INITIALIZATION -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const options = {
@@ -382,8 +388,15 @@
           curve: 'smooth', 
           width: 3 
         },
+        // ✅ DISABLE DATA LABELS TO PREVENT OVERLAPPING
+        dataLabels: { 
+          enabled: false 
+        },
         markers: {
-          size: 0,
+          size: 4,
+          colors: ['#c9a86a'],
+          strokeColors: '#fff',
+          strokeWidth: 2,
           hover: { size: 6 }
         },
         xaxis: {
@@ -422,24 +435,19 @@
             title: { formatter: () => "Valuation: " }
           }
         },
-        // ✅ KEY ANNOTATIONS FOR EXECUTIVE TRUST
+        // ✅ ADJUSTED ANNOTATIONS FOR CLEAN SPACING
         annotations: {
           points: [
             {
               x: new Date('2026-09-27').getTime(),
               y: 400000,
-              marker: {
-                size: 6,
-                fillColor: '#fff',
-                strokeColor: '#c9a86a',
-                strokeWidth: 3,
-                radius: 2
-              },
+              marker: { size: 0 },
               label: {
                 borderColor: '#c9a86a',
                 borderWidth: 1,
                 text: 'Initial Capital: 400k',
                 textAnchor: 'middle',
+                offsetY: 35, // Pushed further down
                 style: {
                   background: '#0d0f12',
                   color: '#fff',
@@ -452,18 +460,13 @@
             {
               x: new Date('2026-12-28').getTime(),
               y: 680000,
-              marker: {
-                size: 6,
-                fillColor: '#FFD700',
-                strokeColor: '#fff',
-                strokeWidth: 2,
-                radius: 2
-              },
+              marker: { size: 0 },
               label: {
                 borderColor: '#FFD700',
                 borderWidth: 1,
                 text: 'Peak: 680k OMR',
                 textAnchor: 'middle',
+                offsetY: -25, // Pushed further up
                 style: {
                   background: 'rgba(255, 215, 0, 0.1)',
                   color: '#FFD700',
@@ -476,18 +479,13 @@
             {
               x: new Date('2027-01-01').getTime(),
               y: 600000,
-              marker: {
-                size: 6,
-                fillColor: '#cbd1d7',
-                strokeColor: '#c9a86a',
-                strokeWidth: 3,
-                radius: 2
-              },
+              marker: { size: 0 },
               label: {
                 borderColor: '#cbd1d7',
                 borderWidth: 1,
                 text: 'Current Offering: 600k',
                 textAnchor: 'middle',
+                offsetY: 35, // Pushed further down
                 style: {
                   background: '#0d0f12',
                   color: '#cbd1d7',
