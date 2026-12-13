@@ -16,7 +16,6 @@
 
   <!-- Custom Luxury Styles for About Page -->
   <style>
-    /* Base Animations */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
@@ -25,7 +24,6 @@
     .delay-1 { animation-delay: 0.2s; }
     .delay-2 { animation-delay: 0.4s; }
 
-    /* Luxury Hero */
     .about-hero {
       position: relative;
       min-height: 60vh;
@@ -36,7 +34,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    /* Editorial Overview Grid */
     .editorial-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -94,7 +91,6 @@
       color: #fff;
     }
 
-    /* Vision Parallax Section */
     .vision-parallax {
       position: relative;
       padding: 120px 24px;
@@ -125,7 +121,6 @@
       color: var(--silver);
     }
 
-    /* Luxury Mission Cards */
     .mission-grid-luxury {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -176,7 +171,6 @@
       line-height: 1.8;
     }
 
-    /* Ultra Luxury Credentials */
     .credentials-luxury-wrapper {
       margin-top: 70px;
       padding: 50px;
@@ -289,24 +283,40 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ FIXED NAVIGATION MENU (No Company Names in Products) -->
+      <!-- ✅ UPDATED MEGA MENU NAVIGATION -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html" class="active">About Us</a>
         <a href="index.html#global-network">Global Presence</a>
-        <div class="nav-dropdown">
+        
+        <div class="nav-item-mega">
           <a href="medical.html" class="nav-dropdown-toggle">Medical Technology ▾</a>
-          <div class="nav-dropdown-menu">
-            <a href="medical.html">Technology Overview</a>
-            <a href="robotic.html">Robotic Surgery</a>
-            <a href="cardiac.html">Cardiovascular</a>
-            <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
-            <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-            <a href="xishan-products.html">MIS & Surgical Power</a>
-            <a href="operating-room-solutions.html">Operating Room Solutions</a>
-            <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
+          <div class="mega-menu">
+            <div class="mega-menu-inner">
+              
+              <div class="mega-column">
+                <h4>Surgical Systems</h4>
+                <a href="robotic.html">Robotic Surgery <span>Advanced Surgical Platforms</span></a>
+                <a href="cardiac.html">Cardiovascular <span>Cardiac & Cath Lab Technologies</span></a>
+                <a href="minimally-invasive-surgery.html">MIS & Surgical Power <span>Precision Surgical Instruments</span></a>
+              </div>
+
+              <div class="mega-column">
+                <h4>Clinical Infrastructure</h4>
+                <a href="operating-room-solutions.html">Operating Room Solutions <span>Tables, Lights & Imaging</span></a>
+                <a href="medical-laboratory-culture-media.html">Laboratory Products <span>Culture Media & Diagnostics</span></a>
+              </div>
+
+              <div class="mega-column">
+                <h4>Therapeutics & Rehabilitation</h4>
+                <a href="periso-products.html">Rehabilitation & Physiotherapy <span>Swiss Physiotherapy Platforms</span></a>
+                <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics <span>Targeted Non-Surgical Solutions</span></a>
+              </div>
+
+            </div>
           </div>
         </div>
+        
         <a href="partners.html">Global Partnerships</a>
         <a href="projects.html">Projects</a>
         <a href="media.html">Media</a>
@@ -433,7 +443,7 @@
     </section>
   </main>
 
-  <!-- ✅ FIXED FOOTER (No Company Names in Products) -->
+  <!-- ✅ FIXED FOOTER (No Company Names) -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -458,7 +468,7 @@
         <a href="cardiac.html">Cardiovascular</a>
         <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
         <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-        <a href="xishan-products.html">MIS & Surgical Power</a>
+        <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
         <a href="operating-room-solutions.html">Operating Room Solutions</a>
         <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
       </div>
