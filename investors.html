@@ -18,7 +18,44 @@
   <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
   <style>
-    /* Luxury enhancements specifically for the Investors page */
+    /* =========================================
+       LUXURY MEGA MENU (Desktop Only)
+       ========================================= */
+    @media (min-width: 1051px) {
+      .nav-item-mega { position: static; }
+      .mega-menu {
+        position: absolute; top: 100%; left: 0; width: 100%;
+        background: rgba(10, 12, 14, 0.98); backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--border); border-top: 1px solid var(--border);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+        display: none; padding: 40px 0; z-index: 1000;
+      }
+      .nav-item-mega:hover .mega-menu { display: block; animation: fadeInMenu 0.3s ease forwards; }
+      @keyframes fadeInMenu { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .mega-menu-inner {
+        width: min(var(--container), calc(100% - 48px)); margin: 0 auto;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      }
+      .mega-column h4 {
+        color: var(--gold); font-family: "Inter", sans-serif; font-size: 11px;
+        font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+        margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;
+      }
+      .mega-column a {
+        display: block; color: var(--text-soft); font-size: 13px;
+        padding: 10px 0; letter-spacing: 0.5px; transition: var(--transition); border-bottom: none !important;
+      }
+      .mega-column a:hover { color: #fff; padding-left: 5px; }
+      .mega-column a span { display: block; font-size: 11px; color: var(--silver-dark); margin-top: 4px; }
+      .mobile-menu { display: none !important; }
+    }
+    @media (max-width: 1050px) {
+      .mega-menu { display: none !important; }
+    }
+
+    /* =========================================
+       INVESTOR PAGE CUSTOM STYLES
+       ========================================= */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -123,6 +160,7 @@
     @media (max-width: 900px) {
       .metrics-grid { grid-template-columns: 1fr; }
       .chart-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+      .chart-container { padding: 20px; }
     }
   </style>
 
@@ -157,24 +195,47 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ UPDATED NAVIGATION MENU (No Company Names in Products) -->
+      <!-- ✅ UPDATED MEGA MENU NAVIGATION -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="index.html#global-network">Global Presence</a>
-        <div class="nav-dropdown">
+        
+        <div class="nav-dropdown nav-item-mega">
           <a href="medical.html" class="nav-dropdown-toggle">Medical Technology ▾</a>
-          <div class="nav-dropdown-menu">
+          <div class="mega-menu">
+            <div class="mega-menu-inner">
+              <div class="mega-column">
+                <h4>Surgical Systems</h4>
+                <a href="robotic.html">Robotic Surgery <span>Advanced Surgical Platforms</span></a>
+                <a href="cardiac.html">Cardiovascular <span>Cardiac & Cath Lab Technologies</span></a>
+                <a href="minimally-invasive-surgery.html">MIS & Surgical Power <span>Precision Surgical Instruments</span></a>
+              </div>
+              <div class="mega-column">
+                <h4>Clinical Infrastructure</h4>
+                <a href="operating-room-solutions.html">Operating Room Solutions <span>Tables, Lights & Imaging</span></a>
+                <a href="medical-laboratory-culture-media.html">Laboratory Products <span>Culture Media & Diagnostics</span></a>
+              </div>
+              <div class="mega-column">
+                <h4>Therapeutics & Rehabilitation</h4>
+                <a href="periso-products.html">Rehabilitation & Physiotherapy <span>Swiss Physiotherapy Platforms</span></a>
+                <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics <span>Targeted Non-Surgical Solutions</span></a>
+              </div>
+            </div>
+          </div>
+          <!-- Mobile Fallback Dropdown -->
+          <div class="nav-dropdown-menu mobile-menu">
             <a href="medical.html">Technology Overview</a>
             <a href="robotic.html">Robotic Surgery</a>
             <a href="cardiac.html">Cardiovascular</a>
             <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
             <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-            <a href="xishan-products.html">MIS & Surgical Power</a>
+            <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
             <a href="operating-room-solutions.html">Operating Room Solutions</a>
             <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
           </div>
         </div>
+        
         <a href="partners.html">Global Partnerships</a>
         <a href="projects.html">Projects</a>
         <a href="media.html">Media</a>
@@ -201,7 +262,7 @@
       <div class="section-label">01 — COMPANY VALUATION & EQUITY</div>
       <div class="section-heading">
         <h2>A Transparent <span>Investment Journey.</span></h2>
-        <p>Since our initial registration in September 2026 with a base capital of <strong>400,000 OMR</strong>, Azadipour Medical has experienced rapid strategic growth, reaching a peak valuation of <strong>680,000 OMR</strong>. Following a strategic market consolidation, we are now opening up to <strong>40% equity</strong> at a highly competitive current valuation of <strong>600,000 OMR</strong> to accelerate the SA Smart Hospital project.</p>
+        <p>Since our initial registration in September 2026 with a base capital of <strong>400,000 OMR</strong>, Azadipour Medical has experienced rapid strategic growth, reaching a peak valuation of <strong>850,000 OMR</strong>. Following a strategic market consolidation, we are now opening up to <strong>40% equity</strong> at a highly competitive current valuation of <strong>800,000 OMR</strong> to accelerate the SA Smart Hospital project.</p>
       </div>
 
       <!-- Metrics Cards -->
@@ -212,11 +273,11 @@
         </div>
         <div class="metric-card peak">
           <h4>Peak Valuation (Dec 2026)</h4>
-          <div class="value">680,000 <span>OMR</span></div>
+          <div class="value">850,000 <span>OMR</span></div>
         </div>
         <div class="metric-card">
           <h4>Current Offering (Jan 2027)</h4>
-          <div class="value">600,000 <span>OMR</span></div>
+          <div class="value">800,000 <span>OMR</span></div>
         </div>
       </div>
 
@@ -298,7 +359,7 @@
     </section>
   </main>
 
-  <!-- ✅ UPDATED FOOTER (No Company Names in Products) -->
+  <!-- ✅ UPDATED FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -323,7 +384,7 @@
         <a href="cardiac.html">Cardiovascular</a>
         <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
         <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-        <a href="xishan-products.html">MIS & Surgical Power</a>
+        <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
         <a href="operating-room-solutions.html">Operating Room Solutions</a>
         <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
       </div>
@@ -352,18 +413,17 @@
           name: 'Valuation',
           data: [
             { x: '2026-09-27', y: 400000 }, // Initial Capital
-            { x: '2026-10-10', y: 415000 }, 
-            { x: '2026-10-25', y: 460000 }, 
-            { x: '2026-11-12', y: 445000 }, // Dip
-            { x: '2026-11-28', y: 530000 },
-            { x: '2026-12-15', y: 610000 },
-            { x: '2026-12-28', y: 680000 }, // Peak Valuation
-            { x: '2027-01-01', y: 600000 }  // Current Offering (Market Adjustment)
+            { x: '2026-10-15', y: 430000 }, 
+            { x: '2026-11-05', y: 520000 }, 
+            { x: '2026-11-20', y: 500000 }, // Dip
+            { x: '2026-12-10', y: 680000 },
+            { x: '2026-12-28', y: 850000 }, // Peak Valuation
+            { x: '2027-01-05', y: 800000 }  // Current Offering
           ]
         }],
         chart: {
           type: 'area',
-          height: 400,
+          height: 380,
           fontFamily: 'Inter, sans-serif',
           background: 'transparent',
           toolbar: { show: false },
@@ -410,8 +470,8 @@
         },
         yaxis: {
           min: 350000,
-          max: 750000,
-          tickAmount: 4,
+          max: 900000,
+          tickAmount: 5,
           labels: {
             style: { colors: '#89929b', fontSize: '12px' },
             formatter: function (value) { 
@@ -459,12 +519,12 @@
             },
             {
               x: new Date('2026-12-28').getTime(),
-              y: 680000,
+              y: 850000,
               marker: { size: 0 },
               label: {
                 borderColor: '#FFD700',
                 borderWidth: 1,
-                text: 'Peak: 680k OMR',
+                text: 'Peak: 850k OMR',
                 textAnchor: 'middle',
                 offsetY: -25, // Pushed further up
                 style: {
@@ -477,13 +537,13 @@
               }
             },
             {
-              x: new Date('2027-01-01').getTime(),
-              y: 600000,
+              x: new Date('2027-01-05').getTime(),
+              y: 800000,
               marker: { size: 0 },
               label: {
                 borderColor: '#cbd1d7',
                 borderWidth: 1,
-                text: 'Current Offering: 600k',
+                text: 'Current Offering: 800k',
                 textAnchor: 'middle',
                 offsetY: 35, // Pushed further down
                 style: {
