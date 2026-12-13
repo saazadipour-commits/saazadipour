@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Global Partnerships | Azadipour</title>
-  <meta name="description" content="Azadipour strengthens strategic alliances with international medical technology leaders — including WeMed, Periso, Xishan, Brain Navi, IG Medical, and Smartmann Medical.">
+  <meta name="description" content="Azadipour strengthens strategic alliances with international medical technology leaders — including WeMed, Periso, Xishan, Brain Navi, IG Medical, Smartmann Medical, Bioconcept, and MegaGen.">
   <meta name="theme-color" content="#08090b">
   <link rel="canonical" href="https://azadipourmedical.com/partners.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
@@ -39,6 +39,41 @@
   </script>
 
   <style>
+    /* =========================================
+       LUXURY MEGA MENU (Desktop Only)
+       ========================================= */
+    @media (min-width: 1051px) {
+      .nav-item-mega { position: static; }
+      .mega-menu {
+        position: absolute; top: 100%; left: 0; width: 100%;
+        background: rgba(10, 12, 14, 0.98); backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--border); border-top: 1px solid var(--border);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+        display: none; padding: 40px 0; z-index: 1000;
+      }
+      .nav-item-mega:hover .mega-menu { display: block; animation: fadeInMenu 0.3s ease forwards; }
+      @keyframes fadeInMenu { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .mega-menu-inner {
+        width: min(var(--container), calc(100% - 48px)); margin: 0 auto;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      }
+      .mega-column h4 {
+        color: var(--gold); font-family: "Inter", sans-serif; font-size: 11px;
+        font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+        margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;
+      }
+      .mega-column a {
+        display: block; color: var(--text-soft); font-size: 13px;
+        padding: 10px 0; letter-spacing: 0.5px; transition: var(--transition); border-bottom: none !important;
+      }
+      .mega-column a:hover { color: #fff; padding-left: 5px; }
+      .mega-column a span { display: block; font-size: 11px; color: var(--silver-dark); margin-top: 4px; }
+      .mobile-menu { display: none !important; }
+    }
+    @media (max-width: 1050px) {
+      .mega-menu { display: none !important; }
+    }
+
     /* ---- Partnership Layout & Cards ---- */
     .partner-showcase {
       display: grid;
@@ -76,9 +111,7 @@
       box-shadow: 0 15px 40px rgba(0,0,0,0.6);
     }
 
-    .partner-card:hover::before {
-      width: 100px;
-    }
+    .partner-card:hover::before { width: 100px; }
 
     .partner-card-header {
       display: flex;
@@ -114,7 +147,6 @@
       white-space: nowrap;
     }
     .status-badge.active { background: rgba(40, 167, 69, 0.1); border: 1px solid rgba(40, 167, 69, 0.3); color: #28a745; }
-    /* ✅ Added Inactive Badge Style */
     .status-badge.inactive { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2); color: #89929b; }
     .status-badge.coming { background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.3); color: #FFD700; }
     .status-badge.special { background: rgba(135, 206, 235, 0.1); border: 1px solid rgba(135, 206, 235, 0.3); color: #87CEEB; }
@@ -153,9 +185,7 @@
       margin-top: 70px;
       padding: 44px 48px;
       border-radius: 4px;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(201,168,106,0.14) 0%, transparent 55%),
-        linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+      background: radial-gradient(circle at 15% 20%, rgba(201,168,106,0.14) 0%, transparent 55%), linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
       border: 1px solid rgba(201,168,106,0.18);
       display: grid;
       grid-template-columns: auto 1fr;
@@ -164,109 +194,37 @@
     }
 
     .expo-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
+      width: 68px; height: 68px; border-radius: 50%;
       border: 1px solid rgba(201,168,106,0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      color: #c9a86a;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #c9a86a;
     }
 
-    .expo-strip h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      font-weight: 500;
-      color: #fff;
-      margin: 0 0 10px;
-    }
+    .expo-strip h3 { font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 500; color: #fff; margin: 0 0 10px; }
+    .expo-strip p { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.6); margin: 0; }
 
-    .expo-strip p {
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      line-height: 1.8;
-      color: rgba(255,255,255,0.6);
-      margin: 0;
-    }
-
-    .expo-cities {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
+    .expo-cities { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .expo-cities span {
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #c9a86a;
-      padding: 5px 12px;
-      border: 1px solid rgba(201,168,106,0.25);
-      border-radius: 2px;
+      font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; color: #c9a86a;
+      padding: 5px 12px; border: 1px solid rgba(201,168,106,0.25); border-radius: 2px;
     }
 
     /* Growth roadmap */
-    .growth-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-      margin-top: 50px;
-    }
+    .growth-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 50px; }
+    .growth-item { padding: 34px 28px; border-left: 1px solid rgba(201,168,106,0.25); transition: border-color 0.4s ease; }
+    .growth-item:hover { border-left-color: #c9a86a; }
+    .growth-step { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 400; color: rgba(201,168,106,0.55); line-height: 1; margin-bottom: 18px; }
+    .growth-item h4 { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.5px; color: #fff; margin: 0 0 12px; }
+    .growth-item p { font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.8; color: rgba(255,255,255,0.55); margin: 0; }
 
-    .growth-item {
-      padding: 34px 28px;
-      border-left: 1px solid rgba(201,168,106,0.25);
-      transition: border-color 0.4s ease;
-    }
-
-    .growth-item:hover {
-      border-left-color: #c9a86a;
-    }
-
-    .growth-step {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
-      font-weight: 400;
-      color: rgba(201,168,106,0.55);
-      line-height: 1;
-      margin-bottom: 18px;
-    }
-
-    .growth-item h4 {
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: #fff;
-      margin: 0 0 12px;
-    }
-
-    .growth-item p {
-      font-family: 'Inter', sans-serif;
-      font-size: 13.5px;
-      line-height: 1.8;
-      color: rgba(255,255,255,0.55);
-      margin: 0;
-    }
-
-    @media (max-width: 1050px) {
-      .partner-showcase { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 1050px) { .partner-showcase { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 900px) {
       .expo-strip { grid-template-columns: 1fr; text-align: left; padding: 34px 28px; }
       .growth-list { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
     }
-    @media (max-width: 650px) {
-      .partner-showcase { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 650px) { .partner-showcase { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -289,24 +247,47 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ UPDATED NAVIGATION MENU (No Company Names) -->
+      <!-- ✅ UPDATED MEGA MENU NAVIGATION -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="index.html#global-network">Global Presence</a>
-        <div class="nav-dropdown">
+        
+        <div class="nav-dropdown nav-item-mega">
           <a href="medical.html" class="nav-dropdown-toggle">Medical Technology ▾</a>
-          <div class="nav-dropdown-menu">
+          <div class="mega-menu">
+            <div class="mega-menu-inner">
+              <div class="mega-column">
+                <h4>Surgical Systems</h4>
+                <a href="robotic.html">Robotic Surgery <span>Advanced Surgical Platforms</span></a>
+                <a href="cardiac.html">Cardiovascular <span>Cardiac & Cath Lab Technologies</span></a>
+                <a href="minimally-invasive-surgery.html">MIS & Surgical Power <span>Precision Surgical Instruments</span></a>
+              </div>
+              <div class="mega-column">
+                <h4>Clinical Infrastructure</h4>
+                <a href="operating-room-solutions.html">Operating Room Solutions <span>Tables, Lights & Imaging</span></a>
+                <a href="medical-laboratory-culture-media.html">Laboratory Products <span>Culture Media & Diagnostics</span></a>
+              </div>
+              <div class="mega-column">
+                <h4>Therapeutics & Rehabilitation</h4>
+                <a href="periso-products.html">Rehabilitation & Physiotherapy <span>Swiss Physiotherapy Platforms</span></a>
+                <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics <span>Targeted Non-Surgical Solutions</span></a>
+              </div>
+            </div>
+          </div>
+          <!-- Mobile Fallback Dropdown -->
+          <div class="nav-dropdown-menu mobile-menu">
             <a href="medical.html">Technology Overview</a>
             <a href="robotic.html">Robotic Surgery</a>
             <a href="cardiac.html">Cardiovascular</a>
             <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
             <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-            <a href="xishan-products.html">MIS & Surgical Power</a>
+            <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
             <a href="operating-room-solutions.html">Operating Room Solutions</a>
             <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
           </div>
         </div>
+        
         <a href="partners.html" class="active">Global Partnerships</a>
         <a href="projects.html">Projects</a>
         <a href="media.html">Media</a>
@@ -340,7 +321,7 @@
       </div>
     </section>
 
-    <!-- 02 — CURRENT PARTNERS (UPDATED WITH 6 PARTNERS & STATUSES) -->
+    <!-- 02 — CURRENT PARTNERS -->
     <section class="section about-vision">
       <div class="section-label">02 — OUR STRATEGIC PARTNERS</div>
       <div class="vision-content">
@@ -350,7 +331,7 @@
 
       <div class="partner-showcase">
         
-        <!-- 1. WeMed (Oman & Project-Based) -->
+        <!-- 1. WeMed -->
         <article class="partner-card">
           <div class="partner-card-header">
             <span class="partner-region">GCC Region</span>
@@ -361,7 +342,7 @@
           <p>In the Sultanate of Oman, our collaboration with <strong style="color:#fff;">WeMed</strong> is primarily project-based. We deliver cutting-edge medical technology solutions tailored to specific hospital infrastructure projects, ensuring dedicated regional expertise and competitive terms.</p>
         </article>
 
-        <!-- 2. Periso (Active Partner) -->
+        <!-- 2. Periso -->
         <article class="partner-card">
           <div class="partner-card-header">
             <span class="partner-region">Switzerland</span>
@@ -372,7 +353,7 @@
           <p>Azadipour proudly represents <strong style="color:#fff;">Periso SA</strong>, a Swiss pioneer in non-invasive diamagnetic therapy and tissue regeneration systems, bringing advanced Swiss precision to rehabilitation and orthopedic clinics.</p>
         </article>
 
-        <!-- 3. Xishan (Specialized Projects) -->
+        <!-- 3. Xishan -->
         <article class="partner-card">
           <div class="partner-card-header">
             <span class="partner-region">China</span>
@@ -383,7 +364,7 @@
           <p>Our relationship with <strong style="color:#fff;">Xishan</strong> focuses on specialized projects, leveraging their advanced manufacturing capabilities to integrate high-tech medical equipment into complex, large-scale healthcare infrastructure developments.</p>
         </article>
 
-        <!-- 4. Brain Navi (Inactive Partner) - ✅ CHANGED TO INACTIVE -->
+        <!-- 4. Brain Navi (Inactive) -->
         <article class="partner-card">
           <div class="partner-card-header">
             <span class="partner-region">Taiwan / Oman</span>
@@ -394,26 +375,48 @@
           <p>Our collaboration with <strong style="color:#fff;">Brain Navi</strong> is currently inactive. We previously worked alongside them to introduce robotic precision and intelligent navigation systems to Omani hospitals, and we remain open to future strategic alignments.</p>
         </article>
 
-        <!-- 5. IG Medical (Coming Soon) -->
+        <!-- 5. IG Medical (Project-Based) -->
         <article class="partner-card">
           <div class="partner-card-header">
             <span class="partner-region">Global</span>
-            <span class="status-badge coming">Coming Soon</span>
+            <span class="status-badge project">Project-Based</span>
           </div>
           <h3>IG Medical</h3>
           <div class="partner-tagline">Advanced Medical Equipment</div>
-          <p>Azadipour is in the final stages of formalizing a strategic alliance with <strong style="color:#fff;">IG Medical</strong>. This partnership will soon expand our portfolio with a new range of highly specialized medical and surgical equipment.</p>
+          <p>Our collaboration with <strong style="color:#fff;">IG Medical</strong> is executed on a project basis. This partnership expands our portfolio with highly specialized medical and surgical equipment, specifically tailored to the unique requirements of individual hospital projects.</p>
         </article>
 
-        <!-- 6. Smartmann Medical (Coming Soon) -->
+        <!-- 6. Smartmann Medical (GCC - Excluding UAE) -->
         <article class="partner-card">
           <div class="partner-card-header">
-            <span class="partner-region">Global</span>
-            <span class="status-badge coming">Coming Soon</span>
+            <span class="partner-region">GCC (Excl. UAE)</span>
+            <span class="status-badge active">Active Partner</span>
           </div>
           <h3>Smartmann Medical</h3>
           <div class="partner-tagline">Innovative Medical Supplies</div>
-          <p>Our upcoming collaboration with <strong style="color:#fff;">Smartmann Medical</strong> will focus on integrating innovative medical supplies and hospital solutions, further solidifying Azadipour's position as a complete healthcare supplier.</p>
+          <p>Our strategic collaboration with <strong style="color:#fff;">Smartmann Medical</strong> focuses on integrating innovative medical supplies and minimally invasive therapeutics. Azadipour represents Smartmann across the GCC region, excluding the United Arab Emirates.</p>
+        </article>
+
+        <!-- 7. Bioconcept (Dental - Coming Soon) -->
+        <article class="partner-card">
+          <div class="partner-card-header">
+            <span class="partner-region">Dental</span>
+            <span class="status-badge coming">Coming Soon</span>
+          </div>
+          <h3>Bioconcept</h3>
+          <div class="partner-tagline">Dental Implants & Biomaterials</div>
+          <p>Azadipour is preparing to launch a strategic partnership with <strong style="color:#fff;">Bioconcept</strong>, a renowned provider of high-quality dental implants and biomaterials. This collaboration will soon expand our footprint into advanced dental solutions.</p>
+        </article>
+
+        <!-- 8. MegaGen (Dental - Coming Soon) -->
+        <article class="partner-card">
+          <div class="partner-card-header">
+            <span class="partner-region">Dental</span>
+            <span class="status-badge coming">Coming Soon</span>
+          </div>
+          <h3>MegaGen</h3>
+          <div class="partner-tagline">Advanced Dental Implant Systems</div>
+          <p>Our upcoming collaboration with <strong style="color:#fff;">MegaGen</strong>, a global leader in dental implant technology, will bring world-class dental solutions to our portfolio, further solidifying our position as a comprehensive healthcare supplier.</p>
         </article>
 
       </div>
@@ -493,7 +496,7 @@
     </section>
   </main>
 
-  <!-- ✅ UPDATED FOOTER (No Company Names) -->
+  <!-- ✅ UPDATED FOOTER -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -518,7 +521,7 @@
         <a href="cardiac.html">Cardiovascular</a>
         <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
         <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-        <a href="xishan-products.html">MIS & Surgical Power</a>
+        <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
         <a href="operating-room-solutions.html">Operating Room Solutions</a>
         <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
       </div>
