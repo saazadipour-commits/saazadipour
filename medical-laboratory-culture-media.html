@@ -15,38 +15,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
-  <!-- ✅ SEO Schema for Catalog Page (Prevents Google Search Console Errors) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CollectionPage",
-        "@id": "https://azadipourmedical.com/medical-laboratory-culture-media.html#webpage",
-        "url": "https://azadipourmedical.com/medical-laboratory-culture-media.html",
-        "name": "Medical Laboratory Culture Media | Azadipour",
-        "isPartOf": { "@id": "https://azadipourmedical.com/#website" }
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://azadipourmedical.com/medical-laboratory-culture-media.html#itemlist",
-        "name": "Medical Laboratory Culture Media Portfolio",
-        "description": "High-quality prepared culture media for clinical microbiology, hospitals, and research laboratories.",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Blood Agar" },
-          { "@type": "ListItem", "position": 2, "name": "Chocolate Agar" },
-          { "@type": "ListItem", "position": 3, "name": "MacConkey Agar" },
-          { "@type": "ListItem", "position": 4, "name": "Eosin Methylene Blue Agar (EMB)" },
-          { "@type": "ListItem", "position": 5, "name": "Mannitol Salt Agar (MSA)" },
-          { "@type": "ListItem", "position": 6, "name": "Xylose Lysine Deoxycholate (XLD) Agar" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <!-- Custom Styles specifically for the Lab Products Page (Matching Dark Luxury Theme) -->
   <style>
+    /* =========================================
+       LUXURY MEGA MENU (Desktop Only)
+       ========================================= */
+    @media (min-width: 1051px) {
+      .nav-item-mega { position: static; }
+      .mega-menu {
+        position: absolute; top: 100%; left: 0; width: 100%;
+        background: rgba(10, 12, 14, 0.98); backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--border); border-top: 1px solid var(--border);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+        display: none; padding: 40px 0; z-index: 1000;
+      }
+      .nav-item-mega:hover .mega-menu { display: block; animation: fadeInMenu 0.3s ease forwards; }
+      @keyframes fadeInMenu { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .mega-menu-inner {
+        width: min(var(--container), calc(100% - 48px)); margin: 0 auto;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+      }
+      .mega-column h4 {
+        color: var(--gold); font-family: "Inter", sans-serif; font-size: 11px;
+        font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+        margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;
+      }
+      .mega-column a {
+        display: block; color: var(--text-soft); font-size: 13px;
+        padding: 10px 0; letter-spacing: 0.5px; transition: var(--transition); border-bottom: none !important;
+      }
+      .mega-column a:hover { color: #fff; padding-left: 5px; }
+      .mega-column a span { display: block; font-size: 11px; color: var(--silver-dark); margin-top: 4px; }
+      .mobile-menu { display: none !important; }
+    }
+    @media (max-width: 1050px) {
+      .mega-menu { display: none !important; }
+    }
+
     /* Page Hero matching your Inner-Hero */
     .lab-hero {
       position: relative;
@@ -211,10 +215,38 @@
       .lab-hero { padding: 60px 20px; min-height: 300px; }
     }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://azadipourmedical.com/medical-laboratory-culture-media.html#webpage",
+        "url": "https://azadipourmedical.com/medical-laboratory-culture-media.html",
+        "name": "Medical Laboratory Culture Media | Azadipour",
+        "isPartOf": { "@id": "https://azadipourmedical.com/#website" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://azadipourmedical.com/medical-laboratory-culture-media.html#itemlist",
+        "name": "Medical Laboratory Culture Media Portfolio",
+        "description": "High-quality prepared culture media for clinical microbiology, hospitals, and research laboratories.",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Blood Agar" },
+          { "@type": "ListItem", "position": 2, "name": "Chocolate Agar" },
+          { "@type": "ListItem", "position": 3, "name": "MacConkey Agar" },
+          { "@type": "ListItem", "position": 4, "name": "Eosin Methylene Blue Agar (EMB)" },
+          { "@type": "ListItem", "position": 5, "name": "Mannitol Salt Agar (MSA)" },
+          { "@type": "ListItem", "position": 6, "name": "Xylose Lysine Deoxycholate (XLD) Agar" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ✅ ADDED INTRO SCREEN TO MATCH OTHER PAGES -->
   <div class="intro-screen" id="intro">
     <div class="intro-content">
       <img src="assets/logo-transparent.png" alt="Azadipour Logo">
@@ -223,7 +255,6 @@
     </div>
   </div>
 
-  <!-- ✅ FIXED HEADER -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand" aria-label="Azadipour Home">
@@ -234,24 +265,45 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ UPDATED NAVIGATION MENU (No Company Names) -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="index.html#global-network">Global Presence</a>
-        <div class="nav-dropdown">
+        
+        <div class="nav-dropdown nav-item-mega">
           <a href="medical.html" class="nav-dropdown-toggle active">Medical Technology ▾</a>
-          <div class="nav-dropdown-menu">
+          <div class="mega-menu">
+            <div class="mega-menu-inner">
+              <div class="mega-column">
+                <h4>Surgical Systems</h4>
+                <a href="robotic.html">Robotic Surgery <span>Advanced Surgical Platforms</span></a>
+                <a href="cardiac.html">Cardiovascular <span>Cardiac & Cath Lab Technologies</span></a>
+                <a href="minimally-invasive-surgery.html">MIS & Surgical Power <span>Precision Surgical Instruments</span></a>
+              </div>
+              <div class="mega-column">
+                <h4>Clinical Infrastructure</h4>
+                <a href="operating-room-solutions.html">Operating Room Solutions <span>Tables, Lights & Imaging</span></a>
+                <a href="medical-laboratory-culture-media.html">Laboratory Products <span>Culture Media & Diagnostics</span></a>
+              </div>
+              <div class="mega-column">
+                <h4>Therapeutics & Rehabilitation</h4>
+                <a href="periso-products.html">Rehabilitation & Physiotherapy <span>Swiss Physiotherapy Platforms</span></a>
+                <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics <span>Targeted Non-Surgical Solutions</span></a>
+              </div>
+            </div>
+          </div>
+          <div class="nav-dropdown-menu mobile-menu">
             <a href="medical.html">Technology Overview</a>
             <a href="robotic.html">Robotic Surgery</a>
             <a href="cardiac.html">Cardiovascular</a>
             <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
             <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-            <a href="xishan-products.html">MIS & Surgical Power</a>
+            <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
             <a href="operating-room-solutions.html">Operating Room Solutions</a>
             <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
           </div>
         </div>
+        
         <a href="partners.html">Global Partnerships</a>
         <a href="projects.html">Projects</a>
         <a href="media.html">Media</a>
@@ -406,7 +458,6 @@
     </section>
   </main>
 
-  <!-- ✅ UPDATED FOOTER (No Company Names) -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
@@ -431,7 +482,7 @@
         <a href="cardiac.html">Cardiovascular</a>
         <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
         <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-        <a href="xishan-products.html">MIS & Surgical Power</a>
+        <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
         <a href="operating-room-solutions.html">Operating Room Solutions</a>
         <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
       </div>
