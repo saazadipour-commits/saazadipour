@@ -91,6 +91,121 @@
       color: #fff;
     }
 
+    /* ============================================
+       NEW — CORPORATE FILM SECTION (Horizontal 16:9)
+       ============================================ */
+    .film-section {
+      position: relative;
+      padding: 120px 24px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,215,0,0.06), transparent 60%),
+        linear-gradient(180deg, #08090b 0%, #0a0d10 50%, #08090b 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .film-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Header — centered text above video */
+    .film-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 55px auto;
+    }
+    .film-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border: 1px solid rgba(255,215,0,0.4);
+      border-radius: 50px;
+      background: rgba(255,215,0,0.05);
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .film-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+    .film-header h2 {
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+    .film-header p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text-soft);
+    }
+
+    /* Video frame — Horizontal 16:9 */
+    .film-frame {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+      box-shadow:
+        0 50px 100px rgba(0,0,0,0.9),
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 0 80px rgba(255,215,0,0.05);
+      z-index: 1;
+    }
+    .film-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .film-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Subtle decorative line under video */
+    .film-caption {
+      text-align: center;
+      margin-top: 35px;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--silver-dark);
+      letter-spacing: 0.5px;
+    }
+    .film-caption::before,
+    .film-caption::after {
+      content: '—';
+      margin: 0 12px;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    @media (max-width: 768px) {
+      .film-section { padding: 90px 20px; }
+      .film-header { margin-bottom: 40px; }
+      .film-frame { border-radius: 6px; }
+    }
+
     .vision-parallax {
       position: relative;
       padding: 120px 24px;
@@ -392,10 +507,42 @@
       </div>
     </section>
 
+    <!-- ============================================
+         NEW — CORPORATE FILM (Horizontal 16:9)
+         ============================================ -->
+    <section class="film-section" aria-label="Azadipour Corporate Film">
+      <div class="film-container">
+
+        <!-- Header -->
+        <div class="film-header animate-up">
+          <span class="film-badge">OFFICIAL BRAND FILM</span>
+          <div class="section-label" style="justify-content: center; margin-bottom: 18px;">02 — CORPORATE FILM</div>
+          <h2>A Vision <span style="color: var(--silver);">In Motion.</span></h2>
+          <p>A visual introduction to Azadipour — our philosophy, our global partnerships, and our commitment to advancing medical technology across international markets.</p>
+        </div>
+
+        <!-- Video — Horizontal 16:9 Frame -->
+        <div class="film-frame animate-up delay-1">
+          <iframe
+            src="https://www.youtube.com/embed/v-Qj1sGIzHM?rel=0&amp;modestbranding=1&amp;playsinline=1"
+            title="Azadipour — Corporate Film"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Subtle caption -->
+        <div class="film-caption animate-up delay-2">Precision · Partnership · Progress</div>
+
+      </div>
+    </section>
+
     <!-- VISION PARALLAX SECTION -->
     <section class="vision-parallax">
       <div class="vision-content-luxury animate-up">
-        <div class="section-label" style="color: var(--gold);">02 — OUR VISION</div>
+        <div class="section-label" style="color: var(--gold);">03 — OUR VISION</div>
         <div class="vision-quote-icon">“</div>
         <h2>Connecting Global Innovation <br><span style="color: var(--silver);">With Healthcare Needs.</span></h2>
         <p>Our vision is to contribute to a more connected healthcare ecosystem by providing <strong>dedicated access</strong> to advanced medical technologies and building meaningful, long-term international partnerships with world-class hospitals.</p>
@@ -404,7 +551,7 @@
 
     <!-- MISSION SECTION -->
     <section class="section" style="padding-top: 100px; padding-bottom: 100px;">
-      <div class="section-label">03 — OUR MISSION</div>
+      <div class="section-label">04 — OUR MISSION</div>
       <div class="section-heading animate-up">
         <h2>Turning Requirements <br><span style="color: var(--silver);">Into Strategic Opportunities.</span></h2>
         <p>We focus on practical business development, dedicated distribution rights, and international cooperation across the medical technology sector.</p>
