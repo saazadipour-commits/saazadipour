@@ -1,193 +1,596 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minimally Invasive Therapeutics | Azadipour</title>
-  <meta name="description" content="Discover advanced minimally invasive therapeutic systems — hemorrhoid treatment, biofeedback pelvic floor training, and intragastric balloon solutions for modern clinical practice.">
+
+  <title>Pelvic Floor Rehabilitation & Biofeedback Systems | Azadipour</title>
+
+  <meta name="description" content="Explore advanced pelvic floor rehabilitation and biofeedback equipment, featuring the HnJ-7000, HnJ-350K and HnJ-1000 systems. Professional technology solutions for modern clinical environments.">
+
   <meta name="theme-color" content="#08090b">
+  <meta name="robots" content="index, follow">
+
   <link rel="canonical" href="https://azadipourmedical.com/minimally-invasive-therapeutics.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* =========================================
-       LUXURY MEGA MENU (Desktop Only)
-       ========================================= */
-    @media (min-width: 1051px) {
-      .nav-item-mega { position: static; }
-      .mega-menu {
-        position: absolute; top: 100%; left: 0; width: 100%;
-        background: rgba(10, 12, 14, 0.98); backdrop-filter: blur(15px);
-        border-bottom: 1px solid var(--border); border-top: 1px solid var(--border);
-        box-shadow: 0 30px 60px rgba(0,0,0,0.9);
-        display: none; padding: 40px 0; z-index: 1000;
-      }
-      .nav-item-mega:hover .mega-menu { display: block; animation: fadeInMenu 0.3s ease forwards; }
-      @keyframes fadeInMenu { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-      .mega-menu-inner {
-        width: min(var(--container), calc(100% - 48px)); margin: 0 auto;
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
-      }
-      .mega-column h4 {
-        color: var(--gold); font-family: "Inter", sans-serif; font-size: 11px;
-        font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-        margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;
-      }
-      .mega-column a {
-        display: block; color: var(--text-soft); font-size: 13px;
-        padding: 10px 0; letter-spacing: 0.5px; transition: var(--transition); border-bottom: none !important;
-      }
-      .mega-column a:hover { color: #fff; padding-left: 5px; }
-      .mega-column a span { display: block; font-size: 11px; color: var(--silver-dark); margin-top: 4px; }
-      .mobile-menu { display: none !important; }
-    }
-    @media (max-width: 1050px) {
-      .mega-menu { display: none !important; }
+    /* =====================================
+       PELVIC FLOOR PRODUCT PAGE
+       ===================================== */
+
+    :root {
+      --pfr-gold: #b8a47a;
+      --pfr-bg: #08090b;
+      --pfr-card: #101216;
+      --pfr-muted: #9ca3af;
+      --pfr-border: rgba(255,255,255,0.09);
     }
 
-    .mit-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-      margin-top: 50px;
+    .pfr-page {
+      background: var(--pfr-bg);
+      color: #f0ede8;
+      overflow: hidden;
     }
-    .mit-card {
-      background: #0d0f12;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 4px;
+
+    .pfr-container {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* MEGA MENU */
+
+    @media (min-width: 1051px) {
+      .nav-item-mega {
+        position: static;
+      }
+
+      .mega-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(10,12,14,0.98);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        display: none;
+        padding: 40px 0;
+        z-index: 1000;
+      }
+
+      .nav-item-mega:hover .mega-menu,
+      .nav-item-mega:focus-within .mega-menu {
+        display: block;
+        animation: pfrFade 0.3s ease forwards;
+      }
+
+      @keyframes pfrFade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .mega-menu-inner {
+        width: min(var(--container), calc(100% - 48px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+
+      .mega-column h4 {
+        color: var(--pfr-gold);
+        font-family: Inter, sans-serif;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+
+      .mega-column a {
+        display: block;
+        color: var(--text-soft);
+        font-size: 13px;
+        padding: 10px 0;
+        transition: var(--transition);
+      }
+
+      .mega-column a:hover {
+        color: #fff;
+        padding-left: 5px;
+      }
+
+      .mega-column a span {
+        display: block;
+        font-size: 11px;
+        color: var(--silver-dark);
+        margin-top: 4px;
+      }
+
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 1050px) {
+      .mega-menu {
+        display: none !important;
+      }
+    }
+
+    /* HERO */
+
+    .pfr-hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 110px 0 100px;
+      background:
+        radial-gradient(
+          ellipse at 80% 45%,
+          rgba(49,72,105,0.17),
+          transparent 45%
+        ),
+        linear-gradient(120deg, #090a0d 0%, #11141a 100%);
+      border-bottom: 1px solid var(--pfr-border);
+    }
+
+    .pfr-hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: 40px;
+      width: 450px;
+      height: 450px;
+      border: 1px solid rgba(184,164,122,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .pfr-hero-content {
+      max-width: 850px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pfr-overline {
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pfr-gold);
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .pfr-hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.08;
+      font-weight: 500;
+      color: #f5f2ec;
+      margin: 0 0 25px;
+    }
+
+    .pfr-hero h1 span,
+    .pfr-heading h2 span {
+      color: var(--pfr-gold);
+    }
+
+    .pfr-hero p {
+      max-width: 690px;
+      color: #aeb3bd;
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .pfr-hero-line {
+      width: 70px;
+      height: 2px;
+      background: var(--pfr-gold);
+      margin-top: 35px;
+    }
+
+    /* INTRODUCTION */
+
+    .pfr-intro {
+      padding: 90px 0 40px;
+    }
+
+    .pfr-heading {
+      max-width: 780px;
+    }
+
+    .pfr-heading h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.2;
+      font-weight: 500;
+      margin: 0 0 20px;
+      color: #f0ede8;
+    }
+
+    .pfr-heading p {
+      font-family: Inter, sans-serif;
+      color: var(--pfr-muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* PRODUCT PORTFOLIO */
+
+    .pfr-products {
+      padding: 45px 0 110px;
+    }
+
+    .pfr-section-label {
+      color: var(--pfr-gold);
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .pfr-product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 24px;
+      margin-top: 45px;
+      align-items: stretch;
+    }
+
+    .pfr-product-card {
+      background: var(--pfr-card);
+      border: 1px solid var(--pfr-border);
+      border-radius: 3px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-      transition: var(--transition);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
-    .mit-card:hover {
-      border-color: rgba(184,164,122,0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+
+    .pfr-product-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(184,164,122,0.55);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.4);
     }
-    .mit-card-media {
-      height: 220px;
-      background: linear-gradient(145deg, #11141a 0%, #0a0c10 100%);
+
+    .pfr-product-image {
+      height: 320px;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
       position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
     }
-    .mit-card-media .placeholder-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      color: #e8e6e1;
-      letter-spacing: 1px;
-      text-align: center;
-      padding: 20px;
-    }
-    .mit-card-media .placeholder-text span {
+
+    .pfr-product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      padding: 12px;
       display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #8a8f99;
-      margin-bottom: 10px;
+      transition: transform 0.5s ease;
     }
-    .mit-card-body {
-      padding: 30px;
+
+    .pfr-product-card:hover .pfr-product-image img {
+      transform: scale(1.035);
+    }
+
+    .pfr-product-number {
+      position: absolute;
+      top: 17px;
+      left: 17px;
+      z-index: 2;
+      font-family: Inter, sans-serif;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: #555;
+      background: rgba(255,255,255,0.88);
+      padding: 7px 10px;
+      text-transform: uppercase;
+    }
+
+    .pfr-product-body {
+      padding: 28px 25px 30px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
-    .mit-tag {
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
+
+    .pfr-product-category {
+      color: var(--pfr-gold);
+      font-family: Inter, sans-serif;
+      font-size: 9px;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #b8a47a;
-      border: 1px solid rgba(184,164,122,0.35);
-      padding: 5px 10px;
-      border-radius: 2px;
-      display: inline-block;
-      margin-bottom: 16px;
-      align-self: flex-start;
+      margin-bottom: 13px;
     }
-    .mit-card-body h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      font-weight: 500;
+
+    .pfr-product-body h3 {
+      font-family: "Cormorant Garamond", serif;
       color: #f0ede8;
-      margin: 0 0 14px;
-      line-height: 1.25;
+      font-size: 31px;
+      font-weight: 500;
+      margin: 0 0 15px;
     }
-    .mit-card-body p {
-      font-family: 'Inter', sans-serif;
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: #9ca3af;
-      margin: 0 0 20px;
+
+    .pfr-product-body p {
+      font-family: Inter, sans-serif;
+      font-size: 12px;
+      line-height: 1.85;
+      color: var(--pfr-muted);
+      margin: 0 0 25px;
       flex: 1;
     }
-    .mit-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      padding-top: 18px;
-      margin-top: auto;
-    }
-    .mit-spec-item {
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      color: #9ca3af;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .mit-spec-item span { color: #b8a47a; }
 
-    .clinical-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      margin-top: 40px;
+    .pfr-product-footer {
+      border-top: 1px solid var(--pfr-border);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    .clinical-card {
-      padding: 24px;
-      border-left: 2px solid #b8a47a;
-      background: rgba(255,255,255,0.02);
-      border-radius: 0 4px 4px 0;
-      transition: var(--transition);
-    }
-    .clinical-card:hover {
-      background: rgba(184,164,122,0.05);
-    }
-    .clinical-card h4 {
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
+
+    .pfr-model-label {
+      font-family: Inter, sans-serif;
+      color: #c4c7ce;
+      font-size: 10px;
       letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #e5e7eb;
-      margin-bottom: 8px;
     }
-    .clinical-card p {
+
+    .pfr-product-link {
+      color: var(--pfr-gold);
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .pfr-product-link:hover {
+      color: #fff;
+    }
+
+    /* APPLICATIONS */
+
+    .pfr-applications {
+      padding: 95px 0;
+      background: #0d1015;
+      border-top: 1px solid var(--pfr-border);
+      border-bottom: 1px solid var(--pfr-border);
+    }
+
+    .pfr-application-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .pfr-application-card {
+      padding: 30px 25px;
+      border-left: 2px solid var(--pfr-gold);
+      background: rgba(255,255,255,0.025);
+      min-height: 145px;
+    }
+
+    .pfr-application-card h3 {
+      font-family: Inter, sans-serif;
       font-size: 13px;
-      color: #9ca3af;
-      line-height: 1.6;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+      color: #f0ede8;
+      margin: 0 0 12px;
+    }
+
+    .pfr-application-card p {
+      font-family: Inter, sans-serif;
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--pfr-muted);
       margin: 0;
     }
 
-    @media (max-width: 900px) {
-      .mit-grid { grid-template-columns: 1fr; }
+    /* INFORMATION STRIP */
+
+    .pfr-info {
+      padding: 55px 0;
+      border-bottom: 1px solid var(--pfr-border);
     }
+
+    .pfr-info-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pfr-info h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+      font-weight: 500;
+      margin: 0 0 12px;
+      color: #f0ede8;
+    }
+
+    .pfr-info p {
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      line-height: 1.8;
+      color: var(--pfr-muted);
+      max-width: 720px;
+      margin: 0;
+    }
+
+    /* CONTACT */
+
+    .pfr-contact {
+      padding: 100px 24px;
+      text-align: center;
+      background:
+        radial-gradient(
+          ellipse at center,
+          rgba(184,164,122,0.08),
+          transparent 65%
+        );
+    }
+
+    .pfr-contact h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(35px, 5vw, 55px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: #f0ede8;
+      margin: 0 auto 20px;
+      max-width: 750px;
+    }
+
+    .pfr-contact h2 span {
+      color: var(--pfr-gold);
+    }
+
+    .pfr-contact p {
+      color: var(--pfr-muted);
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      line-height: 1.9;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .pfr-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 16px 27px;
+      background: var(--pfr-gold);
+      color: #090a0c;
+      text-decoration: none;
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .pfr-cta:hover {
+      background: #e0d1ad;
+      transform: translateY(-3px);
+    }
+
+    .pfr-disclaimer {
+      color: #727985;
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+      max-width: 850px;
+      margin: 30px auto 0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .pfr-product-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .pfr-application-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 650px) {
-      .mit-card-body { padding: 22px; }
-      .mit-card-body h3 { font-size: 23px; }
-      .clinical-grid { grid-template-columns: 1fr; }
+      .pfr-container {
+        width: min(100% - 36px, 500px);
+      }
+
+      .pfr-hero {
+        min-height: 460px;
+        padding: 85px 0;
+      }
+
+      .pfr-hero::after {
+        width: 250px;
+        height: 250px;
+        right: -100px;
+      }
+
+      .pfr-intro {
+        padding-top: 65px;
+      }
+
+      .pfr-products {
+        padding-bottom: 75px;
+      }
+
+      .pfr-product-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .pfr-product-image {
+        height: 310px;
+      }
+
+      .pfr-product-body {
+        padding: 25px 22px;
+      }
+
+      .pfr-info-inner {
+        display: block;
+      }
+
+      .pfr-info {
+        padding: 50px 0;
+      }
+    }
+
+    /* ACCESSIBILITY */
+
+    .pfr-product-link:focus-visible,
+    .pfr-cta:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pfr-product-card,
+      .pfr-product-image img,
+      .pfr-cta {
+        transition: none;
+      }
     }
   </style>
 
@@ -199,24 +602,22 @@
         "@type": "MedicalWebPage",
         "@id": "https://azadipourmedical.com/minimally-invasive-therapeutics.html#webpage",
         "url": "https://azadipourmedical.com/minimally-invasive-therapeutics.html",
-        "name": "Minimally Invasive Therapeutics | Azadipour",
-        "description": "Advanced minimally invasive therapeutic systems for hemorrhoid treatment, pelvic floor training, and weight management.",
-        "isPartOf": { "@id": "https://azadipourmedical.com/#website" },
-        "about": { "@type": "MedicalSpecialty", "name": "Minimally Invasive Therapy" }
+        "name": "Pelvic Floor Rehabilitation & Biofeedback Systems",
+        "description": "A product portfolio featuring pelvic floor rehabilitation and biofeedback equipment.",
+        "isPartOf": {
+          "@id": "https://azadipourmedical.com/#website"
+        }
       },
       {
         "@type": "ItemList",
-        "@id": "https://azadipourmedical.com/minimally-invasive-therapeutics.html#itemlist",
-        "name": "Minimally Invasive Therapeutics Portfolio",
+        "name": "Pelvic Floor Rehabilitation Equipment",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "item": {
               "@type": "MedicalDevice",
-              "name": "Hemorrhoid Treatment Systems",
-              "description": "Minimally invasive systems for the treatment of hemorrhoidal disease.",
-              "purpose": "Hemorrhoid treatment"
+              "name": "HnJ-7000"
             }
           },
           {
@@ -224,9 +625,7 @@
             "position": 2,
             "item": {
               "@type": "MedicalDevice",
-              "name": "Biofeedback Pelvic Floor Training Systems",
-              "description": "Biofeedback devices for pelvic floor muscle training and rehabilitation.",
-              "purpose": "Pelvic floor rehabilitation"
+              "name": "HnJ-350K"
             }
           },
           {
@@ -234,9 +633,7 @@
             "position": 3,
             "item": {
               "@type": "MedicalDevice",
-              "name": "Intragastric Balloon Systems",
-              "description": "Minimally invasive intragastric balloon systems for weight management.",
-              "purpose": "Weight management"
+              "name": "HnJ-1000"
             }
           }
         ]
@@ -245,7 +642,10 @@
   }
   </script>
 </head>
+
 <body>
+
+  <!-- INTRO SCREEN -->
 
   <div class="intro-screen" id="intro">
     <div class="intro-content">
@@ -255,44 +655,85 @@
     </div>
   </div>
 
+  <!-- HEADER -->
+
   <header class="site-header">
     <div class="header-inner">
+
       <a href="index.html" class="brand" aria-label="Azadipour Home">
         <img src="assets/logo-transparent.png" alt="Azadipour">
         <span>AZADIPOUR</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
-        <span></span><span></span><span></span>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
-      
-      <!-- ✅ UPDATED MEGA MENU NAVIGATION -->
+
       <nav class="main-nav" id="mainNav">
+
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
         <a href="index.html#global-network">Global Presence</a>
-        
+
         <div class="nav-dropdown nav-item-mega">
-          <a href="medical.html" class="nav-dropdown-toggle active">Medical Technology ▾</a>
+
+          <a href="medical.html" class="nav-dropdown-toggle active">
+            Medical Technology ▾
+          </a>
+
           <div class="mega-menu">
             <div class="mega-menu-inner">
+
               <div class="mega-column">
                 <h4>Surgical Systems</h4>
-                <a href="robotic.html">Robotic Surgery <span>Advanced Surgical Platforms</span></a>
-                <a href="cardiac.html">Cardiovascular <span>Cardiac & Cath Lab Technologies</span></a>
-                <a href="minimally-invasive-surgery.html">MIS & Surgical Power <span>Precision Surgical Instruments</span></a>
+                <a href="robotic.html">
+                  Robotic Surgery
+                  <span>Advanced Surgical Platforms</span>
+                </a>
+                <a href="cardiac.html">
+                  Cardiovascular
+                  <span>Cardiac & Cath Lab Technologies</span>
+                </a>
+                <a href="minimally-invasive-surgery.html">
+                  MIS & Surgical Power
+                  <span>Precision Surgical Instruments</span>
+                </a>
               </div>
+
               <div class="mega-column">
                 <h4>Clinical Infrastructure</h4>
-                <a href="operating-room-solutions.html">Operating Room Solutions <span>Tables, Lights & Imaging</span></a>
-                <a href="medical-laboratory-culture-media.html">Laboratory Products <span>Culture Media & Diagnostics</span></a>
+                <a href="operating-room-solutions.html">
+                  Operating Room Solutions
+                  <span>Tables, Lights & Imaging</span>
+                </a>
+                <a href="medical-laboratory-culture-media.html">
+                  Laboratory Products
+                  <span>Culture Media & Diagnostics</span>
+                </a>
               </div>
+
               <div class="mega-column">
                 <h4>Therapeutics & Rehabilitation</h4>
-                <a href="periso-products.html">Rehabilitation & Physiotherapy <span>Swiss Physiotherapy Platforms</span></a>
-                <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics <span>Targeted Non-Surgical Solutions</span></a>
+                <a href="periso-products.html">
+                  Rehabilitation & Physiotherapy
+                  <span>Physiotherapy Platforms</span>
+                </a>
+                <a href="minimally-invasive-therapeutics.html">
+                  Pelvic Floor Rehabilitation
+                  <span>Biofeedback & Rehabilitation Equipment</span>
+                </a>
               </div>
+
             </div>
           </div>
+
           <div class="nav-dropdown-menu mobile-menu">
             <a href="medical.html">Technology Overview</a>
             <a href="robotic.html">Robotic Surgery</a>
@@ -301,169 +742,358 @@
             <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
             <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
             <a href="operating-room-solutions.html">Operating Room Solutions</a>
-            <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
+            <a href="minimally-invasive-therapeutics.html">Pelvic Floor Rehabilitation</a>
           </div>
+
         </div>
-        
+
         <a href="partners.html">Global Partnerships</a>
         <a href="projects.html">Projects</a>
         <a href="media.html">Media</a>
         <a href="investors.html">Investors</a>
         <a href="contact.html" class="nav-contact">Contact</a>
+
       </nav>
     </div>
   </header>
 
-  <main>
+  <main class="pfr-page">
 
-    <section class="inner-hero">
-      <div class="inner-hero-content">
-        <div class="section-label" style="margin-bottom: 20px;">MINIMALLY INVASIVE THERAPEUTICS</div>
-        <h1>Targeted Therapy. <span>Enhanced Recovery.</span></h1>
-        <p>Azadipour brings advanced minimally invasive therapeutic systems to modern clinical practice — spanning hemorrhoid treatment, pelvic floor rehabilitation, and weight management — designed to reduce patient discomfort and accelerate recovery.</p>
-      </div>
-      <div class="inner-hero-decoration"></div>
-    </section>
+    <!-- HERO -->
 
-    <section class="section">
-      <div class="section-label">01 — THERAPEUTIC INNOVATION</div>
-      <div class="section-heading">
-        <h2>Minimally Invasive. <span>Maximally Effective.</span></h2>
-        <p>Our therapeutic portfolio focuses on procedures that minimize tissue trauma, reduce hospital stay, and improve patient outcomes across colorectal, gynecological, and bariatric care.</p>
-      </div>
-    </section>
+    <section class="pfr-hero">
+      <div class="pfr-container">
+        <div class="pfr-hero-content">
 
-    <section class="section" style="padding-top: 0;">
-      <div class="section-label">02 — THERAPEUTIC PORTFOLIO</div>
-      <div class="section-heading">
-        <h2>Three Platforms. <span>One Goal: Recovery.</span></h2>
-        <p>Each system is engineered to deliver targeted therapy with minimal disruption to the patient's daily life.</p>
-      </div>
-
-      <div class="mit-grid">
-
-        <article class="mit-card">
-          <div class="mit-card-media">
-            <div class="placeholder-text">
-              <span>Colorectal Care</span>
-              Hemorrhoid Treatment
-            </div>
+          <div class="pfr-overline">
+            PELVIC HEALTH TECHNOLOGY
           </div>
-          <div class="mit-card-body">
-            <span class="mit-tag">Hemorrhoid Treatment</span>
-            <h3>Hemorrhoid Treatment Systems</h3>
-            <p>Minimally invasive systems for the treatment of hemorrhoidal disease, designed to reduce post-operative pain and shorten recovery time compared to conventional surgical approaches.</p>
-            <div class="mit-specs">
-              <div class="mit-spec-item"><span>◆</span> Minimally Invasive</div>
-              <div class="mit-spec-item"><span>◆</span> Reduced Recovery Time</div>
-              <div class="mit-spec-item"><span>◆</span> Office-Based Option</div>
-            </div>
-          </div>
-        </article>
 
-        <article class="mit-card">
-          <div class="mit-card-media">
-            <div class="placeholder-text">
-              <span>Pelvic Health</span>
-              Biofeedback Training
-            </div>
-          </div>
-          <div class="mit-card-body">
-            <span class="mit-tag">Pelvic Floor Rehabilitation</span>
-            <h3>Biofeedback Pelvic Floor Training Systems</h3>
-            <p>Biofeedback devices for pelvic floor muscle training and rehabilitation, supporting patients with incontinence, post-partum recovery, and pelvic floor dysfunction through real-time visual and auditory feedback.</p>
-            <div class="mit-specs">
-              <div class="mit-spec-item"><span>◆</span> Real-Time Biofeedback</div>
-              <div class="mit-spec-item"><span>◆</span> Non-Invasive</div>
-              <div class="mit-spec-item"><span>◆</span> Home & Clinic Use</div>
-            </div>
-          </div>
-        </article>
+          <h1>
+            Pelvic Floor Rehabilitation.
+            <span>Advanced Biofeedback.</span>
+          </h1>
 
-        <article class="mit-card">
-          <div class="mit-card-media">
-            <div class="placeholder-text">
-              <span>Weight Management</span>
-              Intragastric Balloon
-            </div>
-          </div>
-          <div class="mit-card-body">
-            <span class="mit-tag">Bariatric Care</span>
-            <h3>Intragastric Balloon Systems</h3>
-            <p>Minimally invasive intragastric balloon systems for weight management, placed endoscopically without surgery. Designed to support significant weight loss in conjunction with a supervised diet and lifestyle program.</p>
-            <div class="mit-specs">
-              <div class="mit-spec-item"><span>◆</span> Endoscopic Placement</div>
-              <div class="mit-spec-item"><span>◆</span> No Surgery Required</div>
-              <div class="mit-spec-item"><span>◆</span> Outpatient Procedure</div>
-            </div>
-          </div>
-        </article>
+          <p>
+            Explore a focused portfolio of pelvic floor rehabilitation
+            and biofeedback equipment, bringing dedicated technology
+            solutions to professional clinical environments.
+            Discover the featured systems and their available configurations.
+          </p>
 
-        <article class="mit-card">
-          <div class="mit-card-media">
-            <div class="placeholder-text">
-              <span>Integrated Care</span>
-              Therapeutic Suite
-            </div>
-          </div>
-          <div class="mit-card-body">
-            <span class="mit-tag">Comprehensive Solutions</span>
-            <h3>Integrated Therapeutic Suites</h3>
-            <p>Combined therapeutic configurations that integrate multiple minimally invasive systems into a single clinical suite — enabling multidisciplinary care for colorectal, gynecological, and bariatric patients within one environment.</p>
-            <div class="mit-specs">
-              <div class="mit-spec-item"><span>◆</span> Multidisciplinary</div>
-              <div class="mit-spec-item"><span>◆</span> Single-Suite Efficiency</div>
-              <div class="mit-spec-item"><span>◆</span> Patient-Centered</div>
-            </div>
-          </div>
-        </article>
+          <div class="pfr-hero-line"></div>
 
-      </div>
-    </section>
-
-    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">
-      <div class="section-label">03 — CLINICAL APPLICATIONS</div>
-      <div class="section-heading">
-        <h2>Where Targeted Therapy <span>Makes a Difference.</span></h2>
-      </div>
-      <div class="clinical-grid">
-        <div class="clinical-card">
-          <h4>Colorectal Surgery</h4>
-          <p>Minimally invasive hemorrhoid treatment with reduced post-operative pain and faster return to daily activities.</p>
-        </div>
-        <div class="clinical-card">
-          <h4>Urogynecology</h4>
-          <p>Biofeedback pelvic floor training for incontinence, post-partum recovery, and pelvic floor rehabilitation.</p>
-        </div>
-        <div class="clinical-card">
-          <h4>Bariatric Medicine</h4>
-          <p>Endoscopic intragastric balloon placement for non-surgical weight management and metabolic health.</p>
-        </div>
-        <div class="clinical-card">
-          <h4>Outpatient Care</h4>
-          <p>Office-based and outpatient therapeutic options that reduce hospital admissions and healthcare costs.</p>
         </div>
       </div>
     </section>
 
-    <section class="section contact-section">
-      <div class="section-label">EXPLORE THERAPEUTICS</div>
-      <h2 class="section-heading">Bring Targeted Therapy <span>to Your Clinical Practice.</span></h2>
-      <p style="max-width: 600px; margin-bottom: 30px;">Speak with Azadipour about integrating minimally invasive therapeutic systems into your colorectal, gynecological, or bariatric service line.</p>
-      <a href="contact.html" class="btn-primary">Request Therapeutic Consultation <span>↗</span></a>
+    <!-- INTRODUCTION -->
+
+    <section class="pfr-intro">
+      <div class="pfr-container">
+
+        <div class="pfr-section-label">
+          01 — TECHNOLOGY OVERVIEW
+        </div>
+
+        <div class="pfr-heading">
+          <h2>
+            Technology Supporting
+            <span>Pelvic Health.</span>
+          </h2>
+
+          <p>
+            Pelvic floor rehabilitation is an important area of
+            specialized healthcare. This portfolio presents dedicated
+            equipment solutions for professional rehabilitation
+            environments, with a focus on biofeedback technology
+            and pelvic floor training systems.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <section class="pfr-products">
+      <div class="pfr-container">
+
+        <div class="pfr-section-label">
+          02 — FEATURED EQUIPMENT
+        </div>
+
+        <div class="pfr-heading">
+          <h2>
+            Three Systems.
+            <span>One Specialized Field.</span>
+          </h2>
+
+          <p>
+            Explore the featured equipment models and discover
+            solutions for professional pelvic floor rehabilitation
+            environments.
+          </p>
+        </div>
+
+        <div class="pfr-product-grid">
+
+          <!-- HnJ-7000 -->
+
+          <article class="pfr-product-card">
+
+            <div class="pfr-product-image">
+
+              <span class="pfr-product-number">MODEL 01</span>
+
+              <img
+                src="assets/products/hnj-7000-front-sensor.jpg"
+                alt="HnJ-7000 pelvic floor rehabilitation system"
+                loading="lazy"
+                decoding="async">
+
+            </div>
+
+            <div class="pfr-product-body">
+
+              <div class="pfr-product-category">
+                Pelvic Floor Rehabilitation
+              </div>
+
+              <h3>HnJ-7000</h3>
+
+              <p>
+                A dedicated equipment model within the pelvic floor
+                rehabilitation portfolio. Explore its product
+                configuration and technical specifications for
+                professional clinical environments.
+              </p>
+
+              <div class="pfr-product-footer">
+                <span class="pfr-model-label">MODEL HnJ-7000</span>
+                <a href="contact.html" class="pfr-product-link">
+                  Request Details ↗
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- HnJ-350K -->
+
+          <article class="pfr-product-card">
+
+            <div class="pfr-product-image">
+
+              <span class="pfr-product-number">MODEL 02</span>
+
+              <img
+                src="assets/products/hnj-350k-angle.jpg"
+                alt="HnJ-350K rehabilitation equipment platform"
+                loading="lazy"
+                decoding="async">
+
+            </div>
+
+            <div class="pfr-product-body">
+
+              <div class="pfr-product-category">
+                Biofeedback Technology
+              </div>
+
+              <h3>HnJ-350K</h3>
+
+              <p>
+                A featured system in the pelvic health technology
+                portfolio. Product information and configuration
+                details are available for professional evaluation
+                and procurement enquiries.
+              </p>
+
+              <div class="pfr-product-footer">
+                <span class="pfr-model-label">MODEL HnJ-350K</span>
+                <a href="contact.html" class="pfr-product-link">
+                  Request Details ↗
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+          <!-- HnJ-1000 -->
+
+          <article class="pfr-product-card">
+
+            <div class="pfr-product-image">
+
+              <span class="pfr-product-number">MODEL 03</span>
+
+              <img
+                src="assets/products/hnj-1000-side.jpg"
+                alt="HnJ-1000 pelvic floor rehabilitation chair"
+                loading="lazy"
+                decoding="async">
+
+            </div>
+
+            <div class="pfr-product-body">
+
+              <div class="pfr-product-category">
+                Pelvic Health Equipment
+              </div>
+
+              <h3>HnJ-1000</h3>
+
+              <p>
+                A dedicated rehabilitation equipment model presented
+                as part of this specialized product range. Discover
+                its configuration and request further technical
+                documentation.
+              </p>
+
+              <div class="pfr-product-footer">
+                <span class="pfr-model-label">MODEL HnJ-1000</span>
+                <a href="contact.html" class="pfr-product-link">
+                  Request Details ↗
+                </a>
+              </div>
+
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CLINICAL APPLICATIONS -->
+
+    <section class="pfr-applications">
+      <div class="pfr-container">
+
+        <div class="pfr-section-label">
+          03 — CLINICAL ENVIRONMENTS
+        </div>
+
+        <div class="pfr-heading">
+          <h2>
+            Designed Around
+            <span>Specialized Care.</span>
+          </h2>
+
+          <p>
+            Dedicated equipment solutions for healthcare providers
+            operating in pelvic health and rehabilitation fields.
+          </p>
+        </div>
+
+        <div class="pfr-application-grid">
+
+          <div class="pfr-application-card">
+            <h3>Pelvic Health Services</h3>
+            <p>
+              Equipment options for specialized pelvic floor
+              rehabilitation environments.
+            </p>
+          </div>
+
+          <div class="pfr-application-card">
+            <h3>Physiotherapy & Rehabilitation</h3>
+            <p>
+              Technology solutions for professional rehabilitation
+              and pelvic floor training services.
+            </p>
+          </div>
+
+          <div class="pfr-application-card">
+            <h3>Specialist Clinical Facilities</h3>
+            <p>
+              Dedicated equipment options for clinics and healthcare
+              facilities developing specialized pelvic health services.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRODUCT INFORMATION -->
+
+    <section class="pfr-info">
+      <div class="pfr-container">
+
+        <div class="pfr-info-inner">
+
+          <div>
+            <div class="pfr-section-label">
+              TECHNICAL INFORMATION
+            </div>
+
+            <h3>
+              Product Specifications & Documentation
+            </h3>
+
+            <p>
+              Detailed technical specifications, available
+              configurations, product documentation and
+              procurement information can be requested
+              through our international business development team.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="pfr-contact">
+
+      <div class="pfr-overline">
+        EXPLORE THE PRODUCT PORTFOLIO
+      </div>
+
+      <h2>
+        Advancing Pelvic Health
+        <span>Through Technology.</span>
+      </h2>
+
+      <p>
+        Contact our team to request product information,
+        technical documentation and details about available
+        equipment configurations.
+      </p>
+
+      <a href="contact.html" class="pfr-cta">
+        Request Product Information
+        <span>↗</span>
+      </a>
+
+      <div class="pfr-disclaimer">
+        Product configurations, technical specifications,
+        intended use and regulatory status may vary by model
+        and market. Please refer to the relevant official
+        product documentation for complete information.
+      </div>
+
     </section>
 
   </main>
 
-  <!-- ✅ UPDATED FOOTER (No Company Names) -->
+  <!-- FOOTER -->
+
   <footer class="site-footer">
+
     <div class="footer-main">
+
       <div class="footer-brand">
         <img src="assets/logo-transparent.png" alt="Azadipour Logo">
         <h3>AZADIPOUR</h3>
         <p>Global Medical Technology &amp; Hospital Solutions</p>
       </div>
-      
+
       <div class="footer-column">
         <h4>COMPANY</h4>
         <a href="about.html">About Us</a>
@@ -472,33 +1102,41 @@
         <a href="projects.html">Projects</a>
         <a href="investors.html">Investors</a>
       </div>
-      
+
       <div class="footer-column">
         <h4>TECHNOLOGY</h4>
         <a href="medical.html">Technology Overview</a>
         <a href="robotic.html">Robotic Surgery</a>
         <a href="cardiac.html">Cardiovascular</a>
         <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
-        <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-        <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
+        <a href="periso-products.html">Rehabilitation &amp; Physiotherapy</a>
+        <a href="minimally-invasive-surgery.html">MIS &amp; Surgical Power</a>
         <a href="operating-room-solutions.html">Operating Room Solutions</a>
-        <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
+        <a href="minimally-invasive-therapeutics.html">Pelvic Floor Rehabilitation</a>
       </div>
-      
+
       <div class="footer-column">
         <h4>CONTACT</h4>
         <a href="mailto:info@azadipourmedical.com">Email</a>
         <a href="contact.html">Contact Form</a>
         <span>International</span>
       </div>
+
     </div>
-    
+
     <div class="footer-bottom">
-      <span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span>
-      <span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span>
+      <span>
+        © <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.
+      </span>
+
+      <span>
+        GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE
+      </span>
     </div>
+
   </footer>
-  
+
   <script src="script.js" defer></script>
+
 </body>
 </html>
