@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +6,7 @@
 
   <title>Pelvic Floor Rehabilitation & Biofeedback Systems | Azadipour</title>
 
-  <meta name="description" content="Explore advanced pelvic floor rehabilitation and biofeedback equipment, featuring HnJ-7000, HnJ-350K and HnJ-1000 systems. Professional technology solutions for modern clinical environments.">
+  <meta name="description" content="Explore SmartMann Medical's HnJ product line — probe-free, fully clothed biofeedback systems for pelvic floor therapy. HnJ-7000 (Hospitals), HnJ-1000 (Clinics), HnJ-350K (Home). Download the official catalog.">
 
   <meta name="theme-color" content="#08090b">
   <meta name="robots" content="index, follow">
@@ -25,6 +24,7 @@
   <style>
     :root {
       --pfr-gold: #b8a47a;
+      --pfr-gold-light: #d4c391;
       --pfr-bg: #08090b;
       --pfr-card: #101216;
       --pfr-muted: #9ca3af;
@@ -42,8 +42,9 @@
       margin: 0 auto;
     }
 
-    /* MEGA MENU */
-
+    /* ============================================
+       MEGA MENU
+       ============================================ */
     @media (min-width: 1051px) {
       .nav-item-mega { position: static; }
 
@@ -119,8 +120,9 @@
       .mega-menu { display: none !important; }
     }
 
-    /* HERO */
-
+    /* ============================================
+       HERO
+       ============================================ */
     .pfr-hero {
       min-height: 570px;
       display: flex;
@@ -191,10 +193,17 @@
       margin-top: 35px;
     }
 
-    /* INTRODUCTION */
-
-    .pfr-intro {
-      padding: 90px 0 40px;
+    /* ============================================
+       SECTION HEADS
+       ============================================ */
+    .pfr-section-label {
+      color: var(--pfr-gold);
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
     .pfr-heading {
@@ -217,20 +226,253 @@
       line-height: 1.9;
     }
 
-    /* PRODUCT PORTFOLIO */
-
-    .pfr-products {
-      padding: 45px 0 110px;
+    /* ============================================
+       CATALOG DOWNLOAD — FEATURED
+       ============================================ */
+    .pfr-catalog-section {
+      padding: 100px 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(184,164,122,0.08), transparent 60%),
+        linear-gradient(180deg, #0a0c10 0%, #08090b 100%);
+      border-bottom: 1px solid var(--pfr-border);
+      position: relative;
+      overflow: hidden;
     }
 
-    .pfr-section-label {
+    .pfr-catalog-card {
+      max-width: 900px;
+      margin: 40px auto 0;
+      padding: 55px 50px;
+      background:
+        radial-gradient(ellipse at top right, rgba(184,164,122,0.12), transparent 65%),
+        linear-gradient(145deg, #131720 0%, #0a0c10 100%);
+      border: 1px solid rgba(184,164,122,0.3);
+      border-radius: 6px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 40px 80px rgba(0,0,0,0.6),
+        inset 0 0 60px rgba(184,164,122,0.04);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pfr-catalog-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pfr-gold), transparent);
+      opacity: 0.6;
+    }
+
+    .pfr-catalog-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,164,122,0.4);
+      background: linear-gradient(145deg, rgba(184,164,122,0.08), transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
       color: var(--pfr-gold);
+      font-weight: 600;
+    }
+
+    .pfr-catalog-text h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.15;
+      color: #f0ede8;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    .pfr-catalog-text h3 span {
+      color: var(--pfr-gold);
+    }
+
+    .pfr-catalog-meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pfr-catalog-meta span {
+      font-family: Inter, sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--pfr-gold);
+      padding: 5px 10px;
+      border: 1px solid rgba(184,164,122,0.3);
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    .pfr-catalog-text p {
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--pfr-muted);
+      margin: 0;
+      max-width: 500px;
+    }
+
+    .pfr-catalog-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 30px;
+      background: var(--pfr-gold);
+      color: #090a0c;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.35s ease;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(184,164,122,0.25);
+    }
+
+    .pfr-catalog-download:hover {
+      background: var(--pfr-gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(184,164,122,0.35);
+    }
+
+    .pfr-catalog-download svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .pfr-catalog-filename {
       font-family: Inter, sans-serif;
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
+      color: #6b7280;
+      letter-spacing: 0.5px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* ============================================
+       SMARTMANN BRAND
+       ============================================ */
+    .pfr-brand-section {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--pfr-border);
+    }
+
+    .pfr-brand-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    .pfr-brand-text p {
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+      line-height: 1.95;
+      color: var(--pfr-muted);
+      margin-bottom: 20px;
+    }
+
+    .pfr-brand-text p:last-of-type {
+      margin-bottom: 28px;
+    }
+
+    .pfr-brand-quote {
+      padding: 24px 28px;
+      border-left: 2px solid var(--pfr-gold);
+      background: linear-gradient(90deg, rgba(184,164,122,0.06), transparent);
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #e8e3d9;
+      margin-bottom: 14px;
+    }
+
+    .pfr-brand-quote-author {
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      color: var(--pfr-gold);
+      letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .pfr-brand-badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .pfr-brand-badge {
+      padding: 26px 22px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.005));
+      border: 1px solid var(--pfr-border);
+      border-radius: 4px;
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+
+    .pfr-brand-badge:hover {
+      border-color: rgba(184,164,122,0.4);
+      transform: translateY(-3px);
+    }
+
+    .pfr-brand-badge-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,164,122,0.35);
+      margin-bottom: 14px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      color: var(--pfr-gold);
+    }
+
+    .pfr-brand-badge strong {
+      display: block;
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      color: #f0ede8;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .pfr-brand-badge small {
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      color: var(--pfr-muted);
+      line-height: 1.5;
+    }
+
+    /* ============================================
+       PRODUCTS
+       ============================================ */
+    .pfr-products {
+      padding: 100px 0;
     }
 
     .pfr-product-grid {
@@ -296,6 +538,21 @@
       text-transform: uppercase;
     }
 
+    .pfr-product-env {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+      z-index: 2;
+      font-family: Inter, sans-serif;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: #090a0c;
+      background: var(--pfr-gold);
+      padding: 7px 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
     .pfr-product-body {
       padding: 28px 25px 30px;
       display: flex;
@@ -318,7 +575,16 @@
       color: #f0ede8;
       font-size: 31px;
       font-weight: 500;
-      margin: 0 0 15px;
+      margin: 0 0 8px;
+    }
+
+    .pfr-product-subtitle {
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      color: var(--pfr-gold);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      font-style: italic;
     }
 
     .pfr-product-body p {
@@ -326,8 +592,35 @@
       font-size: 12px;
       line-height: 1.85;
       color: var(--pfr-muted);
-      margin: 0 0 25px;
+      margin: 0 0 20px;
       flex: 1;
+    }
+
+    .pfr-product-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      border-top: 1px solid var(--pfr-border);
+      padding-top: 16px;
+    }
+
+    .pfr-product-features li {
+      font-family: Inter, sans-serif;
+      font-size: 11px;
+      color: #c4c7ce;
+      padding: 5px 0 5px 18px;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .pfr-product-features li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: var(--pfr-gold);
+      font-size: 16px;
+      line-height: 1;
+      top: 6px;
     }
 
     .pfr-product-footer {
@@ -359,48 +652,200 @@
       color: #fff;
     }
 
-    /* APPLICATIONS */
-
-    .pfr-applications {
-      padding: 95px 0;
+    /* ============================================
+       WHY HnJ — FEATURES
+       ============================================ */
+    .pfr-features-section {
+      padding: 100px 0;
       background: #0d1015;
       border-top: 1px solid var(--pfr-border);
       border-bottom: 1px solid var(--pfr-border);
     }
 
-    .pfr-application-grid {
+    .pfr-features-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
       margin-top: 45px;
     }
 
-    .pfr-application-card {
-      padding: 30px 25px;
-      border-left: 2px solid var(--pfr-gold);
-      background: rgba(255,255,255,0.025);
-      min-height: 145px;
+    .pfr-feature-card {
+      padding: 30px 24px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.03), rgba(255,255,255,0.005));
+      border: 1px solid var(--pfr-border);
+      border-radius: 4px;
+      position: relative;
+      transition: all 0.35s ease;
     }
 
-    .pfr-application-card h3 {
+    .pfr-feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 32px;
+      height: 1px;
+      background: var(--pfr-gold);
+      transition: width 0.5s ease;
+    }
+
+    .pfr-feature-card:hover {
+      border-color: rgba(184,164,122,0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    }
+
+    .pfr-feature-card:hover::before {
+      width: 80px;
+    }
+
+    .pfr-feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,164,122,0.35);
+      background: rgba(184,164,122,0.05);
+      color: var(--pfr-gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .pfr-feature-card h3 {
       font-family: Inter, sans-serif;
       font-size: 13px;
-      letter-spacing: 0.8px;
       font-weight: 600;
       color: #f0ede8;
-      margin: 0 0 12px;
+      margin: 0 0 10px;
+      letter-spacing: 0.5px;
     }
 
-    .pfr-application-card p {
+    .pfr-feature-card p {
       font-family: Inter, sans-serif;
       font-size: 12px;
-      line-height: 1.8;
+      line-height: 1.75;
       color: var(--pfr-muted);
       margin: 0;
     }
 
-    /* INFORMATION */
+    /* ============================================
+       MEDICAL INDICATIONS
+       ============================================ */
+    .pfr-indications {
+      padding: 100px 0;
+    }
 
+    .pfr-indications-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 45px;
+    }
+
+    .pfr-indication-card {
+      padding: 34px 30px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.03), rgba(255,255,255,0.005));
+      border: 1px solid var(--pfr-border);
+      border-left: 2px solid var(--pfr-gold);
+      border-radius: 3px;
+      transition: all 0.35s ease;
+    }
+
+    .pfr-indication-card:hover {
+      border-left-width: 3px;
+      border-color: rgba(184,164,122,0.3);
+      border-left-color: var(--pfr-gold);
+      transform: translateY(-3px);
+    }
+
+    .pfr-indication-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: #f0ede8;
+      margin: 0 0 20px;
+      line-height: 1.2;
+    }
+
+    .pfr-indication-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pfr-indication-list li {
+      font-family: Inter, sans-serif;
+      font-size: 12px;
+      line-height: 1.8;
+      color: #c4c7ce;
+      padding: 6px 0 6px 16px;
+      position: relative;
+    }
+
+    .pfr-indication-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 6px;
+      height: 1px;
+      background: var(--pfr-gold);
+    }
+
+    /* ============================================
+       CERTIFICATIONS
+       ============================================ */
+    .pfr-certifications {
+      padding: 70px 0;
+      background: #0d1015;
+      border-top: 1px solid var(--pfr-border);
+      border-bottom: 1px solid var(--pfr-border);
+    }
+
+    .pfr-cert-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .pfr-cert-item {
+      text-align: center;
+      padding: 26px 20px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--pfr-border);
+      border-radius: 4px;
+      transition: all 0.35s ease;
+    }
+
+    .pfr-cert-item:hover {
+      border-color: rgba(184,164,122,0.4);
+    }
+
+    .pfr-cert-item strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      color: var(--pfr-gold);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .pfr-cert-item span {
+      font-family: Inter, sans-serif;
+      font-size: 10px;
+      color: var(--pfr-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ============================================
+       INFO / CONTACT
+       ============================================ */
     .pfr-info {
       padding: 55px 0;
       border-bottom: 1px solid var(--pfr-border);
@@ -429,8 +874,6 @@
       max-width: 720px;
       margin: 0;
     }
-
-    /* CONTACT */
 
     .pfr-contact {
       padding: 100px 24px;
@@ -493,15 +936,48 @@
       margin: 30px auto 0;
     }
 
-    /* RESPONSIVE */
-
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
     @media (max-width: 1000px) {
       .pfr-product-grid {
         grid-template-columns: repeat(2, minmax(0,1fr));
       }
 
-      .pfr-application-grid {
+      .pfr-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pfr-indications-grid {
         grid-template-columns: 1fr;
+      }
+
+      .pfr-brand-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .pfr-cert-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pfr-catalog-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 28px;
+        padding: 45px 30px;
+      }
+
+      .pfr-catalog-icon {
+        margin: 0 auto;
+      }
+
+      .pfr-catalog-text p {
+        margin: 0 auto;
+      }
+
+      .pfr-catalog-download {
+        margin: 0 auto;
       }
     }
 
@@ -521,14 +997,6 @@
         right: -100px;
       }
 
-      .pfr-intro {
-        padding-top: 65px;
-      }
-
-      .pfr-products {
-        padding-bottom: 75px;
-      }
-
       .pfr-product-grid {
         grid-template-columns: 1fr;
         gap: 25px;
@@ -543,6 +1011,18 @@
         padding: 25px 22px;
       }
 
+      .pfr-features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pfr-brand-badges {
+        grid-template-columns: 1fr;
+      }
+
+      .pfr-cert-grid {
+        grid-template-columns: 1fr;
+      }
+
       .pfr-info-inner {
         display: block;
       }
@@ -555,15 +1035,16 @@
     @media (prefers-reduced-motion: reduce) {
       .pfr-product-card,
       .pfr-product-image img,
-      .pfr-cta {
+      .pfr-cta,
+      .pfr-catalog-download,
+      .pfr-feature-card,
+      .pfr-brand-badge {
         transition: none;
       }
     }
-
   </style>
 
   <!-- STRUCTURED DATA -->
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -573,21 +1054,27 @@
         "@id": "https://azadipourmedical.com/minimally-invasive-therapeutics.html#webpage",
         "url": "https://azadipourmedical.com/minimally-invasive-therapeutics.html",
         "name": "Pelvic Floor Rehabilitation & Biofeedback Systems",
-        "description": "A product portfolio featuring pelvic floor rehabilitation and biofeedback equipment.",
-        "isPartOf": {
-          "@id": "https://azadipourmedical.com/#website"
-        }
+        "description": "SmartMann Medical's HnJ product line — probe-free, fully clothed biofeedback systems for pelvic floor therapy.",
+        "isPartOf": { "@id": "https://azadipourmedical.com/#website" }
+      },
+      {
+        "@type": "Brand",
+        "name": "SmartMann Medical",
+        "description": "German medical technology company — intelligent biofeedback systems for pelvic floor therapy."
       },
       {
         "@type": "ItemList",
-        "name": "Pelvic Floor Rehabilitation Equipment",
+        "name": "HnJ Product Line",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "item": {
               "@type": "MedicalDevice",
-              "name": "HnJ-7000"
+              "name": "HnJ-7000",
+              "description": "For Hospitals — Maximum performance for advanced therapy.",
+              "manufacturer": "SmartMann Medical",
+              "category": "Pelvic Floor Biofeedback System"
             }
           },
           {
@@ -595,7 +1082,10 @@
             "position": 2,
             "item": {
               "@type": "MedicalDevice",
-              "name": "HnJ-350K"
+              "name": "HnJ-1000",
+              "description": "For Clinics — Designated for efficient clinical therapy.",
+              "manufacturer": "SmartMann Medical",
+              "category": "Pelvic Floor Biofeedback System"
             }
           },
           {
@@ -603,10 +1093,21 @@
             "position": 3,
             "item": {
               "@type": "MedicalDevice",
-              "name": "HnJ-1000"
+              "name": "HnJ-350K",
+              "description": "For Home — Smart and practical for home therapy.",
+              "manufacturer": "SmartMann Medical",
+              "category": "Pelvic Floor Biofeedback System"
             }
           }
         ]
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "SmartMann — HnJ Product Line Catalog (English)",
+        "description": "Official SmartMann Medical catalog — HnJ-7000, HnJ-1000, HnJ-350K pelvic floor rehabilitation systems.",
+        "encodingFormat": "application/pdf",
+        "url": "https://azadipourmedical.com/assets/SMM-C1-CA01_Catalogue_English.pdf",
+        "publisher": { "@id": "https://azadipourmedical.com/#organization" }
       }
     ]
   }
@@ -616,8 +1117,6 @@
 
 <body>
 
-  <!-- INTRO SCREEN -->
-
   <div class="intro-screen" id="intro">
     <div class="intro-content">
       <img src="assets/logo-transparent.png" alt="Azadipour Logo">
@@ -625,8 +1124,6 @@
       <p>GLOBAL MEDICAL TECHNOLOGY & HOSPITAL SOLUTIONS</p>
     </div>
   </div>
-
-  <!-- HEADER -->
 
   <header class="site-header">
 
@@ -744,408 +1241,461 @@
 
   <main class="pfr-page">
 
-    <!-- HERO -->
-
+    <!-- ============================================
+         HERO
+         ============================================ -->
     <section class="pfr-hero">
-
       <div class="pfr-container">
-
         <div class="pfr-hero-content">
-
           <div class="pfr-overline">
-            PELVIC HEALTH TECHNOLOGY
+            SMARTMANN MEDICAL · HNJ PRODUCT LINE
           </div>
-
           <h1>
             Pelvic Floor Rehabilitation.
             <span>Advanced Biofeedback.</span>
           </h1>
-
           <p>
-            Explore a focused portfolio of pelvic floor rehabilitation
-            and biofeedback equipment, bringing dedicated technology
-            solutions to professional clinical environments.
-            Discover the featured systems and their available configurations.
+            Probe-free, fully clothed biofeedback systems engineered in Germany.
+            The HnJ product line — HnJ-7000, HnJ-1000, and HnJ-350K —
+            delivers intelligent active therapy for all ages, from hospital
+            to home care. Represented by Azadipour across the GCC region,
+            excluding the United Arab Emirates.
           </p>
-
           <div class="pfr-hero-line"></div>
-
         </div>
-
       </div>
-
     </section>
 
-    <!-- INTRODUCTION -->
-
-    <section class="pfr-intro">
-
+    <!-- ============================================
+         01 — CATALOG DOWNLOAD
+         ============================================ -->
+    <section class="pfr-catalog-section" id="catalog">
       <div class="pfr-container">
-
-        <div class="pfr-section-label">
-          01 — TECHNOLOGY OVERVIEW
-        </div>
-
+        <div class="pfr-section-label">01 — OFFICIAL CATALOG</div>
         <div class="pfr-heading">
-
-          <h2>
-            Technology Supporting
-            <span>Pelvic Health.</span>
-          </h2>
-
-          <p>
-            Pelvic floor rehabilitation is an important area of
-            specialized healthcare. This portfolio presents dedicated
-            equipment solutions for professional rehabilitation
-            environments, with a focus on biofeedback technology
-            and pelvic floor training systems.
-          </p>
-
+          <h2>Download the <span>SmartMann Catalog.</span></h2>
+          <p>The complete HnJ product line documentation — technical specifications, clinical applications, and full product family overview.</p>
         </div>
 
-      </div>
+        <div class="pfr-catalog-card">
+          <div class="pfr-catalog-icon">PDF</div>
 
+          <div class="pfr-catalog-text">
+            <div class="pfr-catalog-meta">
+              <span>English · PDF</span>
+              <span>Rev. 05 · 11/2026</span>
+              <span>14 Pages</span>
+            </div>
+            <h3>SmartMann — <span>HnJ Product Line</span></h3>
+            <p>The official English catalog of SmartMann Medical. Features detailed information on the HnJ-7000 (Hospitals), HnJ-1000 (Clinics), and HnJ-350K (Home) systems, along with medical indications, clinical features, and certifications.</p>
+            <div class="pfr-catalog-filename">SMM-C1-CA01_Catalogue_English.pdf</div>
+          </div>
+
+          <a
+            href="assets/SMM-C1-CA01_Catalogue_English.pdf"
+            download="SmartMann-HnJ-Catalogue-English.pdf"
+            class="pfr-catalog-download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Catalog
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- PRODUCT PORTFOLIO -->
+    <!-- ============================================
+         02 — SMARTMANN BRAND
+         ============================================ -->
+    <section class="pfr-brand-section">
+      <div class="pfr-container">
+        <div class="pfr-section-label">02 — THE MANUFACTURER</div>
+        <div class="pfr-heading">
+          <h2>Engineered in Germany. <span>Trusted Worldwide.</span></h2>
+        </div>
 
+        <div class="pfr-brand-grid">
+          <div class="pfr-brand-text">
+            <p>
+              <strong style="color:#f0ede8;">SmartMann Medical</strong> is a German medical technology company founded by biomedical engineers with more than <strong style="color:#f0ede8;">20 years of experience</strong> in the development of innovative therapeutic systems.
+            </p>
+            <p>
+              They design and manufacture intelligent biofeedback systems for pelvic-floor therapy — combining engineering, clinical knowledge, and user-centered design. Their devices are delivered to healthcare professionals and patients worldwide, supporting better treatment outcomes and a higher quality of life.
+            </p>
+
+            <div class="pfr-brand-quote">
+              "Our mission is to make effective pelvic-floor therapy accessible, modern and comfortable for every stage of life."
+            </div>
+            <div class="pfr-brand-quote-author">Esmaeil Samani, Dipl.-Ing. · Managing Director</div>
+          </div>
+
+          <div class="pfr-brand-badges">
+            <div class="pfr-brand-badge">
+              <div class="pfr-brand-badge-icon">+</div>
+              <strong>20+ Years</strong>
+              <small>Biomedical engineering expertise</small>
+            </div>
+
+            <div class="pfr-brand-badge">
+              <div class="pfr-brand-badge-icon">DE</div>
+              <strong>Made in Germany</strong>
+              <small>Precision engineering</small>
+            </div>
+
+            <div class="pfr-brand-badge">
+              <div class="pfr-brand-badge-icon">◎</div>
+              <strong>Worldwide Delivery</strong>
+              <small>Global distribution network</small>
+            </div>
+
+            <div class="pfr-brand-badge">
+              <div class="pfr-brand-badge-icon">✓</div>
+              <strong>ISO 13485</strong>
+              <small>Quality management certified</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         03 — PRODUCT PORTFOLIO
+         ============================================ -->
     <section class="pfr-products">
-
       <div class="pfr-container">
-
-        <div class="pfr-section-label">
-          02 — FEATURED EQUIPMENT
-        </div>
-
+        <div class="pfr-section-label">03 — THE HnJ PRODUCT LINE</div>
         <div class="pfr-heading">
-
-          <h2>
-            Three Systems.
-            <span>One Specialized Field.</span>
-          </h2>
-
-          <p>
-            Explore the featured equipment models and discover
-            solutions for professional pelvic floor rehabilitation
-            environments.
-          </p>
-
+          <h2>Three Systems. <span>One Specialized Field.</span></h2>
+          <p>Professional solutions for pelvic-floor therapy — from hospital environments to home care. Each model is purpose-built for its clinical setting.</p>
         </div>
 
         <div class="pfr-product-grid">
 
           <!-- HnJ-7000 -->
-
           <article class="pfr-product-card">
-
             <div class="pfr-product-image">
-
               <span class="pfr-product-number">MODEL 01</span>
-
+              <span class="pfr-product-env">Hospitals</span>
               <img
                 src="assets/hnj-7000-front-sensor.jpg"
                 alt="HnJ-7000 pelvic floor rehabilitation system"
                 loading="lazy"
                 decoding="async">
-
             </div>
 
             <div class="pfr-product-body">
-
-              <div class="pfr-product-category">
-                Pelvic Floor Rehabilitation
-              </div>
-
+              <div class="pfr-product-category">Bio-Mac · Maximum Performance</div>
               <h3>HnJ-7000</h3>
+              <div class="pfr-product-subtitle">For Hospitals · Advanced Therapy</div>
 
               <p>
-                A dedicated equipment model within the pelvic floor
-                rehabilitation portfolio. Explore its product
-                configuration and technical specifications for
-                professional clinical environments.
+                High-performance active biofeedback system for professional pelvic-floor and bowel therapy. Designed for hospital environments with precise measurement technology and a comfortable, non-invasive treatment concept — used fully clothed.
               </p>
 
-              <div class="pfr-product-footer">
-
-                <span class="pfr-model-label">
-                  MODEL HnJ-7000
-                </span>
-
-                <a href="contact.html" class="pfr-product-link">
-                  Request Details ↗
-                </a>
-
-              </div>
-
-            </div>
-
-          </article>
-
-          <!-- HnJ-350K -->
-
-          <article class="pfr-product-card">
-
-            <div class="pfr-product-image">
-
-              <span class="pfr-product-number">MODEL 02</span>
-
-              <img
-                src="assets/hnj-350k-angle.jpg"
-                alt="HnJ-350K rehabilitation equipment platform"
-                loading="lazy"
-                decoding="async">
-
-            </div>
-
-            <div class="pfr-product-body">
-
-              <div class="pfr-product-category">
-                Biofeedback Technology
-              </div>
-
-              <h3>HnJ-350K</h3>
-
-              <p>
-                A featured system in the pelvic health technology
-                portfolio. Product information and configuration
-                details are available for professional evaluation
-                and procurement enquiries.
-              </p>
+              <ul class="pfr-product-features">
+                <li>Objective measurement — max & average strength</li>
+                <li>Abdominal pressure cuff included</li>
+                <li>Progress tracking over time</li>
+                <li>Multi-user hygiene design</li>
+                <li>Wi-Fi &amp; App connectivity</li>
+              </ul>
 
               <div class="pfr-product-footer">
-
-                <span class="pfr-model-label">
-                  MODEL HnJ-350K
-                </span>
-
-                <a href="contact.html" class="pfr-product-link">
-                  Request Details ↗
-                </a>
-
+                <span class="pfr-model-label">MODEL HnJ-7000</span>
+                <a href="contact.html" class="pfr-product-link">Request Details ↗</a>
               </div>
-
             </div>
-
           </article>
 
           <!-- HnJ-1000 -->
-
           <article class="pfr-product-card">
-
             <div class="pfr-product-image">
-
-              <span class="pfr-product-number">MODEL 03</span>
-
+              <span class="pfr-product-number">MODEL 02</span>
+              <span class="pfr-product-env">Clinics</span>
               <img
                 src="assets/hnj-1000-side.jpg"
                 alt="HnJ-1000 pelvic floor rehabilitation chair"
                 loading="lazy"
                 decoding="async">
-
             </div>
 
             <div class="pfr-product-body">
-
-              <div class="pfr-product-category">
-                Pelvic Health Equipment
-              </div>
-
+              <div class="pfr-product-category">Clinical Efficiency</div>
               <h3>HnJ-1000</h3>
+              <div class="pfr-product-subtitle">For Clinics · Efficient Therapy</div>
 
               <p>
-                A dedicated rehabilitation equipment model presented
-                as part of this specialized product range. Discover
-                its configuration and request further technical
-                documentation.
+                Designated for efficient clinical therapy in clinic environments. Combines the HnJ biofeedback technology platform with a compact, professional configuration suitable for daily clinical use.
               </p>
 
+              <ul class="pfr-product-features">
+                <li>Probe-free, fully clothed therapy</li>
+                <li>Abdominal pressure measurement</li>
+                <li>Objective strength values</li>
+                <li>Multi-user clinical design</li>
+                <li>Wi-Fi &amp; App control</li>
+              </ul>
+
               <div class="pfr-product-footer">
-
-                <span class="pfr-model-label">
-                  MODEL HnJ-1000
-                </span>
-
-                <a href="contact.html" class="pfr-product-link">
-                  Request Details ↗
-                </a>
-
+                <span class="pfr-model-label">MODEL HnJ-1000</span>
+                <a href="contact.html" class="pfr-product-link">Request Details ↗</a>
               </div>
+            </div>
+          </article>
 
+          <!-- HnJ-350K -->
+          <article class="pfr-product-card">
+            <div class="pfr-product-image">
+              <span class="pfr-product-number">MODEL 03</span>
+              <span class="pfr-product-env">Home</span>
+              <img
+                src="assets/hnj-350k-angle.jpg"
+                alt="HnJ-350K home rehabilitation device"
+                loading="lazy"
+                decoding="async">
             </div>
 
+            <div class="pfr-product-body">
+              <div class="pfr-product-category">Home Therapy</div>
+              <h3>HnJ-350K</h3>
+              <div class="pfr-product-subtitle">For Home · Smart &amp; Practical</div>
+
+              <p>
+                Smart and practical for home therapy. Extends professional pelvic-floor rehabilitation into the patient's home environment — allowing continuous therapy and better long-term outcomes.
+              </p>
+
+              <ul class="pfr-product-features">
+                <li>Compact home-use design</li>
+                <li>Probe-free, fully clothed</li>
+                <li>For all ages — from child to elderly</li>
+                <li>Gamified child-friendly therapy</li>
+                <li>App-based control &amp; monitoring</li>
+              </ul>
+
+              <div class="pfr-product-footer">
+                <span class="pfr-model-label">MODEL HnJ-350K</span>
+                <a href="contact.html" class="pfr-product-link">Request Details ↗</a>
+              </div>
+            </div>
           </article>
 
         </div>
-
       </div>
-
     </section>
 
-    <!-- CLINICAL APPLICATIONS -->
-
-    <section class="pfr-applications">
-
+    <!-- ============================================
+         04 — WHY HnJ?
+         ============================================ -->
+    <section class="pfr-features-section">
       <div class="pfr-container">
-
-        <div class="pfr-section-label">
-          03 — CLINICAL ENVIRONMENTS
-        </div>
-
+        <div class="pfr-section-label">04 — WHY HnJ?</div>
         <div class="pfr-heading">
-
-          <h2>
-            Designed Around
-            <span>Specialized Care.</span>
-          </h2>
-
-          <p>
-            Dedicated equipment solutions for healthcare providers
-            operating in pelvic health and rehabilitation fields.
-          </p>
-
+          <h2>What Makes It <span>Different.</span></h2>
+          <p>Biomechatronic active biofeedback systems built around patient comfort, clinical accuracy, and modern usability.</p>
         </div>
 
-        <div class="pfr-application-grid">
+        <div class="pfr-features-grid">
 
-          <div class="pfr-application-card">
+          <article class="pfr-feature-card">
+            <div class="pfr-feature-icon">⊘</div>
+            <h3>Probe-Free</h3>
+            <p>No vaginal or anal probe required — a clear comfort advantage over conventional systems.</p>
+          </article>
 
-            <h3>Pelvic Health Services</h3>
+          <article class="pfr-feature-card">
+            <div class="pfr-feature-icon">◫</div>
+            <h3>Fully Clothed</h3>
+            <p>Therapy is performed while fully clothed — preserving patient comfort and dignity.</p>
+          </article>
 
-            <p>
-              Equipment options for specialized pelvic floor
-              rehabilitation environments.
-            </p>
+          <article class="pfr-feature-card">
+            <div class="pfr-feature-icon">⚡</div>
+            <h3>Active Therapy</h3>
+            <p>The HnJ product line includes active therapy solutions — biomechatronic, measurement-based treatment.</p>
+          </article>
 
-          </div>
+          <article class="pfr-feature-card">
+            <div class="pfr-feature-icon">◐</div>
+            <h3>Multi-User Hygiene</h3>
+            <p>Designed for hygienic use with multiple patients — ideal for busy clinics and hospitals.</p>
+          </article>
 
-          <div class="pfr-application-card">
+          <article class="pfr-feature-card">
+            <div class="pfr-feature-icon">⌁</div>
+            <h3>Wi-Fi &amp; App</h3>
+            <p>Depending on the model — PC, tablet, or smartphone connectivity via Wi-Fi or app-based control.</p>
+          </article>
 
-            <h3>Physiotherapy & Rehabilitation</h3>
+          <article class="pfr-feature-card">
+            <div class="pfr-feature-icon">◎</div>
+            <h3>For All Ages</h3>
+            <p>From child-friendly gamified therapy to solutions for adults and elderly patients — for both female and male users.</p>
+          </article>
 
-            <p>
-              Technology solutions for professional rehabilitation
-              and pelvic floor training services.
-            </p>
+          <article class="pfr-feature-card">
+            <div class="pfr-feature-icon">▮</div>
+            <h3>Objective Measurement</h3>
+            <p>Measurable values — max strength, average strength, hold duration, and abdominal pressure (HnJ-1000 &amp; HnJ-7000).</p>
+          </article>
 
-          </div>
-
-          <div class="pfr-application-card">
-
-            <h3>Specialist Clinical Facilities</h3>
-
-            <p>
-              Dedicated equipment options for clinics and healthcare
-              facilities developing specialized pelvic health services.
-            </p>
-
-          </div>
+          <article class="pfr-feature-card">
+            <div class="pfr-feature-icon">◈</div>
+            <h3>Easy Integration</h3>
+            <p>Easy clinical integration — designed to fit smoothly into existing rehabilitation workflows.</p>
+          </article>
 
         </div>
-
       </div>
-
     </section>
 
-    <!-- TECHNICAL INFORMATION -->
-
-    <section class="pfr-info">
-
+    <!-- ============================================
+         05 — MEDICAL INDICATIONS
+         ============================================ -->
+    <section class="pfr-indications">
       <div class="pfr-container">
-
-        <div class="pfr-info-inner">
-
-          <div>
-
-            <div class="pfr-section-label">
-              TECHNICAL INFORMATION
-            </div>
-
-            <h3>
-              Product Specifications & Documentation
-            </h3>
-
-            <p>
-              Detailed technical specifications, available
-              configurations, product documentation and
-              procurement information can be requested
-              through our international business development team.
-            </p>
-
-          </div>
-
+        <div class="pfr-section-label">05 — MEDICAL INDICATIONS</div>
+        <div class="pfr-heading">
+          <h2>Clinical Applications <span>Across Pelvic Health.</span></h2>
+          <p>Comprehensive therapeutic support across urology, colorectal, and functional rehabilitation — for female and male patients of all ages.</p>
         </div>
 
-      </div>
+        <div class="pfr-indications-grid">
 
+          <article class="pfr-indication-card">
+            <h3>Urology &amp; Continence</h3>
+            <ul class="pfr-indication-list">
+              <li>Stress urinary incontinence (SUI)</li>
+              <li>Urge and mixed urinary incontinence</li>
+              <li>Overactive bladder (OAB)</li>
+              <li>Post-prostatectomy rehabilitation</li>
+              <li>Pelvic organ prolapse — supportive therapy</li>
+            </ul>
+          </article>
+
+          <article class="pfr-indication-card">
+            <h3>Colorectal &amp; Bowel</h3>
+            <ul class="pfr-indication-list">
+              <li>Fecal incontinence</li>
+              <li>Constipation</li>
+              <li>Dyssynergic defecation</li>
+              <li>Bowel control therapy</li>
+              <li>Prehabilitation &amp; rehabilitation around colorectal surgery</li>
+              <li>LARS rehabilitation</li>
+              <li>Stoma closure rehabilitation</li>
+            </ul>
+          </article>
+
+          <article class="pfr-indication-card">
+            <h3>Functional &amp; Rehab</h3>
+            <ul class="pfr-indication-list">
+              <li>Postpartum rehabilitation</li>
+              <li>Sexual dysfunction</li>
+              <li>Pelvic-floor muscle rehabilitation</li>
+              <li>Core rehabilitation</li>
+              <li>Support during menopause</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- ============================================
+         06 — CERTIFICATIONS
+         ============================================ -->
+    <section class="pfr-certifications">
+      <div class="pfr-container">
+        <div class="pfr-section-label">06 — QUALITY &amp; COMPLIANCE</div>
+        <div class="pfr-heading">
+          <h2>Certified to <span>Global Standards.</span></h2>
+        </div>
 
+        <div class="pfr-cert-grid">
+          <div class="pfr-cert-item">
+            <strong>ISO 13485:2016</strong>
+            <span>Quality Management</span>
+          </div>
+          <div class="pfr-cert-item">
+            <strong>CE</strong>
+            <span>European Conformity</span>
+          </div>
+          <div class="pfr-cert-item">
+            <strong>EU MDR 2017/745</strong>
+            <span>Medical Device Regulation</span>
+          </div>
+          <div class="pfr-cert-item">
+            <strong>Made in Germany</strong>
+            <span>Precision Engineering</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         INFO
+         ============================================ -->
+    <section class="pfr-info">
+      <div class="pfr-container">
+        <div class="pfr-info-inner">
+          <div>
+            <div class="pfr-section-label">TECHNICAL INFORMATION</div>
+            <h3>Product Specifications &amp; Documentation</h3>
+            <p>
+              Detailed technical specifications, available configurations, product documentation, and procurement information can be requested through our international business development team. The official SmartMann catalog — including full specifications for HnJ-7000, HnJ-1000, and HnJ-350K — is available for direct download above.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT
+         ============================================ -->
     <section class="pfr-contact">
-
       <div class="pfr-overline">
         EXPLORE THE PRODUCT PORTFOLIO
       </div>
-
       <h2>
         Advancing Pelvic Health
         <span>Through Technology.</span>
       </h2>
-
       <p>
-        Contact our team to request product information,
-        technical documentation and details about available
-        equipment configurations.
+        Contact our team to request product information, technical documentation, and details about available equipment configurations.
       </p>
-
       <a href="contact.html" class="pfr-cta">
         Request Product Information
         <span>↗</span>
       </a>
-
       <div class="pfr-disclaimer">
-        Product configurations, technical specifications,
-        intended use and regulatory status may vary by model
-        and market. Please refer to the relevant official
-        product documentation for complete information.
+        Product configurations, technical specifications, intended use, and regulatory status may vary by model and market. Please refer to the relevant official product documentation for complete information.
       </div>
-
     </section>
 
   </main>
-
-  <!-- FOOTER -->
 
   <footer class="site-footer">
 
     <div class="footer-main">
 
       <div class="footer-brand">
-
         <img src="assets/logo-transparent.png" alt="Azadipour Logo">
-
         <h3>AZADIPOUR</h3>
-
         <p>Global Medical Technology &amp; Hospital Solutions</p>
-
       </div>
 
       <div class="footer-column">
-
         <h4>COMPANY</h4>
-
         <a href="about.html">About Us</a>
         <a href="index.html#global-network">Global Presence</a>
         <a href="partners.html">Partnerships</a>
         <a href="projects.html">Projects</a>
         <a href="investors.html">Investors</a>
-
       </div>
 
       <div class="footer-column">
-
         <h4>TECHNOLOGY</h4>
-
         <a href="medical.html">Technology Overview</a>
         <a href="robotic.html">Robotic Surgery</a>
         <a href="cardiac.html">Cardiovascular</a>
@@ -1154,31 +1704,24 @@
         <a href="minimally-invasive-surgery.html">MIS &amp; Surgical Power</a>
         <a href="operating-room-solutions.html">Operating Room Solutions</a>
         <a href="minimally-invasive-therapeutics.html">Pelvic Floor Rehabilitation</a>
-
       </div>
 
       <div class="footer-column">
-
         <h4>CONTACT</h4>
-
         <a href="mailto:info@azadipourmedical.com">Email</a>
         <a href="contact.html">Contact Form</a>
         <span>International</span>
-
       </div>
 
     </div>
 
     <div class="footer-bottom">
-
       <span>
         © <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.
       </span>
-
       <span>
         GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE
       </span>
-
     </div>
 
   </footer>
