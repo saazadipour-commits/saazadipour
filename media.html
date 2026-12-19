@@ -17,13 +17,159 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Media & Scientific Publications",
-    "description": "Exclusive videos and scientific articles exploring the future of medical technology and smart hospitals.",
-    "url": "https://azadipourmedical.com/media.html",
-    "publisher": { "@id": "https://azadipourmedical.com/#organization" }
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Media & Scientific Publications",
+        "description": "Exclusive videos and scientific articles exploring the future of medical technology and smart hospitals.",
+        "url": "https://azadipourmedical.com/media.html",
+        "publisher": { "@id": "https://azadipourmedical.com/#organization" }
+      },
+      {
+        "@type": "VideoObject",
+        "name": "SA Smart Hospital — The Future of Global Healthcare | Azadipour",
+        "description": "SA Smart Hospital is Azadipour's flagship initiative — a globally applicable blueprint for the next generation of healthcare, built on robotic surgery, artificial intelligence, and automated clinical infrastructure.",
+        "thumbnailUrl": "https://i.ytimg.com/vi/GilDdfYmCLE/maxresdefault.jpg",
+        "uploadDate": "2026-01-01",
+        "embedUrl": "https://www.youtube.com/embed/GilDdfYmCLE",
+        "publisher": { "@id": "https://azadipourmedical.com/#organization" }
+      }
+    ]
   }
   </script>
+
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* ============================================
+       FEATURED FILM — SA Smart Hospital
+       ============================================ */
+    .featured-film-section {
+      position: relative;
+      padding: 120px 24px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,215,0,0.08), transparent 70%),
+        linear-gradient(180deg, #050607 0%, #08090d 50%, #050607 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .featured-film-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .featured-film-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 55px auto;
+    }
+    .featured-film-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      background: rgba(255,215,0,0.08);
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+      font-weight: 600;
+    }
+    .featured-film-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .featured-film-header h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.05;
+      margin-bottom: 22px;
+      letter-spacing: -0.5px;
+      color: #fff;
+      font-weight: 500;
+    }
+    .featured-film-header h2 .accent {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .featured-film-tagline {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: clamp(19px, 2vw, 23px);
+      color: var(--silver);
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    .featured-film-header p {
+      font-family: "Inter", sans-serif;
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text-soft);
+    }
+    .featured-film-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+      box-shadow:
+        0 50px 100px rgba(0,0,0,0.9),
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 0 100px rgba(255,215,0,0.06);
+      z-index: 1;
+    }
+    .featured-film-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .featured-film-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .featured-film-caption {
+      text-align: center;
+      margin-top: 35px;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--silver-dark);
+      letter-spacing: 0.5px;
+    }
+    .featured-film-caption::before,
+    .featured-film-caption::after {
+      content: '—';
+      margin: 0 12px;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+    @media (max-width: 768px) {
+      .featured-film-section { padding: 90px 20px; }
+      .featured-film-header { margin-bottom: 40px; }
+      .featured-film-frame { border-radius: 6px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -45,7 +191,6 @@
         <span></span><span></span><span></span>
       </button>
       
-      <!-- ✅ UPDATED MEGA MENU NAVIGATION -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
@@ -54,7 +199,6 @@
         <div class="nav-dropdown nav-item-mega">
           <a href="medical.html" class="nav-dropdown-toggle">Medical Technology ▾</a>
           
-          <!-- Desktop Mega Menu -->
           <div class="mega-menu">
             <div class="mega-menu-inner">
               <div class="mega-column">
@@ -76,7 +220,6 @@
             </div>
           </div>
 
-          <!-- Mobile Fallback Dropdown -->
           <div class="nav-dropdown-menu mobile-menu">
             <a href="medical.html">Technology Overview</a>
             <a href="robotic.html">Robotic Surgery</a>
@@ -110,10 +253,40 @@
     </section>
 
     <!-- ============================================================
-         VIDEO GALLERY SECTION — DUBAI & MUSCAT EXHIBITIONS
+         01 — FEATURED FILM: SA SMART HOSPITAL (NEW)
+    ============================================================= -->
+    <section class="featured-film-section" aria-label="SA Smart Hospital Film">
+      <div class="featured-film-container">
+
+        <div class="featured-film-header">
+          <span class="featured-film-badge">FEATURED FILM</span>
+          <div class="section-label" style="justify-content: center; margin-bottom: 20px; color: var(--gold);">01 — SA SMART HOSPITAL</div>
+          <h2>The Future of Care, <span class="accent">In Motion.</span></h2>
+          <p class="featured-film-tagline">A Global Blueprint for Next-Generation Healthcare.</p>
+          <p>SA Smart Hospital is Azadipour's flagship initiative — a globally applicable blueprint for the next generation of healthcare. Built on robotic surgery, artificial intelligence, and automated clinical infrastructure, it represents a transformative shift in the standard of care across the globe.</p>
+        </div>
+
+        <div class="featured-film-frame">
+          <iframe
+            src="https://www.youtube.com/embed/GilDdfYmCLE?rel=0&amp;modestbranding=1&amp;playsinline=1"
+            title="SA Smart Hospital — The Future of Global Healthcare | Azadipour"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="featured-film-caption">Precision · Intelligence · Automation</div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 — EXHIBITION GALLERY (Dubai & Muscat)
     ============================================================= -->
     <section class="section">
-      <div class="section-label" style="text-align: center;">01 — EXCLUSIVE VIDEO GALLERY</div>
+      <div class="section-label" style="text-align: center;">02 — EXCLUSIVE VIDEO GALLERY</div>
       <div class="section-heading" style="margin: 0 auto 40px auto; text-align: center;">
         <h2>International <span>Exhibitions.</span></h2>
         <p>Azadipour attends the world's leading healthcare exhibitions with its specialized team, showcasing advanced medical technology and smart hospital solutions to global partners.</p>
@@ -162,10 +335,10 @@
     </section>
 
     <!-- ============================================================
-         SCIENTIFIC ARTICLES SECTION
+         03 — SCIENTIFIC PUBLICATIONS
     ============================================================= -->
     <section class="section about-focus" style="background: #050607; border-top: 1px solid var(--border);">
-      <div class="section-label">02 — SCIENTIFIC PUBLICATIONS & ARTICLES</div>
+      <div class="section-label">03 — SCIENTIFIC PUBLICATIONS & ARTICLES</div>
       <div class="section-heading">
         <h2>Expert Insights & <span>Industry Analysis.</span></h2>
         <p>Authoritative perspectives on the technologies shaping modern medicine, curated from leading global medical journals and pioneers.</p>
@@ -235,7 +408,6 @@
     </section>
   </main>
 
-  <!-- ✅ UPDATED FOOTER (Synchronized with Mega Menu) -->
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
