@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,10 +23,10 @@
   <style>
     /* 4 Global Bases Grid */
     .global-bases-grid {
-      display: grid; 
-      grid-template-columns: repeat(4, minmax(0,1fr)); 
-      gap: 20px; 
-      margin-top: 40px; 
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 20px;
+      margin-top: 40px;
     }
     .base-card {
       position: relative; min-height: 380px; border-radius: 4px; overflow: hidden;
@@ -47,7 +48,7 @@
     .base-card span.base-label { display: block; margin-bottom: 15px; color: var(--silver-dark); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
     .base-card h3 { margin-bottom: 12px; font-size: 24px; color: #fff; font-family: "Cormorant Garamond", Georgia, serif; }
     .base-card p { font-size: 13px; line-height: 1.7; color: var(--text-soft); margin-bottom: 20px; }
-    
+
     .status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; border-radius: 4px; font-weight: 600; }
     .status-badge.active { background: rgba(255, 255, 255, 0.1); border: 1px solid #fff; color: #fff; }
     .status-badge.gold { background: rgba(255, 215, 0, 0.05); border: 1px solid var(--gold); color: var(--gold); box-shadow: 0 0 15px rgba(255, 215, 0, 0.1); }
@@ -90,7 +91,7 @@
         "@id": "https://azadipourmedical.com/#organization",
         "name": "Azadipour Medical",
         "alternateName": "Azadipour",
-        "legalName": "Azadipour Medical Technology LLC",
+        "legalName": "Azadipour",
         "url": "https://azadipourmedical.com/",
         "logo": "https://azadipourmedical.com/assets/logo-transparent.png",
         "description": "An Oman-registered premier medical technology company orchestrating international partnerships, advanced robotic surgery, and comprehensive hospital solutions.",
@@ -140,18 +141,18 @@
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
-      
+
       <!-- ✅ UPDATED MEGA MENU NAVIGATION -->
       <nav class="main-nav" id="mainNav">
         <a href="index.html" class="active">Home</a>
         <a href="about.html">About Us</a>
         <a href="index.html#global-network">Global Presence</a>
-        
+
         <div class="nav-item-mega">
           <a href="medical.html" class="nav-dropdown-toggle">Medical Technology ▾</a>
           <div class="mega-menu">
             <div class="mega-menu-inner">
-              
+
               <div class="mega-column">
                 <h4>Surgical Systems</h4>
                 <a href="robotic.html">Robotic Surgery <span>Advanced Surgical Platforms</span></a>
@@ -174,14 +175,14 @@
             </div>
           </div>
         </div>
-        
+
         <a href="partners.html">Global Partnerships</a>
         <a href="projects.html">Projects</a>
         <a href="media.html">Media</a>
         <a href="investors.html">Investors</a>
         <a href="contact.html" class="nav-contact">Contact</a>
       </nav>
-      
+
     </div>
   </header>
 
@@ -245,7 +246,7 @@
         <h2>A Truly Global <span>Corporate Footprint.</span></h2>
         <p>Azadipour operates as a fully international entity, strategically positioned across four major global regions to facilitate seamless medical technology transfer and international partnership development.</p>
       </div>
-      
+
       <!-- 4 Global Bases -->
       <div class="global-bases-grid">
         <!-- GCC Base (Oman) -->
@@ -290,7 +291,7 @@
       <div class="luxury-slider-wrapper">
         <button class="slider-nav-btn prev" onclick="document.getElementById('sliderTrack').scrollBy({left: -400, behavior: 'smooth'})">❮</button>
         <div class="luxury-slider-track" id="sliderTrack">
-          
+
           <!-- Slide 1: Credentials -->
           <div class="credential-slide">
             <div class="credential-header">
@@ -446,7 +447,7 @@
         <h3>AZADIPOUR</h3>
         <p>Global Medical Technology &amp; Hospital Solutions</p>
       </div>
-      
+
       <div class="footer-column">
         <h4>COMPANY</h4>
         <a href="about.html">About Us</a>
@@ -455,7 +456,7 @@
         <a href="projects.html">Projects</a>
         <a href="investors.html">Investors</a>
       </div>
-      
+
       <div class="footer-column">
         <h4>TECHNOLOGY</h4>
         <a href="medical.html">Technology Overview</a>
@@ -467,7 +468,7 @@
         <a href="operating-room-solutions.html">Operating Room Solutions</a>
         <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
       </div>
-      
+
       <div class="footer-column">
         <h4>CONTACT</h4>
         <a href="mailto:info@azadipourmedical.com">Email</a>
@@ -475,7 +476,7 @@
         <span>International</span>
       </div>
     </div>
-    
+
     <div class="footer-bottom">
       <span>© <span id="currentYear">2026</span> AZADIPOUR. ALL RIGHTS RESERVED.</span>
       <span>GLOBAL MEDICAL TECHNOLOGY · WORLDWIDE</span>
@@ -484,7 +485,7 @@
 
   <script src="https://unpkg.com/three@0.150.1/build/three.min.js" defer></script>
   <script src="https://unpkg.com/globe.gl@2.27.2/dist/globe.gl.min.js" defer></script>
-  
+
   <script>
     window.addEventListener('load', () => {
       const globeContainer = document.getElementById("globeViz");
@@ -500,8 +501,8 @@
         try {
           const isMobile = window.innerWidth < 768;
 
-          const world = Globe({ 
-            rendererConfig: { antialias: false, alpha: false } 
+          const world = Globe({
+            rendererConfig: { antialias: false, alpha: false }
           })(globeContainer)
             .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
             .backgroundColor('#000000')
@@ -517,7 +518,7 @@
             .then(res => res.json())
             .then(countries => {
               world.polygonsData(countries.features)
-                .polygonCapColor(() => 'rgba(0,0,0,0)') 
+                .polygonCapColor(() => 'rgba(0,0,0,0)')
                 .polygonSideColor(() => 'rgba(0,0,0,0)')
                 .polygonStrokeColor(() => 'rgba(255, 255, 255, 0.3)')
                 .polygonAltitude(0.005);
@@ -529,7 +530,7 @@
             { lat: 40.712, lng: -74.006, type: 'A' },
             { lat: 39.904, lng: 116.407, type: 'A' }
           ];
-          
+
           const suppliers = [
             { lat: 22.543, lng: 114.057, type: 'C' },
             { lat: 31.230, lng: 121.473, type: 'C' },
@@ -555,7 +556,7 @@
           const whiteArc = ['rgba(255, 255, 255, 0.9)', 'rgba(255, 255, 255, 0.1)'];
           const goldArc = ['rgba(255, 215, 0, 0.9)', 'rgba(255, 215, 0, 0.1)'];
           const greyArc = ['rgba(200, 200, 200, 0.4)', 'rgba(200, 200, 200, 0.05)'];
-          
+
           const omanHub = branches[0];
 
           suppliers.forEach(s => arcsData.push({ startLat: s.lat, startLng: s.lng, endLat: omanHub.lat, endLng: omanHub.lng, color: whiteArc }));
@@ -564,9 +565,9 @@
 
           world.arcsData(arcsData)
             .arcColor('color')
-            .arcDashLength(0.5) 
-            .arcDashGap(0.1)    
-            .arcDashAnimateTime(3000) 
+            .arcDashLength(0.5)
+            .arcDashGap(0.1)
+            .arcDashAnimateTime(3000)
             .arcStroke(0.4);
 
           const markersData = [...branches, ...suppliers, ...hospitals];
@@ -586,7 +587,7 @@
           world.controls().autoRotateSpeed = 0.4;
           world.controls().enableZoom = true;
           world.controls().minDistance = 150;
-          
+
           if (isMobile) {
             world.controls().enablePan = false;
           }
