@@ -171,7 +171,7 @@
     }
   </style>
 
-  <!-- ✅ UPDATED SCHEMA: ItemList with only WeMed (Brain Navi Removed) -->
+  <!-- Structured data: robotic technology overview (not a product listing) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -181,34 +181,45 @@
         "@id": "https://azadipourmedical.com/robotic.html#webpage",
         "url": "https://azadipourmedical.com/robotic.html",
         "name": "Robotic Surgery | Azadipour",
-        "isPartOf": { "@id": "https://azadipourmedical.com/#website" },
-        "breadcrumb": { "@id": "https://azadipourmedical.com/robotic.html#breadcrumb" }
+        "description": "An overview of advanced robotic and digital surgery technologies presented by Azadipour.",
+        "isPartOf": {
+          "@id": "https://azadipourmedical.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://azadipourmedical.com/robotic.html#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://azadipourmedical.com/robotic.html#technology-overview"
+        }
       },
       {
-        "@type": "ItemList",
-        "@id": "https://azadipourmedical.com/robotic.html#itemlist",
-        "name": "Robotic & Digital Surgery Systems",
-        "description": "Advanced robotic platforms including the WeMed ETcath endovascular robotic system.",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "Product",
-              "name": "WeMed ETcath200 Interventional Robotic System",
-              "description": "The world's first interventional robot built on an integrated Eye-Hand-Brain architecture.",
-              "brand": { "@type": "Brand", "name": "WeMed" }
-            }
-          }
-        ]
+        "@type": "Thing",
+        "@id": "https://azadipourmedical.com/robotic.html#technology-overview",
+        "name": "Robotic and Digital Surgery Technologies",
+        "description": "This page presents information about robotic surgical technologies, including the WeMed ETcath200 interventional robotic system. It is an informational showcase and does not represent an online product offer."
       },
       {
         "@type": "BreadcrumbList",
         "@id": "https://azadipourmedical.com/robotic.html#breadcrumb",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://azadipourmedical.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Medical Technology", "item": "https://azadipourmedical.com/medical.html" },
-          { "@type": "ListItem", "position": 3, "name": "Robotic Surgery", "item": "https://azadipourmedical.com/robotic.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://azadipourmedical.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Medical Technology",
+            "item": "https://azadipourmedical.com/medical.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Robotic Surgery",
+            "item": "https://azadipourmedical.com/robotic.html"
+          }
         ]
       }
     ]
