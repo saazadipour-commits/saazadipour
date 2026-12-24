@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cardiac & Cardiovascular | Azadipour</title>
-  <meta name="description" content="Azadipour provides advanced cardiac surgery technologies, including WeMed cardiovascular imaging systems, perfusion solutions, and critical care technologies for international hospitals.">
+  <meta name="description" content="Azadipour presents selected cardiovascular technologies and WeMed medical angiography X-ray systems, alongside cardiac and critical-care solutions for professional hospital enquiries.">
   <meta name="theme-color" content="#08090b">
   <link rel="canonical" href="https://azadipourmedical.com/cardiac.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
@@ -48,6 +48,29 @@
     @media (max-width: 1050px) {
       .mega-menu { display: none !important; }
     }
+  
+    /* Authorized medical angiography range */
+    .wemed-angiography-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:42px; }
+    .wemed-model-card { min-width:0; display:flex; flex-direction:column; overflow:hidden; background:linear-gradient(155deg,#12171c,#080a0c); border:1px solid rgba(255,255,255,.09); transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease; }
+    .wemed-model-card:hover { transform:translateY(-5px); border-color:rgba(210,218,225,.35); box-shadow:0 20px 46px rgba(0,0,0,.42); }
+    .wemed-model-visual { min-height:225px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; padding:28px 20px; text-align:center; background:radial-gradient(ellipse at 50% 40%,rgba(196,205,214,.14),transparent 56%),linear-gradient(145deg,#1a2026,#090b0e 72%); border-bottom:1px solid rgba(255,255,255,.08); }
+    .wemed-model-visual::before,.wemed-model-visual::after { content:""; position:absolute; width:178px; height:178px; border:1px solid rgba(220,228,235,.10); border-radius:50%; }
+    .wemed-model-visual::after { width:132px; height:132px; }
+    .wemed-model-visual .model-category,.wemed-model-visual .model-code,.wemed-model-visual .model-visual-caption { position:relative; z-index:1; }
+    .wemed-model-visual .model-category { color:#aeb8c1; font:600 8px/1.5 "Inter",sans-serif; letter-spacing:1.6px; text-transform:uppercase; margin-bottom:17px; }
+    .wemed-model-visual .model-code { color:#f0f2f4; font:500 clamp(32px,3.6vw,43px)/1 "Cormorant Garamond",Georgia,serif; letter-spacing:.5px; }
+    .wemed-model-visual .model-visual-caption { position:absolute; bottom:14px; color:#87919a; font:500 8px/1.4 "Inter",sans-serif; letter-spacing:1.5px; text-transform:uppercase; }
+    .wemed-model-body { padding:25px 25px 24px; display:flex; flex-direction:column; flex:1; }
+    .wemed-model-body .model-type { color:#9da8b1; font:600 8px/1.5 "Inter",sans-serif; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px; }
+    .wemed-model-body h3 { color:#f0ede8; font:500 30px/1.1 "Cormorant Garamond",Georgia,serif; margin:0 0 13px; }
+    .wemed-model-body p { color:#9ca3af; font:400 12px/1.8 "Inter",sans-serif; margin:0; }
+    .wemed-model-body .model-reference { margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,.08); color:#c4cbd1; font:600 8px/1.5 "Inter",sans-serif; letter-spacing:1.5px; text-transform:uppercase; }
+    .wemed-authorization-note { margin-top:28px; padding:23px 26px; border-left:1px solid rgba(204,214,222,.55); background:rgba(255,255,255,.025); }
+    .wemed-authorization-note span { display:block; color:#c1c9d0; font:600 8px/1.5 "Inter",sans-serif; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:9px; }
+    .wemed-authorization-note p { color:#98a1a9; font:400 11px/1.8 "Inter",sans-serif; margin:0; }
+    @media (max-width:900px) { .wemed-angiography-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) { .wemed-angiography-grid { grid-template-columns:1fr; } .wemed-model-visual { min-height:205px; } .wemed-model-body { padding:22px; } }
+
   </style>
 
   <script type="application/ld+json">
@@ -195,88 +218,58 @@
       </div>
     </section>
 
-    <!-- ── WEMED IMAGING PORTFOLIO ── -->
-    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">
-      <div class="section-label">02 — ADVANCED CARDIAC IMAGING · WEMED</div>
+    <!-- 02 — MEDICAL ANGIOGRAPHY X-RAY SYSTEMS -->
+    <section class="section" id="angiography-systems" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <div class="section-label">02 — ANGIOGRAPHY &amp; INTERVENTIONAL IMAGING</div>
       <div class="section-heading">
-        <h2>Precision Imaging. <span>Engineered for the Heart.</span></h2>
-        <p>Azadipour represents WeMed Medical’s cardiovascular imaging portfolio — a suite of platforms designed to elevate diagnostic confidence and interventional precision in the Cath Lab and beyond. Dedicated product imagery is being curated and will be published shortly.</p>
+        <h2>Medical Angiography Systems. <span>Built Around Clinical Imaging.</span></h2>
+        <p>This selected portfolio presents the three WeMed medical angiography X-ray system models identified in Azadipour Medical's current Oman authorization. Product configurations and technical specifications are subject to confirmation against the manufacturer's latest documentation.</p>
       </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; margin-top: 64px;">
-
-        <!-- Ve-C2100 Plus DSA -->
-        <article style="background: #0d0f12; border: 1px solid rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;">
-          <div style="height: 200px; background: linear-gradient(145deg, #11141a 0%, #0a0c10 100%); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <div style="text-align: center; padding: 24px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #8a8f99; margin-bottom: 10px;">Dedicated Imagery Coming Soon</div>
-              <div style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #e8e6e1; letter-spacing: 1px;">WeMed <span style="font-weight: 300; color: #b8a47a;">Ve-C2100 Plus</span></div>
-            </div>
+      <div class="wemed-angiography-grid">
+        <article class="wemed-model-card">
+          <div class="wemed-model-visual" aria-label="Pilot-C product image area">
+            <span class="model-category">MEDICAL ANGIOGRAPHY X-RAY SYSTEM</span>
+            <strong class="model-code">Pilot-C</strong>
+            <span class="model-visual-caption">Official model photography</span>
           </div>
-          <div style="padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1;">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-              <span style="font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #b8a47a; border: 1px solid rgba(184,164,122,0.35); padding: 4px 9px; border-radius: 2px;">Cardiac DSA System</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b7280;">Beijing · China</span>
-            </div>
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #f0ede8; margin: 0 0 14px; line-height: 1.25;">Ve-C2100 Plus Angiographic System</h3>
-            <p style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.7; color: #9ca3af; margin: 0 0 20px; flex: 1;">A flagship single-plane DSA platform built for complex cardiac and vascular interventions. The <strong style="color: #d1d5db; font-weight: 500;">7-axis linkage intelligent gantry</strong> and fully floating catheterization table provide unrestricted projection angles and precise patient positioning. Equipped with a 100 kW high-voltage generator, 16-bit A/D conversion, and a dynamic flat-panel detector capturing up to 30 frames per second.</p>
-            <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> 7-Axis Gantry</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> 100 kW Generator</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> CE Certified</span>
-            </div>
+          <div class="wemed-model-body">
+            <span class="model-type">WEMED · ANGIOGRAPHY PLATFORM</span>
+            <h3>Pilot-C</h3>
+            <p>Listed in the medical angiography X-ray system category of the current WeMed authorization for the Sultanate of Oman. Model configuration and technical details will be presented from manufacturer-approved materials.</p>
+            <div class="model-reference">AUTHORIZED MODEL · OMAN</div>
           </div>
         </article>
-
-        <!-- Taikon DSA Series -->
-        <article style="background: #0d0f12; border: 1px solid rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;">
-          <div style="height: 200px; background: linear-gradient(145deg, #11141a 0%, #0a0c10 100%); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <div style="text-align: center; padding: 24px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #8a8f99; margin-bottom: 10px;">Dedicated Imagery Coming Soon</div>
-              <div style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #e8e6e1; letter-spacing: 1px;">WeMed <span style="font-weight: 300; color: #b8a47a;">Taikon</span></div>
-            </div>
+        <article class="wemed-model-card">
+          <div class="wemed-model-visual" aria-label="Taikan530 product image area">
+            <span class="model-category">MEDICAL ANGIOGRAPHY X-RAY SYSTEM</span>
+            <strong class="model-code">Taikan530</strong>
+            <span class="model-visual-caption">Official model photography</span>
           </div>
-          <div style="padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1;">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-              <span style="font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #b8a47a; border: 1px solid rgba(184,164,122,0.35); padding: 4px 9px; border-radius: 2px;">High-End DSA</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b7280;">Beijing · China</span>
-            </div>
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #f0ede8; margin: 0 0 14px; line-height: 1.25;">Taikon Digital Subtraction Angiography</h3>
-            <p style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.7; color: #9ca3af; margin: 0 0 20px; flex: 1;">WeMed’s latest-generation DSA platform, engineered for the most demanding cardiac, neuro, and peripheral interventions. The system integrates <strong style="color: #d1d5db; font-weight: 500;">high-definition, low-noise imaging</strong> with real-time multimodal fusion of 3D vascular models from DSA, CT, and MRI. AI-powered calibration and automatic anatomical segmentation support lesion detection with 0.1 mm precision.</p>
-            <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> AI Lesion Detection</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> 0.1 mm Precision</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> NMPA & CE</span>
-            </div>
+          <div class="wemed-model-body">
+            <span class="model-type">WEMED · ANGIOGRAPHY PLATFORM</span>
+            <h3>Taikan530</h3>
+            <p>Listed in the medical angiography X-ray system category of the current WeMed authorization for the Sultanate of Oman. Model configuration and technical details will be presented from manufacturer-approved materials.</p>
+            <div class="model-reference">AUTHORIZED MODEL · OMAN</div>
           </div>
         </article>
-
-        <!-- AG-Bu0p8 Cardiovascular Ultrasound -->
-        <article style="background: #0d0f12; border: 1px solid rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;">
-          <div style="height: 200px; background: linear-gradient(145deg, #11141a 0%, #0a0c10 100%); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <div style="text-align: center; padding: 24px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #8a8f99; margin-bottom: 10px;">Dedicated Imagery Coming Soon</div>
-              <div style="font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #e8e6e1; letter-spacing: 1px;">WeMed <span style="font-weight: 300; color: #b8a47a;">AG-Bu0p8</span></div>
-            </div>
+        <article class="wemed-model-card">
+          <div class="wemed-model-visual" aria-label="Taikan540 product image area">
+            <span class="model-category">MEDICAL ANGIOGRAPHY X-RAY SYSTEM</span>
+            <strong class="model-code">Taikan540</strong>
+            <span class="model-visual-caption">Official model photography</span>
           </div>
-          <div style="padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1;">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-              <span style="font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #b8a47a; border: 1px solid rgba(184,164,122,0.35); padding: 4px 9px; border-radius: 2px;">Cardiovascular Ultrasound</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b7280;">Beijing · China</span>
-            </div>
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #f0ede8; margin: 0 0 14px; line-height: 1.25;">AG-Bu0p8 4D Cardiovascular Ultrasound</h3>
-            <p style="font-family: 'Inter', sans-serif; font-size: 13.5px; line-height: 1.7; color: #9ca3af; margin: 0 0 20px; flex: 1;">A portable, robust ultrasound platform with <strong style="color: #d1d5db; font-weight: 500;">4D imaging capability</strong>, purpose-built for cardiovascular assessment in both Cath Lab and hybrid operating room environments. Supports adult and pediatric echocardiography, guiding structural heart interventions and perioperative decision-making with real-time volumetric visualization.</p>
-            <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> 4D Echocardiography</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> Hybrid OR Ready</span>
-              <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #9ca3af;"><span style="color: #b8a47a;">◆</span> Portable & Robust</span>
-            </div>
+          <div class="wemed-model-body">
+            <span class="model-type">WEMED · ANGIOGRAPHY PLATFORM</span>
+            <h3>Taikan540</h3>
+            <p>Listed in the medical angiography X-ray system category of the current WeMed authorization for the Sultanate of Oman. Model configuration and technical details will be presented from manufacturer-approved materials.</p>
+            <div class="model-reference">AUTHORIZED MODEL · OMAN</div>
           </div>
         </article>
-
       </div>
-
-      <p style="font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #b8a47a; margin-top: 48px; border-top: 1px solid rgba(184,164,122,0.2); padding-top: 24px; text-align: center;">Represented by Azadipour across the GCC</p>
+      <div class="wemed-authorization-note">
+        <span>PRODUCT SCOPE &amp; TERRITORY</span>
+        <p>The models presented in this section are limited to the product scope identified in the current WeMed authorization for Oman. Potential opportunities outside Oman are handled separately on a project-by-project basis and remain subject to WeMed's prior written authorization.</p>
+      </div>
     </section>
 
     <!-- ── CTA ── -->
