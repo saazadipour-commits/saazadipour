@@ -190,6 +190,30 @@
       .or-card-body h3 { font-size: 23px; }
       .clinical-grid { grid-template-columns: 1fr; }
     }
+  
+    .or-model-link { display:inline-flex; align-items:center; gap:9px; margin-top:20px; color:#e4e9ed; font:600 9px/1.5 "Inter",sans-serif; letter-spacing:1.3px; text-transform:uppercase; }
+    .or-model-link span { color:#aeb8c1; font-size:15px; }
+    .wemed-carm-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:42px; }
+    .wemed-carm-card { min-width:0; display:flex; flex-direction:column; overflow:hidden; background:linear-gradient(155deg,#12171c,#080a0c); border:1px solid rgba(255,255,255,.09); transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease; }
+    .wemed-carm-card:hover { transform:translateY(-5px); border-color:rgba(210,218,225,.35); box-shadow:0 20px 46px rgba(0,0,0,.42); }
+    .wemed-carm-visual { min-height:225px; position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 20px; text-align:center; background:radial-gradient(ellipse at 50% 40%,rgba(196,205,214,.14),transparent 56%),linear-gradient(145deg,#1a2026,#090b0e 72%); border-bottom:1px solid rgba(255,255,255,.08); }
+    .wemed-carm-visual::before,.wemed-carm-visual::after { content:""; position:absolute; width:178px; height:178px; border:1px solid rgba(220,228,235,.10); border-radius:50%; }
+    .wemed-carm-visual::after { width:132px; height:132px; }
+    .wemed-carm-visual .carm-category,.wemed-carm-visual strong,.wemed-carm-visual .carm-caption { position:relative; z-index:1; }
+    .wemed-carm-visual .carm-category { color:#aeb8c1; font:600 8px/1.5 "Inter",sans-serif; letter-spacing:1.6px; text-transform:uppercase; margin-bottom:17px; }
+    .wemed-carm-visual strong { color:#f0f2f4; font:500 clamp(32px,3.6vw,43px)/1 "Cormorant Garamond",Georgia,serif; letter-spacing:.5px; }
+    .wemed-carm-visual .carm-caption { position:absolute; bottom:14px; color:#87919a; font:500 8px/1.4 "Inter",sans-serif; letter-spacing:1.5px; text-transform:uppercase; }
+    .wemed-carm-body { padding:25px 25px 24px; display:flex; flex-direction:column; flex:1; }
+    .wemed-carm-body .carm-maker { color:#9da8b1; font:600 8px/1.5 "Inter",sans-serif; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px; }
+    .wemed-carm-body h3 { color:#f0ede8; font:500 30px/1.1 "Cormorant Garamond",Georgia,serif; margin:0 0 13px; }
+    .wemed-carm-body p { color:#9ca3af; font:400 12px/1.8 "Inter",sans-serif; margin:0; }
+    .wemed-carm-body .carm-reference { margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,.08); color:#c4cbd1; font:600 8px/1.5 "Inter",sans-serif; letter-spacing:1.5px; text-transform:uppercase; }
+    .wemed-carm-note { margin-top:28px; padding:23px 26px; border-left:1px solid rgba(204,214,222,.55); background:rgba(255,255,255,.025); }
+    .wemed-carm-note span { display:block; color:#c1c9d0; font:600 8px/1.5 "Inter",sans-serif; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:9px; }
+    .wemed-carm-note p { color:#98a1a9; font:400 11px/1.8 "Inter",sans-serif; margin:0; }
+    @media (max-width:900px) { .wemed-carm-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:620px) { .wemed-carm-grid { grid-template-columns:1fr; } .wemed-carm-visual { min-height:205px; } .wemed-carm-body { padding:22px; } }
+
   </style>
 
   <script type="application/ld+json">
@@ -394,19 +418,15 @@
         <article class="or-card">
           <div class="or-card-media">
             <div class="placeholder-text">
-              <span>Real-Time Fluoroscopy</span>
-              Intraoperative Imaging
+              <span>Mobile X-ray Imaging</span>
+              C-arm Systems
             </div>
           </div>
           <div class="or-card-body">
-            <span class="or-tag">Surgical Imaging</span>
-            <h3>Intraoperative Imaging Systems</h3>
-            <p>Mobile and ceiling-mounted C-arms providing real-time fluoroscopic imaging during surgical procedures. High-resolution detectors and intuitive controls support fast, precise intraoperative decision-making.</p>
-            <div class="or-specs">
-              <div class="or-spec-item"><span>◆</span> Real-Time Fluoroscopy</div>
-              <div class="or-spec-item"><span>◆</span> High-Resolution Detector</div>
-              <div class="or-spec-item"><span>◆</span> Mobile & Ceiling Mounted</div>
-            </div>
+            <span class="or-tag">Intraoperative Imaging</span>
+            <h3>Mobile C-arm X-ray Systems</h3>
+            <p>Mobile C-arm X-ray systems for intraoperative imaging. The dedicated portfolio below presents the three WeMed models identified in Azadipour Medical's current Oman authorization.</p>
+            <a class="or-model-link" href="#mobile-c-arm-portfolio">Explore authorized models <span>↗</span></a>
           </div>
         </article>
 
@@ -432,8 +452,61 @@
       </div>
     </section>
 
+    <section class="section" id="mobile-c-arm-portfolio" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <div class="section-label">03 — MOBILE C-ARM X-RAY SYSTEMS</div>
+      <div class="section-heading">
+        <h2>Mobile C-arm Imaging. <span>Three Authorized Models.</span></h2>
+        <p>The following WeMed mobile C-arm X-ray system models are identified in Azadipour Medical's current authorization for the Sultanate of Oman. Model-specific imaging, system configuration and technical information will be added from manufacturer-approved materials.</p>
+      </div>
+      <div class="wemed-carm-grid">
+        <article class="wemed-carm-card">
+          <div class="wemed-carm-visual" aria-label="Phoenix100 product image area">
+            <span class="carm-category">MOBILE C-ARM X-RAY SYSTEM</span>
+            <strong>Phoenix100</strong>
+            <span class="carm-caption">Official model photography</span>
+          </div>
+          <div class="wemed-carm-body">
+            <span class="carm-maker">WEMED · MOBILE IMAGING</span>
+            <h3>Phoenix100</h3>
+            <p>Listed in the mobile C-arm X-ray system category of the current WeMed authorization for Oman. Product configuration and technical details are subject to manufacturer confirmation.</p>
+            <div class="carm-reference">AUTHORIZED MODEL · OMAN</div>
+          </div>
+        </article>
+        <article class="wemed-carm-card">
+          <div class="wemed-carm-visual" aria-label="Phoenix200 product image area">
+            <span class="carm-category">MOBILE C-ARM X-RAY SYSTEM</span>
+            <strong>Phoenix200</strong>
+            <span class="carm-caption">Official model photography</span>
+          </div>
+          <div class="wemed-carm-body">
+            <span class="carm-maker">WEMED · MOBILE IMAGING</span>
+            <h3>Phoenix200</h3>
+            <p>Listed in the mobile C-arm X-ray system category of the current WeMed authorization for Oman. Product configuration and technical details are subject to manufacturer confirmation.</p>
+            <div class="carm-reference">AUTHORIZED MODEL · OMAN</div>
+          </div>
+        </article>
+        <article class="wemed-carm-card">
+          <div class="wemed-carm-visual" aria-label="Phoenix210 product image area">
+            <span class="carm-category">MOBILE C-ARM X-RAY SYSTEM</span>
+            <strong>Phoenix210</strong>
+            <span class="carm-caption">Official model photography</span>
+          </div>
+          <div class="wemed-carm-body">
+            <span class="carm-maker">WEMED · MOBILE IMAGING</span>
+            <h3>Phoenix210</h3>
+            <p>Listed in the mobile C-arm X-ray system category of the current WeMed authorization for Oman. Product configuration and technical details are subject to manufacturer confirmation.</p>
+            <div class="carm-reference">AUTHORIZED MODEL · OMAN</div>
+          </div>
+        </article>
+      </div>
+      <div class="wemed-carm-note">
+        <span>PRODUCT SCOPE &amp; TERRITORY</span>
+        <p>The model names above follow the current WeMed authorization issued to Azadipour Medical for Oman. Potential opportunities outside Oman are developed separately on a project-by-project basis and remain subject to WeMed's prior written authorization.</p>
+      </div>
+    </section>
+
     <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">
-      <div class="section-label">03 — CLINICAL APPLICATIONS</div>
+      <div class="section-label">04 — CLINICAL APPLICATIONS</div>
       <div class="section-heading">
         <h2>Supporting Every <span>Surgical Discipline.</span></h2>
       </div>
