@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Investor Relations | Azadipour Medical</title>
-  <meta name="description" content="Explore strategic investment opportunities with Azadipour Medical. Access our valuation, business plan, and exclusive equity partnership opportunities.">
+  <meta name="description" content="Explore confidential strategic investment and partnership opportunities with Azadipour Medical, including the SA Smart Hospital global development initiative.">
   <meta name="theme-color" content="#08090b">
   <link rel="canonical" href="https://azadipourmedical.com/investors.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
@@ -14,8 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
-  <!-- ApexCharts Library for Financial Charts -->
-  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
   <style>
     /* =========================================
@@ -54,113 +52,204 @@
     }
 
     /* =========================================
-       INVESTOR PAGE CUSTOM STYLES
+       INVESTOR PAGE — PRIVATE STRATEGIC EDITION
        ========================================= */
-    .metrics-grid {
+    .investor-kicker {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .investment-summary-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 40px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 42px;
     }
-    .metric-card {
-      background: linear-gradient(145deg, #0d0f12, #050607);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .investment-summary-card {
+      min-width: 0;
+      padding: 30px 28px;
+      background: linear-gradient(145deg, #12161a, #080a0c);
+      border: 1px solid rgba(255,255,255,.09);
       border-radius: 4px;
-      padding: 30px;
-      text-align: center;
-      transition: all 0.4s ease;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      box-shadow: 0 16px 38px rgba(0,0,0,.24);
     }
-    .metric-card:hover {
-      border-color: rgba(201, 168, 106, 0.4);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 50px rgba(201, 168, 106, 0.05);
+    .investment-summary-card.featured {
+      border-color: rgba(201,168,106,.55);
+      background: linear-gradient(145deg, rgba(201,168,106,.12), #090b0e 72%);
     }
-    .metric-card h4 {
-      color: var(--silver-dark);
-      font-family: "Inter", sans-serif;
-      font-size: 11px;
-      letter-spacing: 2px;
+    .investment-summary-card .card-label {
+      color: #a7afb8;
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      min-height: 34px;
     }
-    .metric-card .value {
-      color: #fff;
+    .investment-summary-card .card-value {
+      display: block;
+      margin: 14px 0 12px;
+      color: #f4f2ee;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 42px;
+      font-size: clamp(29px, 3.2vw, 42px);
+      line-height: 1.05;
       font-weight: 600;
-      line-height: 1.1;
-      text-shadow: 0 0 20px rgba(255,255,255,0.1);
+      overflow-wrap: anywhere;
     }
-    .metric-card .value span {
-      font-size: 18px;
-      color: var(--silver);
-      font-family: "Inter", sans-serif;
-      font-weight: 400;
-      letter-spacing: 1px;
-    }
-    .metric-card.peak {
-      border-color: rgba(255, 215, 0, 0.2);
-      background: linear-gradient(145deg, rgba(255, 215, 0, 0.05), #050607);
-    }
-    .metric-card.peak .value { color: var(--gold); }
-
-    /* Chart Container Styling */
-    .chart-container {
-      background: linear-gradient(145deg, rgba(15, 20, 25, 0.9), rgba(5, 7, 9, 0.95));
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      padding: 35px;
-      margin-top: 50px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
-      position: relative;
-      overflow: hidden;
-    }
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      padding-bottom: 20px;
-    }
-    .chart-header h3 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 28px;
-      color: #fff;
+    .investment-summary-card.featured .card-value { color: var(--gold); }
+    .investment-summary-card p {
       margin: 0;
+      color: #9da5ad;
+      font-size: 12px;
+      line-height: 1.8;
     }
-    .chart-badge {
-      background: rgba(40, 167, 69, 0.1);
-      border: 1px solid rgba(40, 167, 69, 0.3);
-      color: #28a745;
-      padding: 8px 16px;
-      border-radius: 4px;
+    .strategic-support-panel {
+      margin-top: 28px;
+      padding: clamp(26px, 4vw, 42px);
+      border: 1px solid rgba(201,168,106,.34);
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(110deg, rgba(201,168,106,.08), rgba(11,14,17,.92) 58%);
+    }
+    .strategic-support-panel h3 {
+      margin: 13px 0 14px;
+      color: #f1eee8;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(25px, 3.2vw, 36px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .strategic-support-panel p {
+      max-width: 980px;
+      margin: 0;
+      color: #b0b7be;
+      font-size: 14px;
+      line-height: 1.95;
+    }
+    .investor-disclosure {
+      margin-top: 22px;
+      padding: 18px 20px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.07);
+      color: #89929b;
       font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 600;
-      display: flex;
+      line-height: 1.85;
+    }
+    .partner-focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 38px;
+    }
+    .partner-focus-card {
+      padding: 25px 24px;
+      min-height: 150px;
+      background: #0c0f12;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .partner-focus-card h3 {
+      margin: 0 0 10px;
+      color: #e9e7e2;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 23px;
+      font-weight: 500;
+    }
+    .partner-focus-card p {
+      margin: 0;
+      color: #929ba4;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .sa-smart-hospital-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+      gap: 34px;
       align-items: center;
-      gap: 8px;
+      padding: clamp(28px, 4vw, 46px);
+      background: linear-gradient(125deg, #10171d, #07090c 68%);
+      border: 1px solid rgba(255,255,255,.1);
+      margin-top: 38px;
     }
-    .chart-badge span {
-      width: 8px;
-      height: 8px;
-      background: #28a745;
-      border-radius: 50%;
-      display: inline-block;
-      animation: blink 1.5s infinite;
+    .sa-smart-hospital-panel h3 {
+      margin: 13px 0 16px;
+      color: #f2f0eb;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1.1;
     }
-    @keyframes blink {
-      0%, 100% { opacity: 1; box-shadow: 0 0 10px #28a745; }
-      50% { opacity: 0.3; box-shadow: none; }
+    .sa-smart-hospital-panel p {
+      margin: 0;
+      color: #aab2ba;
+      font-size: 13px;
+      line-height: 1.9;
     }
-
+    .sa-smart-hospital-aside {
+      padding: 25px;
+      border: 1px solid rgba(201,168,106,.25);
+      background: rgba(201,168,106,.045);
+    }
+    .sa-smart-hospital-aside h4 {
+      margin: 0 0 16px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+    .sa-smart-hospital-aside ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #c1c7cd;
+      font-size: 12px;
+      line-height: 2;
+    }
+    .investor-benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 38px;
+    }
+    .investor-benefit {
+      display: flex;
+      gap: 16px;
+      padding: 25px;
+      background: #0c0f12;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .investor-benefit .benefit-mark {
+      color: var(--gold);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .investor-benefit h4 {
+      margin: 0 0 8px;
+      color: #ece9e3;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .investor-benefit p {
+      margin: 0;
+      color: #929ba4;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .investor-cta-note {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: #aab2ba;
+      font-size: 13px;
+      line-height: 1.9;
+    }
     @media (max-width: 900px) {
-      .metrics-grid { grid-template-columns: 1fr; }
-      .chart-header { flex-direction: column; align-items: flex-start; gap: 15px; }
-      .chart-container { padding: 20px; }
+      .investment-summary-grid { grid-template-columns: 1fr; }
+      .partner-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sa-smart-hospital-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .partner-focus-grid, .investor-benefits-grid { grid-template-columns: 1fr; }
+      .investment-summary-card { padding: 25px 22px; }
+      .strategic-support-panel { padding: 25px 22px; }
+      .sa-smart-hospital-panel { padding: 25px 20px; }
     }
   </style>
 
@@ -257,107 +346,163 @@
       <div class="inner-hero-decoration"></div>
     </section>
 
-    <!-- INVESTMENT OVERVIEW & CHART -->
+    <!-- 01 — COMPANY POSITIONING & STRATEGIC INTEREST -->
     <section class="section">
-      <div class="section-label">01 — COMPANY VALUATION & EQUITY</div>
+      <div class="section-label">01 — COMPANY POSITIONING & STRATEGIC INTEREST</div>
       <div class="section-heading">
-        <h2>A Transparent <span>Investment Journey.</span></h2>
-        <p>Since our initial registration in September 2026 with a base capital of <strong>400,000 OMR</strong>, Azadipour Medical has experienced rapid strategic growth, reaching a peak valuation of <strong>850,000 OMR</strong>. Following a strategic market consolidation, we are now opening up to <strong>40% equity</strong> at a highly competitive current valuation of <strong>800,000 OMR</strong> to accelerate the SA Smart Hospital project.</p>
+        <h2>Built for a New Generation of <span>Global Healthcare.</span></h2>
+        <p>Azadipour Medical is developing an international healthcare technology and hospital-solutions platform, connecting medical manufacturers, hospital stakeholders and strategic partners. Our focus combines advanced medical technologies, robotic and digital surgery, and the development of the SA Smart Hospital initiative.</p>
       </div>
 
-      <!-- Metrics Cards -->
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <h4>Initial Capital (Sep 2026)</h4>
-          <div class="value">400,000 <span>OMR</span></div>
+      <div class="investment-summary-grid">
+        <div class="investment-summary-card">
+          <div class="card-label">Management Reference Valuation</div>
+          <strong class="card-value">800,000 <span style="font-family:Inter,sans-serif;font-size:15px;color:#b9c0c7;">OMR</span></strong>
+          <p>Existing management reference figure disclosed by the company. It is not presented as an independent or audited third-party valuation.</p>
         </div>
-        <div class="metric-card peak">
-          <h4>Peak Valuation (Dec 2026)</h4>
-          <div class="value">850,000 <span>OMR</span></div>
+        <div class="investment-summary-card featured">
+          <div class="card-label">Indicative Strategic Support Interest</div>
+          <strong class="card-value">€2,000,000</strong>
+          <p>An amount a prospective strategic contact has indicated is reserved in connection with an expression of support and intended close coordination.</p>
         </div>
-        <div class="metric-card">
-          <h4>Current Offering (Jan 2027)</h4>
-          <div class="value">800,000 <span>OMR</span></div>
+        <div class="investment-summary-card">
+          <div class="card-label">Strategic Equity Discussions</div>
+          <strong class="card-value">Up to 40%</strong>
+          <p>Potential equity participation may be discussed on a tailored basis, subject to due diligence, definitive terms and all required corporate and regulatory approvals.</p>
         </div>
       </div>
 
-      <!-- Professional Financial Chart -->
-      <div class="chart-container">
-        <div class="chart-header">
-          <h3>Historical Valuation & Market Adjustment</h3>
-          <div class="chart-badge"><span></span> Live Market Data</div>
-        </div>
-        <div id="valuationChart"></div>
-        <p style="font-size: 11px; color: var(--muted); text-align: right; margin-top: 20px; font-family: 'Inter', sans-serif; letter-spacing: 0.5px;">* The chart illustrates actual growth trajectory from initial registration (27 Sep 2026) to the current offering period. Valuations are subject to due diligence.</p>
+      <div class="strategic-support-panel">
+        <div class="investor-kicker">A MEANINGFUL RELATIONSHIP EMERGING FROM INVESTOR ENGAGEMENT</div>
+        <h3>From an introduction to a potential strategic relationship.</h3>
+        <p>Azadipour Medical's investor engagement has already helped the company become acquainted with a prospective strategic contact. In the course of that engagement, the individual indicated that €2,000,000 had been set aside as a signal of support and an intention to establish close coordination with Azadipour Medical. This is an important prospective relationship for the company's development and international network. The relationship remains under development: the amount is not represented as capital received, funds deployed, a completed investment or a binding financing commitment. Any future transaction or cooperation will be subject to appropriate verification, due diligence, definitive written documentation and applicable approvals.</p>
+      </div>
+
+      <div class="investor-disclosure">
+        <strong style="color:#cbd1d7;">Valuation and investment transparency.</strong>
+        The OMR 800,000 figure is the company's existing management reference and should not be confused with an independent valuation. The indicative €2,000,000 support interest is disclosed separately and has not been added to the company's valuation, cash balance or paid-up capital. This page is for information and confidential dialogue only; it is not a public offer, prospectus or binding commitment to issue or acquire shares.
       </div>
     </section>
 
-    <!-- TARGET INVESTOR PROFILE -->
-    <section class="section" style="background: #050607; border-top: 1px solid var(--border);">
-      <div class="section-label">02 — TARGET STRATEGIC PARTNERS</div>
+    <!-- 02 — INDIVIDUALISED STRATEGIC PARTNERSHIPS -->
+    <section class="section" style="background:#050607;border-top:1px solid var(--border);">
+      <div class="section-label">02 — INDIVIDUALISED STRATEGIC PARTNERSHIPS</div>
       <div class="section-heading">
-        <h2>Global Citizens. <span>Global Vision.</span></h2>
-        <p>We are specifically seeking investors who share our global vision and can actively oversee our regional expansions.</p>
+        <h2>Open Internationally. <span>Engaged Individually.</span></h2>
+        <p>Azadipour Medical no longer applies nationality-based preferences as a criterion for strategic engagement. We welcome qualified discussions from investors and organisations worldwide. Each opportunity is considered individually, based on strategic fit, relevant expertise, long-term contribution and compliance with applicable law.</p>
       </div>
 
-      <div class="target-profile-box">
-        <h3>Citizenship Requirements</h3>
-        <p style="color: var(--text-soft); margin-bottom: 20px;">We are looking for strategic investors holding citizenship in the following countries:</p>
-        <ul>
-          <li><strong>China:</strong> To oversee the Asian Technology Network and manufacturing partnerships.</li>
-          <li><strong>Germany:</strong> To supervise the upcoming Berlin Branch and European market development.</li>
-          <li><strong>United States:</strong> To lead the North American sourcing and advanced robotics integration.</li>
-        </ul>
+      <div class="partner-focus-grid">
+        <div class="partner-focus-card">
+          <h3>Strategic Investors</h3>
+          <p>Private investors, family offices and institutions seeking a considered role in healthcare technology and international market development.</p>
+        </div>
+        <div class="partner-focus-card">
+          <h3>Hospital Owners & Operators</h3>
+          <p>Healthcare groups and hospital operators interested in planning, upgrading or developing next-generation clinical environments.</p>
+        </div>
+        <div class="partner-focus-card">
+          <h3>Hospital Developers</h3>
+          <p>Hospital construction, engineering, architecture, infrastructure and project-development organisations.</p>
+        </div>
+        <div class="partner-focus-card">
+          <h3>Medical Manufacturers</h3>
+          <p>Manufacturers of medical devices, imaging, operating-room systems, diagnostics and integrated clinical technologies.</p>
+        </div>
+        <div class="partner-focus-card">
+          <h3>Robotics & Digital Health</h3>
+          <p>Companies working in surgical robotics, automation, artificial intelligence, connected care and digital hospital systems.</p>
+        </div>
+        <div class="partner-focus-card">
+          <h3>Global Strategic Partners</h3>
+          <p>Experienced organisations able to contribute market access, technical capacity, operational capability or long-term project support.</p>
+        </div>
+      </div>
+
+      <div class="investor-disclosure">
+        Participation is assessed individually and remains subject to applicable Omani company and investment law, regulatory requirements, identity and source-of-funds checks, and any necessary corporate approvals. The removal of nationality preferences does not waive legal or compliance requirements.
       </div>
     </section>
 
-    <!-- INVESTOR BENEFITS -->
+    <!-- 03 — SA SMART HOSPITAL GLOBAL INITIATIVE -->
     <section class="section">
-      <div class="section-label">03 — EXCLUSIVE PARTNER BENEFITS</div>
+      <div class="section-label">03 — SA SMART HOSPITAL · GLOBAL DEVELOPMENT INITIATIVE</div>
       <div class="section-heading">
-        <h2>More Than an Investment. <span>A Strategic Alliance.</span></h2>
+        <h2>A Platform for the <span>Hospitals of Tomorrow.</span></h2>
+        <p>SA Smart Hospital is Azadipour Medical's flagship initiative for intelligent healthcare infrastructure, advanced medical technology integration and international collaboration.</p>
       </div>
 
-      <div class="benefits-grid">
-        <div class="benefit-item">
-          <div class="benefit-icon">◈</div>
+      <div class="sa-smart-hospital-panel">
+        <div>
+          <div class="investor-kicker">NOW WELCOMING QUALIFIED PROJECT PARTNERS</div>
+          <h3>Ready to engage with hospital developers, operators and manufacturers.</h3>
+          <p>SA Smart Hospital is open to structured engagement with hospital builders, healthcare groups, hospital owners and operators, engineering and infrastructure organisations, and medical technology manufacturers. Our ambition is to help shape a globally adaptable model for intelligent hospitals, bringing together clinical infrastructure, robotic surgery, AI-enabled workflows, connected medical systems and coordinated technology environments. We invite qualified organisations to explore co-development, technology integration, project planning, pilot programmes and future deployment opportunities.</p>
+        </div>
+        <div class="sa-smart-hospital-aside">
+          <h4>Areas for collaboration</h4>
+          <ul>
+            <li>Hospital planning, construction and infrastructure</li>
+            <li>Medical equipment and integrated clinical systems</li>
+            <li>Surgical robotics and advanced operating rooms</li>
+            <li>Artificial intelligence and workflow automation</li>
+            <li>Digital health, imaging and connected technologies</li>
+            <li>International project development and deployment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="investor-disclosure">
+        The initiative is being developed through partner engagement and project-level coordination. Scope, financing, technical architecture, implementation timelines and participation will be defined with qualified partners following technical, clinical, financial and regulatory feasibility assessments.
+      </div>
+    </section>
+
+    <!-- 04 — STRATEGIC PARTNER VALUE -->
+    <section class="section" style="background:#050607;border-top:1px solid var(--border);">
+      <div class="section-label">04 — STRATEGIC PARTNER VALUE</div>
+      <div class="section-heading">
+        <h2>More Than Capital. <span>A Long-Term Alliance.</span></h2>
+        <p>We seek partners who can contribute to sustainable company development and the delivery of meaningful healthcare projects.</p>
+      </div>
+
+      <div class="investor-benefits-grid">
+        <div class="investor-benefit">
+          <div class="benefit-mark">◈</div>
           <div>
-            <h4>Official Omani Membership</h4>
-            <p>Become a registered shareholder and corporate member of Azadipour Medical LLC in the Sultanate of Oman.</p>
+            <h4>Tailored Participation Discussions</h4>
+            <p>Potential equity, strategic cooperation or project-specific participation discussed confidentially and documented individually.</p>
           </div>
         </div>
-        <div class="benefit-item">
-          <div class="benefit-icon">◈</div>
+        <div class="investor-benefit">
+          <div class="benefit-mark">◈</div>
           <div>
-            <h4>Full Access to Business Plan</h4>
-            <p>Gain complete access to the detailed business plan, financial models, and operational roadmap for the SA Smart Hospital.</p>
+            <h4>Structured Business Review</h4>
+            <p>Access to relevant corporate information, business plans and financial materials through an organised review process, subject to confidentiality arrangements.</p>
           </div>
         </div>
-        <div class="benefit-item">
-          <div class="benefit-icon">◈</div>
+        <div class="investor-benefit">
+          <div class="benefit-mark">◈</div>
           <div>
-            <h4>Intellectual Property & Ideas</h4>
-            <p>Access Azadipour's proprietary ideas, strategic concepts, and innovative frameworks in medical technology.</p>
+            <h4>SA Smart Hospital Collaboration</h4>
+            <p>Opportunity to explore a role in the development of intelligent hospital environments and integrated healthcare infrastructure.</p>
           </div>
         </div>
-        <div class="benefit-item">
-          <div class="benefit-icon">◈</div>
+        <div class="investor-benefit">
+          <div class="benefit-mark">◈</div>
           <div>
-            <h4>Azadipour's Global Network</h4>
-            <p>Direct access to our established communication channels and partnerships with leading global medical manufacturers.</p>
+            <h4>International Market Development</h4>
+            <p>Engagement with Azadipour Medical's manufacturer relationships, market-development activity and international partnership network.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA SECTION -->
-    <section class="section contact-section" style="text-align: center;">
-      <div class="section-label">BECOME A PARTNER</div>
-      <h2 class="section-heading" style="margin: 0 auto 20px;">Request the <span>Investor Prospectus.</span></h2>
-      <p style="max-width: 600px; margin: 0 auto 30px;">For detailed financials, legal documentation, and to schedule a confidential meeting with our executive team, please contact our Investor Relations department.</p>
-      <a href="contact.html" class="btn-primary">Contact Investor Relations <span>↗</span></a>
+    <!-- CONFIDENTIAL INVESTOR & PARTNER ENQUIRIES -->
+    <section class="section contact-section" style="text-align:center;">
+      <div class="section-label">CONFIDENTIAL STRATEGIC ENQUIRIES</div>
+      <h2 class="section-heading" style="margin:0 auto 20px;">Start a <span>Private Conversation.</span></h2>
+      <p class="investor-cta-note">Qualified investors, hospital groups, developers and medical technology manufacturers are invited to request a confidential discussion. Relevant corporate information and project materials can be shared through an appropriate review process and, where required, under NDA.</p>
+      <a href="mailto:info@azadipourmedical.com?subject=Confidential%20Strategic%20Investment%20%26%20SA%20Smart%20Hospital%20Enquiry" class="btn-primary">Contact Strategic Relations <span>↗</span></a>
     </section>
-  </main>
 
   <!-- ✅ UPDATED FOOTER -->
   <footer class="site-footer">
@@ -405,163 +550,5 @@
   
   <script src="script.js" defer></script>
 
-  <!-- ✅ FULLY FIXED & LUXURY CHART INITIALIZATION -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const options = {
-        series: [{
-          name: 'Valuation',
-          data: [
-            { x: '2026-09-27', y: 400000 }, // Initial Capital
-            { x: '2026-10-15', y: 430000 }, 
-            { x: '2026-11-05', y: 520000 }, 
-            { x: '2026-11-20', y: 500000 }, // Dip
-            { x: '2026-12-10', y: 680000 },
-            { x: '2026-12-28', y: 850000 }, // Peak Valuation
-            { x: '2027-01-05', y: 800000 }  // Current Offering
-          ]
-        }],
-        chart: {
-          type: 'area',
-          height: 380,
-          fontFamily: 'Inter, sans-serif',
-          background: 'transparent',
-          toolbar: { show: false },
-          animations: { 
-            enabled: true, 
-            easing: 'easeinout', 
-            speed: 1000,
-            animateGradually: { enabled: true, delay: 150 }
-          }
-        },
-        colors: ['#c9a86a'], // Luxury Gold
-        fill: {
-          type: 'gradient',
-          gradient: {
-            shadeIntensity: 1,
-            opacityFrom: 0.35,
-            opacityTo: 0.02,
-            stops: [0, 90, 100]
-          }
-        },
-        stroke: { 
-          curve: 'smooth', 
-          width: 3 
-        },
-        // ✅ DISABLE DATA LABELS TO PREVENT OVERLAPPING
-        dataLabels: { 
-          enabled: false 
-        },
-        markers: {
-          size: 4,
-          colors: ['#c9a86a'],
-          strokeColors: '#fff',
-          strokeWidth: 2,
-          hover: { size: 6 }
-        },
-        xaxis: {
-          type: 'datetime',
-          axisBorder: { show: false },
-          axisTicks: { show: false },
-          labels: {
-            style: { colors: '#89929b', fontSize: '12px' },
-            format: 'dd MMM yy'
-          }
-        },
-        yaxis: {
-          min: 350000,
-          max: 900000,
-          tickAmount: 5,
-          labels: {
-            style: { colors: '#89929b', fontSize: '12px' },
-            formatter: function (value) { 
-              return (value / 1000) + "k OMR"; 
-            }
-          }
-        },
-        grid: {
-          borderColor: 'rgba(255,255,255,0.05)',
-          strokeDashArray: 4,
-          yaxis: { lines: { show: true } }
-        },
-        theme: { mode: 'dark' },
-        tooltip: {
-          theme: 'dark',
-          x: { format: 'dd MMM yyyy' },
-          y: { 
-            formatter: function (val) { 
-              return val.toLocaleString() + " OMR"; 
-            },
-            title: { formatter: () => "Valuation: " }
-          }
-        },
-        // ✅ ADJUSTED ANNOTATIONS FOR CLEAN SPACING
-        annotations: {
-          points: [
-            {
-              x: new Date('2026-09-27').getTime(),
-              y: 400000,
-              marker: { size: 0 },
-              label: {
-                borderColor: '#c9a86a',
-                borderWidth: 1,
-                text: 'Initial Capital: 400k',
-                textAnchor: 'middle',
-                offsetY: 35, // Pushed further down
-                style: {
-                  background: '#0d0f12',
-                  color: '#fff',
-                  fontSize: '11px',
-                  fontFamily: 'Inter, sans-serif',
-                  padding: { left: 10, right: 10, top: 5, bottom: 5 }
-                }
-              }
-            },
-            {
-              x: new Date('2026-12-28').getTime(),
-              y: 850000,
-              marker: { size: 0 },
-              label: {
-                borderColor: '#FFD700',
-                borderWidth: 1,
-                text: 'Peak: 850k OMR',
-                textAnchor: 'middle',
-                offsetY: -25, // Pushed further up
-                style: {
-                  background: 'rgba(255, 215, 0, 0.1)',
-                  color: '#FFD700',
-                  fontSize: '11px',
-                  fontFamily: 'Inter, sans-serif',
-                  padding: { left: 10, right: 10, top: 5, bottom: 5 }
-                }
-              }
-            },
-            {
-              x: new Date('2027-01-05').getTime(),
-              y: 800000,
-              marker: { size: 0 },
-              label: {
-                borderColor: '#cbd1d7',
-                borderWidth: 1,
-                text: 'Current Offering: 800k',
-                textAnchor: 'middle',
-                offsetY: 35, // Pushed further down
-                style: {
-                  background: '#0d0f12',
-                  color: '#cbd1d7',
-                  fontSize: '11px',
-                  fontFamily: 'Inter, sans-serif',
-                  padding: { left: 10, right: 10, top: 5, bottom: 5 }
-                }
-              }
-            }
-          ]
-        }
-      };
-
-      const chart = new ApexCharts(document.querySelector("#valuationChart"), options);
-      chart.render();
-    });
-  </script>
 </body>
 </html>
