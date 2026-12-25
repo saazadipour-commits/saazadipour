@@ -29,7 +29,7 @@
       @keyframes fadeInMenu { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
       .mega-menu-inner {
         width: min(var(--container), calc(100% - 48px)); margin: 0 auto;
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px;
       }
       .mega-column h4 {
         color: var(--gold); font-family: "Inter", sans-serif; font-size: 11px;
@@ -582,50 +582,37 @@
       </button>
       
       <nav class="main-nav" id="mainNav">
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="index.html#global-network">Global Presence</a>
-        
-        <div class="nav-dropdown nav-item-mega">
-          <a href="medical.html" class="nav-dropdown-toggle">Medical Technology ▾</a>
-          <div class="mega-menu">
-            <div class="mega-menu-inner">
-              <div class="mega-column">
-                <h4>Surgical Systems</h4>
-                <a href="robotic.html">Robotic Surgery <span>Advanced Surgical Platforms</span></a>
-                <a href="cardiac.html">Cardiovascular <span>Cardiac & Cath Lab Technologies</span></a>
-                <a href="minimally-invasive-surgery.html">MIS & Surgical Power <span>Precision Surgical Instruments</span></a>
-              </div>
-              <div class="mega-column">
-                <h4>Clinical Infrastructure</h4>
-                <a href="operating-room-solutions.html">Operating Room Solutions <span>Tables, Lights & Imaging</span></a>
-                <a href="medical-laboratory-culture-media.html">Laboratory Products <span>Culture Media & Diagnostics</span></a>
-              </div>
-              <div class="mega-column">
-                <h4>Therapeutics & Rehabilitation</h4>
-                <a href="periso-products.html">Rehabilitation & Physiotherapy <span>Swiss Physiotherapy Platforms</span></a>
-                <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics <span>Targeted Non-Surgical Solutions</span></a>
-              </div>
-            </div>
-          </div>
-          <div class="nav-dropdown-menu mobile-menu">
-            <a href="medical.html">Technology Overview</a>
-            <a href="robotic.html">Robotic Surgery</a>
-            <a href="cardiac.html">Cardiovascular</a>
-            <a href="medical-laboratory-culture-media.html">Laboratory Products</a>
-            <a href="periso-products.html">Rehabilitation & Physiotherapy</a>
-            <a href="minimally-invasive-surgery.html">MIS & Surgical Power</a>
-            <a href="operating-room-solutions.html">Operating Room Solutions</a>
-            <a href="minimally-invasive-therapeutics.html">Minimally Invasive Therapeutics</a>
-          </div>
-        </div>
-        
-        <a href="partners.html">Global Partnerships</a>
-        <a href="projects.html" class="active">Projects</a>
-        <a href="media.html">Media</a>
-        <a href="investors.html">Investors</a>
-        <a href="contact.html" class="nav-contact">Contact</a>
-      </nav>
+<a href="index.html">Home</a><a href="about.html">About Us</a><a href="index.html#global-network">Global Presence</a>
+<div class="nav-dropdown nav-item-mega"><a href="medical.html" class="nav-dropdown-toggle">Medical Technology ▾</a>
+<div class="mega-menu"><div class="mega-menu-inner">
+<div class="mega-column"><h4>Surgical &amp; Interventional Technologies</h4>
+<a href="robotic.html">Robotic Surgery <span>Advanced robotic and digital surgical platforms</span></a>
+<a href="cardiac.html">Cardiovascular &amp; Cath Lab <span>Cardiac, perfusion and interventional systems</span></a>
+<a href="minimally-invasive-surgery.html">Minimally Invasive Surgery <span>Endoscopy and precision surgical technologies</span></a>
+<a href="minimally-invasive-surgery.html">Surgical Power Systems <span>Drills, shavers and ultrasonic instruments</span></a></div>
+<div class="mega-column"><h4>Hospital &amp; Clinical Infrastructure</h4>
+<a href="operating-room-solutions.html">Operating Room Solutions <span>Surgical tables, lights and integrated OR systems</span></a>
+<a href="operating-room-solutions.html">Imaging &amp; C-arm Systems <span>Mobile intraoperative imaging platforms</span></a>
+<a href="medical-laboratory-culture-media.html">Laboratory &amp; Diagnostics <span>Culture media and laboratory solutions</span></a>
+<a href="medical.html">General &amp; Critical Care <span>Hospital-wide medical equipment requirements</span></a></div>
+<div class="mega-column"><h4>Dental &amp; Implantology</h4>
+<a href="dental-implants.html">Dental Implant Systems <span>Product range, design and specifications</span></a>
+<a href="dental-implants.html#implant-systems">BLT Implant Range <span>3.3 mm, 4.1 mm and 4.8 mm platforms</span></a>
+<a href="dental-implants.html#surgical-instrumentation">Implant Surgical Instrumentation <span>Drills, profile drills and taps</span></a>
+<a href="dental-implants.html#clinical-applications">Clinical Applications <span>Manufacturer-recommended indications</span></a></div>
+<div class="mega-column"><h4>Rehabilitation &amp; Specialty Care</h4>
+<a href="periso-products.html">Physiotherapy &amp; Rehabilitation <span>Non-invasive rehabilitation technologies</span></a>
+<a href="minimally-invasive-therapeutics.html">Pelvic Floor &amp; Biofeedback <span>Specialized therapeutic systems</span></a></div>
+</div></div>
+<div class="nav-dropdown-menu mobile-menu">
+<a href="medical.html">Technology Overview</a><a href="robotic.html">Robotic Surgery</a><a href="cardiac.html">Cardiovascular &amp; Cath Lab</a>
+<a href="minimally-invasive-surgery.html">Minimally Invasive Surgery &amp; Surgical Power</a><a href="operating-room-solutions.html">Operating Room &amp; Imaging Systems</a>
+<a href="medical-laboratory-culture-media.html">Laboratory &amp; Diagnostics</a><a href="dental-implants.html">Dental Implant Systems</a>
+<a href="periso-products.html">Physiotherapy &amp; Rehabilitation</a><a href="minimally-invasive-therapeutics.html">Pelvic Floor &amp; Biofeedback</a>
+</div></div>
+<a href="partners.html">Global Partnerships</a><a href="projects.html" class="active">Projects</a>
+<a href="media.html">Media</a><a href="investors.html">Investors</a>
+<a href="contact.html" class="nav-contact">Contact</a></nav>
     </div>
   </header>
 
