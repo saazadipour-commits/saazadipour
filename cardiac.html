@@ -54,6 +54,11 @@
     .wemed-model-card { min-width:0; display:flex; flex-direction:column; overflow:hidden; background:linear-gradient(155deg,#12171c,#080a0c); border:1px solid rgba(255,255,255,.09); transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease; }
     .wemed-model-card:hover { transform:translateY(-5px); border-color:rgba(210,218,225,.35); box-shadow:0 20px 46px rgba(0,0,0,.42); }
     .wemed-model-visual { min-height:225px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; padding:28px 20px; text-align:center; background:radial-gradient(ellipse at 50% 40%,rgba(196,205,214,.14),transparent 56%),linear-gradient(145deg,#1a2026,#090b0e 72%); border-bottom:1px solid rgba(255,255,255,.08); }
+    .wemed-model-visual.has-product-image { min-height:0; padding:0; background:#f7f7f5; }
+    .wemed-model-visual.has-product-image::before,.wemed-model-visual.has-product-image::after { display:none; }
+    .wemed-product-image { display:block; width:100%; height:250px; object-fit:contain; object-position:center; padding:8px; background:#f7f7f5; }
+    .wemed-model-visual.has-product-image .model-visual-caption { left:0; right:0; bottom:0; padding:8px 10px; color:#f4f4f4; background:rgba(8,10,12,.76); text-align:center; }
+    @media (max-width:620px) { .wemed-product-image { height:230px; } }
     .wemed-model-visual::before,.wemed-model-visual::after { content:""; position:absolute; width:178px; height:178px; border:1px solid rgba(220,228,235,.10); border-radius:50%; }
     .wemed-model-visual::after { width:132px; height:132px; }
     .wemed-model-visual .model-category,.wemed-model-visual .model-code,.wemed-model-visual .model-visual-caption { position:relative; z-index:1; }
@@ -227,10 +232,9 @@
       </div>
       <div class="wemed-angiography-grid">
         <article class="wemed-model-card">
-          <div class="wemed-model-visual" aria-label="Pilot-C product image area">
-            <span class="model-category">MEDICAL ANGIOGRAPHY X-RAY SYSTEM</span>
-            <strong class="model-code">Pilot-C</strong>
-            <span class="model-visual-caption">Official model photography</span>
+          <div class="wemed-model-visual has-product-image" aria-label="WeMed Pilot-C product image">
+            <img class="wemed-product-image" src="assets/wemed-pilot-c.webp" alt="WeMed Pilot-C floor-mounted angiography X-ray system" width="900" height="600" loading="lazy" decoding="async">
+            <span class="model-visual-caption">WEMED · PILOT-C</span>
           </div>
           <div class="wemed-model-body">
             <span class="model-type">WEMED · ANGIOGRAPHY PLATFORM</span>
