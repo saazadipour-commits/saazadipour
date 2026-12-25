@@ -161,8 +161,8 @@
         <div class="contact-form-panel">
           <div class="inquiry-context-panel" id="inquiryContextPanel" hidden aria-live="polite">
             <div class="inquiry-context-kicker">INVESTOR RELATIONS · SA SMART HOSPITAL</div>
-            <h3>Strategic Investment &amp; Project Partnership Enquiry</h3>
-            <p>This enquiry has been routed from the Azadipour Medical Investor Relations page. Please introduce yourself and your organisation, select or refine the subject, and outline the nature of your strategic interest. Our team will review your submission and follow up through the contact details you provide.</p>
+            <h3 id="inquiryContextTitle">Strategic Investment &amp; Project Partnership Enquiry</h3>
+            <p id="inquiryContextDescription">This enquiry has been routed from the Azadipour Medical Investor Relations page. Please introduce yourself and your organisation, select or refine the subject, and outline the nature of your strategic interest. Our team will review your submission and follow up through the contact details you provide.</p>
           </div>
           <form id="luxuryContactForm" class="luxury-form" action="https://formspree.io/f/mkjoonby" method="POST">
             <div class="form-group">
@@ -176,6 +176,17 @@
             <div class="form-group full-width">
               <label for="company">Company / Organization</label>
               <input type="text" id="company" name="company" class="luxury-input" placeholder="Company Name">
+            </div>
+            <div class="form-group full-width sa-partner-type-group" id="partnerTypeGroup" hidden>
+              <label for="partnerType">SA Smart Hospital Partnership Pathway</label>
+              <select id="partnerType" name="partner_type" class="luxury-input">
+                <option value="">Select your organisation's role</option>
+                <option value="hospital-developer">Hospital Builder / Developer</option>
+                <option value="hospital-owner-operator">Hospital Owner / Operator</option>
+                <option value="medical-manufacturer">Medical Equipment Manufacturer</option>
+                <option value="technology-robotics">Robotics / AI / Technology Partner</option>
+                <option value="other">Other Strategic Partner</option>
+              </select>
             </div>
             <div class="form-group full-width">
               <label for="subject">Subject</label>
@@ -386,6 +397,99 @@
         if (enquirySource) {
           enquirySource.value = 'Investor Relations Page — Strategic Investment & SA Smart Hospital';
         }
+      }
+
+      // SA Smart Hospital partner routing from the Projects page.
+      // Partner category is captured as a normal Formspree field and can be changed by the visitor.
+      if (inquiryType === 'sa-smart-hospital' && form) {
+        const partnerTypeGroup = document.getElementById('partnerTypeGroup');
+        const partnerTypeSelect = document.getElementById('partnerType');
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+        const contextPanel = document.getElementById('inquiryContextPanel');
+        const contextTitle = document.getElementById('inquiryContextTitle');
+        const contextDescription = document.getElementById('inquiryContextDescription');
+        const formSubject = document.getElementById('formSubject');
+        const enquirySource = document.getElementById('enquirySource');
+
+        const partnerProfiles = {
+          'hospital-developer': {
+            label: 'Hospital Builder / Developer',
+            subject: 'SA Smart Hospital — Hospital Construction & Development Partnership',
+            emailSubject: 'SA Smart Hospital Enquiry — Hospital Builder / Developer',
+            placeholder: 'Please outline your hospital construction, engineering, architecture or project-development capabilities, relevant experience and the type of collaboration you would like to explore.',
+            title: 'Hospital Construction & Development Partnership',
+            description: 'This pathway is for hospital builders, construction and engineering companies, architecture practices and infrastructure developers. Please introduce your organisation, relevant project experience, geographic capabilities and the type of development partnership you would like to discuss.'
+          },
+          'hospital-owner-operator': {
+            label: 'Hospital Owner / Operator',
+            subject: 'SA Smart Hospital — Hospital Owner / Operator Partnership',
+            emailSubject: 'SA Smart Hospital Enquiry — Hospital Owner / Operator',
+            placeholder: 'Please describe your hospital or healthcare group, project location, development or transformation goals, and the clinical or operational priorities you would like to discuss.',
+            title: 'Hospital Owner & Operator Partnership',
+            description: 'This pathway is for hospital owners, healthcare groups, clinical operators and institutions planning a new facility or considering the transformation of an existing hospital. Please share your organisation, project location and broad objectives.'
+          },
+          'medical-manufacturer': {
+            label: 'Medical Equipment Manufacturer',
+            subject: 'SA Smart Hospital — Medical Technology Manufacturer Partnership',
+            emailSubject: 'SA Smart Hospital Enquiry — Medical Technology Manufacturer',
+            placeholder: 'Please describe your company, medical technology portfolio, relevant certifications, integration capabilities and the products or systems you would like to propose for SA Smart Hospital.',
+            title: 'Medical Technology Integration Partnership',
+            description: 'This pathway is for manufacturers and solution providers across imaging, operating rooms, diagnostics, medical devices, monitoring and integrated clinical systems. Please outline your portfolio, relevant certifications and integration capabilities.'
+          },
+          'technology-robotics': {
+            label: 'Robotics / AI / Technology Partner',
+            subject: 'SA Smart Hospital — Robotics, AI & Digital Technology Partnership',
+            emailSubject: 'SA Smart Hospital Enquiry — Robotics, AI & Technology Partner',
+            placeholder: 'Please outline your robotics, AI, automation, digital health or connected-infrastructure solution, deployment experience and potential role within an intelligent hospital environment.',
+            title: 'Robotics, AI & Digital Technology Partnership',
+            description: 'This pathway is for surgical robotics, artificial intelligence, automation, digital health, connected-care and software technology organisations. Please explain your solution, implementation experience and potential contribution to an intelligent hospital environment.'
+          },
+          'other': {
+            label: 'Other Strategic Partner',
+            subject: 'SA Smart Hospital — General Strategic Partnership Enquiry',
+            emailSubject: 'SA Smart Hospital Enquiry — General Strategic Partner',
+            placeholder: 'Please introduce your organisation, explain your area of expertise and describe how you may contribute to the SA Smart Hospital initiative.',
+            title: 'SA Smart Hospital — General Partnership Enquiry',
+            description: 'Please introduce your organisation and describe the expertise, services or strategic contribution you would like to discuss in connection with the SA Smart Hospital initiative.'
+          }
+        };
+
+        let lastAutoSubject = '';
+        const applyPartnerProfile = (partnerKey) => {
+          const profile = partnerProfiles[partnerKey] || partnerProfiles.other;
+          if (subjectInput && (!subjectInput.value || subjectInput.value === lastAutoSubject || subjectInput.value === 'SA Smart Hospital — Partnership Enquiry')) {
+            subjectInput.value = profile.subject;
+          }
+          lastAutoSubject = profile.subject;
+          if (messageInput) messageInput.placeholder = profile.placeholder;
+          if (contextTitle) contextTitle.textContent = profile.title;
+          if (contextDescription) contextDescription.textContent = profile.description;
+          if (formSubject) formSubject.value = profile.emailSubject + ' | Azadipour Medical';
+          if (enquirySource) enquirySource.value = 'Projects Page — SA Smart Hospital — ' + profile.label;
+        };
+
+        if (partnerTypeGroup) partnerTypeGroup.hidden = false;
+        if (partnerTypeSelect) {
+          partnerTypeSelect.required = true;
+          const requestedPartner = urlParams.get('partner');
+          if (requestedPartner && Object.prototype.hasOwnProperty.call(partnerProfiles, requestedPartner)) {
+            partnerTypeSelect.value = requestedPartner;
+            applyPartnerProfile(requestedPartner);
+          } else {
+            partnerTypeSelect.value = '';
+            if (subjectInput) subjectInput.value = 'SA Smart Hospital — Partnership Enquiry';
+            if (contextTitle) contextTitle.textContent = 'SA Smart Hospital — Project & Technology Partnership';
+            if (contextDescription) contextDescription.textContent = 'Please select the category that best describes your organisation. The form will then tailor the enquiry subject and guidance to your intended area of collaboration.';
+            if (messageInput) messageInput.placeholder = 'Please introduce your organisation and briefly describe your potential contribution to SA Smart Hospital...';
+            if (formSubject) formSubject.value = 'SA Smart Hospital — Partnership Enquiry | Azadipour Medical';
+            if (enquirySource) enquirySource.value = 'Projects Page — SA Smart Hospital — General Enquiry';
+          }
+          partnerTypeSelect.addEventListener('change', () => {
+            if (partnerTypeSelect.value) applyPartnerProfile(partnerTypeSelect.value);
+          });
+        }
+        if (contextPanel) contextPanel.hidden = false;
       }
 
       if (urlParams.has('success')) {

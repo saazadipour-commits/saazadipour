@@ -397,7 +397,136 @@
       .sa-video-header { margin-bottom: 32px; }
       .sa-video-section { margin-bottom: 50px; }
     }
-  </style>
+  
+    /* SA SMART HOSPITAL — PARTNER PATHWAYS */
+    .sa-partner-invitation {
+      margin: 76px auto 58px;
+      padding: clamp(26px, 4vw, 48px);
+      border: 1px solid rgba(201,168,106,.26);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(201,168,106,.085), transparent 55%),
+        linear-gradient(145deg, rgba(17,21,26,.96), rgba(6,8,11,.98));
+      position: relative;
+    }
+    .sa-partner-invitation::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 84px;
+      height: 2px;
+      background: var(--gold);
+    }
+    .sa-partner-invitation-header {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+    .sa-partner-invitation-header h3 {
+      margin: 14px 0 15px;
+      color: #f3f1ec;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(31px, 4.5vw, 46px);
+      line-height: 1.12;
+      font-weight: 500;
+    }
+    .sa-partner-invitation-header h3 span {
+      color: var(--silver);
+      font-style: italic;
+    }
+    .sa-partner-invitation-header p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #aab2ba;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .sa-partner-pathway-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .sa-partner-pathway-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 230px;
+      padding: 27px 27px 24px;
+      background: rgba(3,5,7,.62);
+      border: 1px solid rgba(255,255,255,.085);
+      transition: border-color .25s ease, transform .25s ease, background .25s ease;
+    }
+    .sa-partner-pathway-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201,168,106,.42);
+      background: rgba(201,168,106,.035);
+    }
+    .sa-partner-pathway-number {
+      margin-bottom: 15px;
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 1.7px;
+      font-weight: 600;
+    }
+    .sa-partner-pathway-card h4 {
+      margin: 0 0 11px;
+      color: #f0eee9;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 25px;
+      line-height: 1.15;
+      font-weight: 500;
+    }
+    .sa-partner-pathway-card p {
+      margin: 0 0 22px;
+      color: #a0a9b1;
+      font-size: 12px;
+      line-height: 1.85;
+      flex: 1;
+    }
+    .sa-partner-pathway-card a,
+    .sa-partner-invitation-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #e2c995;
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: .8px;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(201,168,106,.3);
+      padding-bottom: 5px;
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .sa-partner-pathway-card a:hover,
+    .sa-partner-invitation-footer a:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+    .sa-partner-invitation-footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      margin-top: 27px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .sa-partner-invitation-footer > span {
+      color: #8c959e;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+    @media (max-width: 640px) {
+      .sa-partner-invitation { margin: 58px auto 42px; padding: 25px 18px; }
+      .sa-partner-pathway-grid { grid-template-columns: 1fr; }
+      .sa-partner-pathway-card { min-height: 0; padding: 23px 20px; }
+      .sa-partner-invitation-footer { flex-direction: column; text-align: center; }
+      .sa-partner-invitation-footer a { justify-content: center; }
+    }
+
+</style>
 
   <script type="application/ld+json">
   {
@@ -543,7 +672,7 @@
     </section>
 
     <!-- 02 — SA SMART HOSPITAL -->
-    <section class="sa-section" aria-label="SA Smart Hospital Initiative">
+    <section class="sa-section" id="sa-smart-hospital" aria-label="SA Smart Hospital Initiative">
       <div class="sa-container">
 
         <div class="sa-header">
@@ -616,6 +745,50 @@
           </div>
 
           <div class="sa-video-caption">Precision · Intelligence · Automation</div>
+        </div>
+
+        <!-- SA SMART HOSPITAL — PARTNER PATHWAYS -->
+        <div class="sa-partner-invitation" id="sa-smart-hospital-partners">
+          <div class="sa-partner-invitation-header">
+            <div class="section-label">PARTNER WITH THE INITIATIVE</div>
+            <h3>Build the Next Chapter of <span>Global Healthcare.</span></h3>
+            <p>SA Smart Hospital welcomes qualified organisations across hospital development, healthcare operations and medical technology. Select the pathway that best describes your organisation to start a focused conversation with our team.</p>
+          </div>
+
+          <div class="sa-partner-pathway-grid">
+            <article class="sa-partner-pathway-card">
+              <span class="sa-partner-pathway-number">01 / DEVELOPMENT</span>
+              <h4>Hospital Builders &amp; Developers</h4>
+              <p>For hospital construction companies, engineering firms, architecture practices, infrastructure developers and project delivery groups.</p>
+              <a href="contact.html?inquiry=sa-smart-hospital&amp;partner=hospital-developer#luxuryContactForm">Discuss a Development Partnership <span>↗</span></a>
+            </article>
+
+            <article class="sa-partner-pathway-card">
+              <span class="sa-partner-pathway-number">02 / HEALTHCARE OPERATIONS</span>
+              <h4>Hospital Owners &amp; Operators</h4>
+              <p>For hospital owners, healthcare groups, clinical operators and institutions exploring new facilities or the transformation of existing hospitals.</p>
+              <a href="contact.html?inquiry=sa-smart-hospital&amp;partner=hospital-owner-operator#luxuryContactForm">Discuss a Hospital Project <span>↗</span></a>
+            </article>
+
+            <article class="sa-partner-pathway-card">
+              <span class="sa-partner-pathway-number">03 / MEDICAL TECHNOLOGY</span>
+              <h4>Medical Manufacturers</h4>
+              <p>For manufacturers of imaging, operating-room systems, diagnostics, medical devices, patient monitoring and integrated clinical technologies.</p>
+              <a href="contact.html?inquiry=sa-smart-hospital&amp;partner=medical-manufacturer#luxuryContactForm">Explore Technology Integration <span>↗</span></a>
+            </article>
+
+            <article class="sa-partner-pathway-card">
+              <span class="sa-partner-pathway-number">04 / DIGITAL &amp; ROBOTIC SYSTEMS</span>
+              <h4>Robotics &amp; Technology Partners</h4>
+              <p>For surgical robotics, artificial intelligence, automation, digital health, connected infrastructure and software technology companies.</p>
+              <a href="contact.html?inquiry=sa-smart-hospital&amp;partner=technology-robotics#luxuryContactForm">Explore a Technology Partnership <span>↗</span></a>
+            </article>
+          </div>
+
+          <div class="sa-partner-invitation-footer">
+            <span>NOT SURE WHICH PATHWAY FITS?</span>
+            <a href="contact.html?inquiry=sa-smart-hospital&amp;partner=other#luxuryContactForm">Send a general SA Smart Hospital enquiry <span>↗</span></a>
+          </div>
         </div>
 
         <div class="sa-coming-soon">

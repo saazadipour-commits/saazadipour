@@ -1123,3 +1123,29 @@ h1, h2, h3, h4 { color: var(--text); font-family: "Cormorant Garamond", Georgia,
   }
   .inquiry-context-panel { padding: 21px 19px; }
 }
+
+
+/* SA SMART HOSPITAL — PARTNER ENQUIRY FORM */
+.sa-partner-type-group[hidden] { display: none !important; }
+#partnerType {
+  appearance: auto;
+  cursor: pointer;
+}
+#partnerType option {
+  background: #101418;
+  color: #f2f2f2;
+}
+
+
+/* INVESTOR PAGE — SA SMART HOSPITAL PARTNER PATHWAY LINK */
+.investor-sa-partner-link {
+  display: inline-flex;
+  margin-top: 22px;
+  min-height: 48px;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: .8px;
+}
+@media (max-width: 600px) {
+  .investor-sa-partner-link { width: 100%; justify-content: center; text-align: center; }
+}
