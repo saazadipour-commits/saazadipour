@@ -155,7 +155,12 @@
     .hardware-img-wrap:hover {
       box-shadow: 0 20px 50px rgba(0,0,0,0.8);
     }
+    .hardware-img-wrap picture {
+      display: block;
+      max-width: 100%;
+    }
     .hardware-img-wrap img {
+      display: block;
       max-width: 100%;
       height: auto;
       object-fit: contain;
@@ -379,10 +384,22 @@
       <!-- WEMED HARDWARE GALLERY -->
       <div class="wemed-hardware-gallery">
         <div class="hardware-img-wrap">
-          <img src="assets/wemed-detail-1.jpg" alt="WeMed ETcath200 Dual-Arm Structure and Control Box" loading="lazy">
+          <picture>
+            <source srcset="assets/wemed-detail-1.webp" type="image/webp">
+            <img src="assets/wemed-detail-1.jpg"
+                 alt="WeMed ETcath200 dual-arm structure and control box"
+                 width="500" height="273"
+                 loading="lazy" decoding="async">
+          </picture>
         </div>
         <div class="hardware-img-wrap">
-          <img src="assets/wemed-detail-2.jpg" alt="WeMed ETcath200 Catheter Drive Arm" loading="lazy">
+          <picture>
+            <source srcset="assets/wemed-detail-2.webp" type="image/webp">
+            <img src="assets/wemed-detail-2.jpg"
+                 alt="WeMed ETcath200 catheter drive arm"
+                 width="500" height="220"
+                 loading="lazy" decoding="async">
+          </picture>
         </div>
       </div>
 
