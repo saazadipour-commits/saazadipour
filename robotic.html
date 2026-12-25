@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/wemed-hero.webp" type="image/webp">
 
   <style>
     /* =========================================
@@ -328,7 +329,10 @@
           
           <!-- WEMED HERO IMAGE -->
           <div class="wemed-media-container">
-            <img src="assets/wemed-hero.jpg" alt="WeMed ETcath200 Endovascular Robotic System">
+            <img src="assets/wemed-hero.webp"
+                 alt="WeMed ETcath200 Endovascular Robotic System"
+                 width="1280" height="720"
+                 fetchpriority="high" loading="eager" decoding="async">
           </div>
 
           <div style="padding: 48px 48px 48px; display: flex; flex-direction: column; flex: 1;">
@@ -384,22 +388,16 @@
       <!-- WEMED HARDWARE GALLERY -->
       <div class="wemed-hardware-gallery">
         <div class="hardware-img-wrap">
-          <picture>
-            <source srcset="assets/wemed-detail-1.webp" type="image/webp">
-            <img src="assets/wemed-detail-1.jpg"
-                 alt="WeMed ETcath200 dual-arm structure and control box"
-                 width="500" height="273"
-                 loading="lazy" decoding="async">
-          </picture>
+          <img src="assets/wemed-detail-1.webp"
+               alt="WeMed ETcath200 dual-arm structure and control box"
+               width="500" height="273"
+               loading="lazy" decoding="async">
         </div>
         <div class="hardware-img-wrap">
-          <picture>
-            <source srcset="assets/wemed-detail-2.webp" type="image/webp">
-            <img src="assets/wemed-detail-2.jpg"
-                 alt="WeMed ETcath200 catheter drive arm"
-                 width="500" height="220"
-                 loading="lazy" decoding="async">
-          </picture>
+          <img src="assets/wemed-detail-2.webp"
+               alt="WeMed ETcath200 catheter drive arm"
+               width="500" height="220"
+               loading="lazy" decoding="async">
         </div>
       </div>
 
