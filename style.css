@@ -949,7 +949,7 @@ h1, h2, h3, h4 { color: var(--text); font-family: "Cormorant Garamond", Georgia,
     width: min(var(--container), calc(100% - 48px));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 40px;
   }
 
@@ -1148,4 +1148,12 @@ h1, h2, h3, h4 { color: var(--text); font-family: "Cormorant Garamond", Georgia,
 }
 @media (max-width: 600px) {
   .investor-sa-partner-link { width: 100%; justify-content: center; text-align: center; }
+}
+
+
+/* FOUR-PILLAR MEDICAL TECHNOLOGY MEGA MENU */
+@media (min-width: 1051px) and (max-width: 1250px) {
+  .mega-menu-inner { gap: 20px; }
+  .mega-column a { font-size: 11px; }
+  .mega-column a span { font-size: 10px; }
 }
