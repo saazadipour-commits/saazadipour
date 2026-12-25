@@ -1038,3 +1038,88 @@ h1, h2, h3, h4 { color: var(--text); font-family: "Cormorant Garamond", Georgia,
   color: #ffffff;
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
+
+
+/* =========================================
+   INVESTOR RELATIONS → CONTACT FORM ROUTING
+   ========================================= */
+.investor-contact-cta-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0 auto 28px;
+  color: #aeb6be;
+  font-size: 9px;
+  letter-spacing: 1.45px;
+}
+.investor-contact-cta-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.investor-contact-cta-meta span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 9px rgba(201,168,106,.35);
+}
+.investor-contact-button {
+  min-width: 270px;
+  min-height: 54px;
+  letter-spacing: 1.15px;
+}
+.investor-contact-footnote {
+  margin: 18px auto 0;
+  color: #77818b;
+  font-size: 11px;
+  letter-spacing: .2px;
+}
+.inquiry-context-panel {
+  margin: 0 0 28px;
+  padding: 25px 26px;
+  border: 1px solid rgba(201,168,106,.34);
+  border-left: 3px solid var(--gold);
+  background: linear-gradient(115deg, rgba(201,168,106,.09), rgba(7,10,13,.72) 75%);
+}
+.inquiry-context-panel[hidden] { display: none !important; }
+.inquiry-context-kicker {
+  margin-bottom: 10px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+}
+.inquiry-context-panel h3 {
+  margin: 0 0 10px;
+  color: #f0eee9;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(23px, 3vw, 29px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.inquiry-context-panel p {
+  margin: 0;
+  color: #aeb6be;
+  font-size: 12px;
+  line-height: 1.85;
+}
+#luxuryContactForm { scroll-margin-top: 110px; }
+@media (max-width: 600px) {
+  .investor-contact-cta-meta {
+    flex-direction: column;
+    gap: 11px;
+    align-items: center;
+    font-size: 9px;
+  }
+  .investor-contact-button {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 16px;
+  }
+  .inquiry-context-panel { padding: 21px 19px; }
+}
