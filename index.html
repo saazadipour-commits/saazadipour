@@ -18,6 +18,12 @@
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="preload" as="image" href="assets/hero-bg.webp" fetchpriority="high">
+  <script src="https://unpkg.com/three@0.150.1/build/three.min.js" defer></script>
+  <script src="https://unpkg.com/globe.gl@2.27.2/dist/globe.gl.min.js" defer></script>
+  <script src="globe.js" defer></script>
 
   <!-- Custom Styles for Global Bases & Technology Cards -->
   <style>
@@ -126,7 +132,7 @@
 
   <div class="intro-screen" id="intro">
     <div class="intro-content">
-      <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+      <img src="assets/logo-transparent.png" alt="Azadipour Logo" width="105" height="105">
       <div class="intro-name">AZADIPOUR</div>
       <p>GLOBAL MEDICAL TECHNOLOGY & HOSPITAL SOLUTIONS</p>
     </div>
@@ -135,7 +141,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand" aria-label="Azadipour Home">
-        <img src="assets/logo-transparent.png" alt="Azadipour">
+        <img src="assets/logo-transparent.png" alt="Azadipour" width="47" height="47">
         <span>AZADIPOUR</span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
@@ -385,27 +391,27 @@
       <div class="section-heading"><h2>Technology in <span>Focus.</span></h2><p>A visual overview of selected medical technology and hospital solution areas.</p></div>
       <div class="visual-portfolio-grid">
         <figure class="visual-portfolio-card">
-          <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop" alt="Robotic surgery technology" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1000&auto=format&fit=crop" alt="Robotic surgery technology" loading="lazy" width="1000" height="667">
           <figcaption><strong>Robotic Surgery</strong><span>Advanced surgical platforms</span></figcaption>
         </figure>
         <figure class="visual-portfolio-card">
-          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1000&auto=format&fit=crop" alt="Surgical robotics equipment" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1000&auto=format&fit=crop" alt="Surgical robotics equipment" loading="lazy" width="1000" height="667">
           <figcaption><strong>Surgical Robotics</strong><span>Next-generation operating rooms</span></figcaption>
         </figure>
         <figure class="visual-portfolio-card">
-          <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?q=80&w=1000&auto=format&fit=crop" alt="Cardiac and cardiovascular technology" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?q=80&w=1000&auto=format&fit=crop" alt="Cardiac and cardiovascular technology" loading="lazy" width="1000" height="667">
           <figcaption><strong>Cardiovascular</strong><span>Cardiac care technologies</span></figcaption>
         </figure>
         <figure class="visual-portfolio-card">
-          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop" alt="Modern hospital technology" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop" alt="Modern hospital technology" loading="lazy" width="1000" height="667">
           <figcaption><strong>Hospital Technology</strong><span>Integrated hospital solutions</span></figcaption>
         </figure>
         <figure class="visual-portfolio-card">
-          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1000&auto=format&fit=crop" alt="Hospital project environment" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1000&auto=format&fit=crop" alt="Hospital project environment" loading="lazy" width="1000" height="667">
           <figcaption><strong>Hospital Projects</strong><span>Healthcare infrastructure</span></figcaption>
         </figure>
         <figure class="visual-portfolio-card">
-          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop" alt="International medical technology markets" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop" alt="International medical technology markets" loading="lazy" width="1000" height="667">
           <figcaption><strong>International Markets</strong><span>Global medical technology</span></figcaption>
         </figure>
       </div>
@@ -458,7 +464,7 @@
   <footer class="site-footer">
     <div class="footer-main">
       <div class="footer-brand">
-        <img src="assets/logo-transparent.png" alt="Azadipour Logo">
+        <img src="assets/logo-transparent.png" alt="Azadipour Logo" width="65" height="65">
         <h3>AZADIPOUR</h3>
         <p>Global Medical Technology &amp; Hospital Solutions</p>
       </div>
@@ -498,144 +504,7 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/three@0.150.1/build/three.min.js" defer></script>
-  <script src="https://unpkg.com/globe.gl@2.27.2/dist/globe.gl.min.js" defer></script>
 
-  <script>
-    window.addEventListener('load', () => {
-      const globeContainer = document.getElementById("globeViz");
-      const loading = document.getElementById("mapLoading");
-      if (!globeContainer) return;
-
-      requestAnimationFrame(() => {
-        if (typeof Globe === 'undefined' || typeof THREE === 'undefined') {
-          if (loading) loading.style.display = "none";
-          return;
-        }
-
-        try {
-          const isMobile = window.innerWidth < 768;
-
-          const world = Globe({
-            rendererConfig: { antialias: false, alpha: false }
-          })(globeContainer)
-            .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
-            .backgroundColor('#000000')
-            .showAtmosphere(true)
-            .atmosphereColor('#87CEEB')
-            .atmosphereAltitude(0.15)
-            .width(globeContainer.clientWidth)
-            .height(globeContainer.clientHeight);
-
-          world.pointOfView({ lat: 25, lng: 45, altitude: 2.2 });
-
-          fetch('https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson')
-            .then(res => res.json())
-            .then(countries => {
-              world.polygonsData(countries.features)
-                .polygonCapColor(() => 'rgba(0,0,0,0)')
-                .polygonSideColor(() => 'rgba(0,0,0,0)')
-                .polygonStrokeColor(() => 'rgba(255, 255, 255, 0.3)')
-                .polygonAltitude(0.005);
-            }).catch(err => console.warn("Borders failed to load"));
-
-          const branches = [
-            { lat: 23.588, lng: 58.383, type: 'A' },
-            { lat: 52.520, lng: 13.405, type: 'A' },
-            { lat: 40.712, lng: -74.006, type: 'A' },
-            { lat: 39.904, lng: 116.407, type: 'A' }
-          ];
-
-          const suppliers = [
-            { lat: 22.543, lng: 114.057, type: 'C' },
-            { lat: 31.230, lng: 121.473, type: 'C' },
-            { lat: 25.033, lng: 121.565, type: 'C' },
-            { lat: 47.376, lng: 8.541, type: 'C' },
-            { lat: 46.204, lng: 6.143, type: 'C' },
-            { lat: 46.948, lng: 7.447, type: 'C' }
-          ];
-
-          const hospitals = [
-            { lat: 24.713, lng: 46.675, type: 'H' },
-            { lat: 21.485, lng: 39.197, type: 'H' },
-            { lat: 26.420, lng: 50.103, type: 'H' },
-            { lat: 21.422, lng: 39.826, type: 'H' },
-            { lat: 25.285, lng: 51.531, type: 'H' },
-            { lat: 25.291, lng: 51.367, type: 'H' },
-            { lat: 23.129, lng: 113.264, type: 'H' },
-            { lat: 30.572, lng: 104.066, type: 'H' },
-            { lat: 34.052, lng: -118.243, type: 'H' }
-          ];
-
-          const arcsData = [];
-          const whiteArc = ['rgba(255, 255, 255, 0.9)', 'rgba(255, 255, 255, 0.1)'];
-          const goldArc = ['rgba(255, 215, 0, 0.9)', 'rgba(255, 215, 0, 0.1)'];
-          const greyArc = ['rgba(200, 200, 200, 0.4)', 'rgba(200, 200, 200, 0.05)'];
-
-          const omanHub = branches[0];
-
-          suppliers.forEach(s => arcsData.push({ startLat: s.lat, startLng: s.lng, endLat: omanHub.lat, endLng: omanHub.lng, color: whiteArc }));
-          hospitals.forEach(h => arcsData.push({ startLat: omanHub.lat, startLng: omanHub.lng, endLat: h.lat, endLng: h.lng, color: greyArc }));
-          branches.slice(1).forEach(b => arcsData.push({ startLat: omanHub.lat, startLng: omanHub.lng, endLat: b.lat, endLng: b.lng, color: goldArc }));
-
-          world.arcsData(arcsData)
-            .arcColor('color')
-            .arcDashLength(0.5)
-            .arcDashGap(0.1)
-            .arcDashAnimateTime(3000)
-            .arcStroke(0.4);
-
-          const markersData = [...branches, ...suppliers, ...hospitals];
-
-          world.labelsData(markersData)
-            .labelSize(d => d.type === 'A' ? 1.5 : 0.8)
-            .labelDotRadius(0)
-            .labelColor(d => {
-              if (d.type === 'A') return '#ffffff';
-              if (d.type === 'C') return '#87CEEB';
-              return '#aaaaaa';
-            })
-            .labelText('type')
-            .labelResolution(2);
-
-          world.controls().autoRotate = !isMobile;
-          world.controls().autoRotateSpeed = 0.4;
-          world.controls().enableZoom = true;
-          world.controls().minDistance = 150;
-
-          if (isMobile) {
-            world.controls().enablePan = false;
-          }
-
-          if (loading) loading.style.display = "none";
-
-          const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                if (!isMobile) world.controls().autoRotate = true;
-              } else {
-                world.controls().autoRotate = false;
-              }
-            });
-          }, { threshold: 0.1 });
-          observer.observe(globeContainer);
-
-          let resizeTimer;
-          window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-              world.width(globeContainer.clientWidth);
-              world.height(globeContainer.clientHeight);
-            }, 250);
-          });
-
-        } catch (err) {
-          console.error(err);
-          if (loading) loading.style.display = "none";
-        }
-      });
-    });
-  </script>
   <script src="script.js" defer></script>
 </body>
 </html>
