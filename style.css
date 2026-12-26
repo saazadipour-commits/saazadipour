@@ -1157,3 +1157,334 @@ h1, h2, h3, h4 { color: var(--text); font-family: "Cormorant Garamond", Georgia,
   .mega-column a { font-size: 11px; }
   .mega-column a span { font-size: 10px; }
 }
+
+/* =========================================================
+   2026 RESPONSIVE REFINEMENT
+   Desktop mega menu + equal-height homepage cards
+   ========================================================= */
+
+/* Wide desktop / laptop navigation */
+@media (min-width: 1281px) {
+  .site-header {
+    position: relative;
+    overflow: visible;
+  }
+
+  .header-inner {
+    gap: 16px;
+  }
+
+  .brand span {
+    font-size: 20px;
+    letter-spacing: 2.4px;
+  }
+
+  .main-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: clamp(8px, 0.78vw, 13px);
+  }
+
+  .main-nav > a,
+  .main-nav > .nav-item-mega > .nav-dropdown-toggle {
+    font-size: 9px;
+    letter-spacing: 0.55px;
+  }
+
+  .main-nav > .nav-contact {
+    padding: 9px 11px;
+  }
+
+  /* Anchor the full-width panel to its trigger, not the header edge.
+     This removes the dead gap that makes hover menus collapse. */
+  .nav-item-mega {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mega-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: min(var(--container), calc(100vw - 48px));
+    padding: 32px 0;
+    transform: translateX(-50%);
+    background: rgba(8, 10, 12, 0.985);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 58px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(18px);
+    z-index: 1001;
+  }
+
+  .nav-item-mega:hover > .mega-menu,
+  .nav-item-mega:focus-within > .mega-menu {
+    display: block;
+    animation: azMegaMenuIn 180ms ease-out both;
+  }
+
+  @keyframes azMegaMenuIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .mega-menu-inner {
+    width: calc(100% - 56px);
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 30px);
+  }
+
+  .mega-column {
+    min-width: 0;
+  }
+
+  .mega-column h4 {
+    color: var(--silver);
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: 1.35px;
+    margin: 0 0 13px;
+    padding: 0 0 11px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  }
+
+  .mega-column a {
+    display: block;
+    padding: 9px 0;
+    color: #d3d8dd;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.15px;
+    white-space: normal;
+    border: 0 !important;
+  }
+
+  .mega-column a span {
+    display: block;
+    margin-top: 4px;
+    color: #89939d;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 0.1px;
+  }
+
+  .mega-menu a::after {
+    display: none !important;
+  }
+
+  .mega-column a:hover {
+    color: #fff;
+    padding-left: 4px;
+    background: transparent;
+  }
+
+  .mobile-menu {
+    display: none !important;
+  }
+}
+
+/* Tablet and compact-laptop navigation.
+   The same menu button and script are reused; no JS change is needed. */
+@media (max-width: 1280px) {
+  .site-header {
+    position: relative;
+    overflow: visible;
+  }
+
+  .header-inner {
+    gap: 16px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex: 0 0 43px;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px 24px 24px;
+    background: rgba(8, 10, 12, 0.99);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(16px);
+    z-index: 1002;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav > a,
+  .main-nav > .nav-item-mega > .nav-dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 4px;
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.8px;
+    white-space: normal;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .main-nav > a::after,
+  .main-nav > .nav-item-mega > .nav-dropdown-toggle::after {
+    display: none;
+  }
+
+  .nav-item-mega {
+    position: static;
+    display: block;
+    width: 100%;
+  }
+
+  .nav-item-mega > .mega-menu {
+    display: none !important;
+  }
+
+  .nav-dropdown-menu.mobile-menu {
+    position: static;
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 7px 0 8px 12px;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+  }
+
+  .nav-dropdown-menu.mobile-menu a {
+    display: block;
+    padding: 10px 13px;
+    color: #aeb7c0;
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: 0.45px;
+    white-space: normal;
+    border: 0 !important;
+  }
+
+  .nav-dropdown-menu.mobile-menu a::after {
+    display: none !important;
+  }
+
+  .nav-dropdown-menu.mobile-menu a:hover {
+    padding-left: 17px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.045);
+  }
+}
+
+/* Homepage grids: each row uses the same track height, regardless of copy length. */
+.global-bases-grid,
+.technology-grid,
+.visual-portfolio-grid {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+
+.global-bases-grid > .base-card,
+.technology-grid > .technology-card,
+.visual-portfolio-grid > .visual-portfolio-card {
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.technology-grid > .technology-card {
+  min-height: 310px;
+}
+
+.technology-grid > .technology-card .technology-card-content {
+  margin-top: auto;
+}
+
+.visual-portfolio-grid > .visual-portfolio-card {
+  min-height: 300px;
+}
+
+.visual-portfolio-grid > .visual-portfolio-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+
+@media (max-width: 650px) {
+  .global-bases-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 14px;
+  }
+
+  .global-bases-grid > .base-card {
+    min-height: 320px;
+  }
+
+  .global-bases-grid .base-card-content {
+    padding: 24px;
+  }
+
+  .technology-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 14px;
+  }
+
+  .technology-grid > .technology-card {
+    min-height: 320px;
+    padding: 24px;
+  }
+
+  .technology-grid .card-number {
+    max-width: 100%;
+    font-size: 9px;
+    line-height: 1.55;
+  }
+
+  .technology-grid .technology-card-content h3 {
+    font-size: clamp(23px, 6.2vw, 27px);
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .technology-grid .technology-card-content p {
+    margin-bottom: 18px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .visual-portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 14px;
+  }
+
+  .visual-portfolio-grid > .visual-portfolio-card,
+  .visual-portfolio-grid > .visual-portfolio-card img {
+    min-height: 270px;
+  }
+}
