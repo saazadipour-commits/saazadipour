@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Medical Technology & Hospital Solutions | Azadipour</title>
-  <meta name="description" content="Azadipour is your complete partner for hospital equipment supply. Discover our portfolio of general and specialized medical technologies, including advanced robotic systems for cardiac and neurosurgery.">
+  <meta name="description" content="Explore Azadipour Medical’s hospital technology portfolio: robotic and interventional systems, operating-room infrastructure, imaging, laboratory, dental and rehabilitation solutions for healthcare projects.">
   <meta name="theme-color" content="#08090b">
   <link rel="canonical" href="https://azadipourmedical.com/medical.html">
   <link rel="icon" type="image/png" href="assets/logo-transparent.png">
@@ -15,130 +15,70 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    /* =========================================
-       LUXURY MEGA MENU (Desktop Only)
-       ========================================= */
-    @media (min-width: 1051px) {
-      .nav-item-mega { position: static; }
-      .mega-menu {
-        position: absolute; top: 100%; left: 0; width: 100%;
-        background: rgba(10, 12, 14, 0.98); backdrop-filter: blur(15px);
-        border-bottom: 1px solid var(--border); border-top: 1px solid var(--border);
-        box-shadow: 0 30px 60px rgba(0,0,0,0.9);
-        display: none; padding: 40px 0; z-index: 1000;
-      }
-      .nav-item-mega:hover .mega-menu { display: block; animation: fadeInMenu 0.3s ease forwards; }
-      @keyframes fadeInMenu { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-      .mega-menu-inner {
-        width: min(var(--container), calc(100% - 48px)); margin: 0 auto;
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px;
-      }
-      .mega-column h4 {
-        color: var(--gold); font-family: "Inter", sans-serif; font-size: 11px;
-        font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-        margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;
-      }
-      .mega-column a {
-        display: block; color: var(--text-soft); font-size: 13px;
-        padding: 10px 0; letter-spacing: 0.5px; transition: var(--transition); border-bottom: none !important;
-      }
-      .mega-column a:hover { color: #fff; padding-left: 5px; }
-      .mega-column a span { display: block; font-size: 11px; color: var(--silver-dark); margin-top: 4px; }
-      .mobile-menu { display: none !important; }
-    }
-    @media (max-width: 1050px) {
-      .mega-menu { display: none !important; }
-    }
-
-    /* Luxury Hero Background specific to Medical Page */
     .medical-hero {
-      background: linear-gradient(rgba(5, 6, 7, 0.9), rgba(5, 6, 7, 0.95)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000&auto=format&fit=crop') center/cover !important;
+      position: relative; min-height: 590px; display: flex; align-items: center;
+      background: linear-gradient(90deg, rgba(4,6,8,.95) 0%, rgba(4,6,8,.82) 48%, rgba(4,6,8,.43) 100%), url('assets/smart-hospital.webp') center 46% / cover no-repeat !important;
       border-bottom: 1px solid var(--border);
     }
-
-    /* Robotics Link Cards */
-    .robotics-link-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 30px;
-      margin-top: 40px;
+    .medical-hero .inner-hero-content {
+      position: relative; z-index: 2; width: min(1120px, calc(100% - 48px)); max-width: 1120px;
+      margin: 0 auto; padding: 108px 0 96px;
     }
-    @media (max-width: 900px) {
-      .robotics-link-grid { grid-template-columns: 1fr; }
+    .medical-hero .section-label { color: var(--gold); letter-spacing: 2.4px; margin-bottom: 24px; }
+    .medical-hero h1 { max-width: 850px; font-size: clamp(44px, 6.4vw, 78px); line-height: .99; letter-spacing: -.7px; margin: 0 0 24px; }
+    .medical-hero h1 span { display: block; color: #c9cdd1; }
+    .medical-hero p { max-width: 730px; color: #c2c8ce; font-size: clamp(14px, 1.5vw, 17px); line-height: 1.9; margin: 0; }
+    .medical-hero-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 34px; color: #d7dce0; font-size: 9px; letter-spacing: 1.45px; text-transform: uppercase; }
+    .medical-hero-meta span { display: inline-flex; align-items: center; gap: 9px; }
+    .medical-hero-meta span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .medical-intro-copy { max-width: 860px; color: var(--text-soft); font-size: 15px; line-height: 1.95; margin-top: 24px; }
+    .medical-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 42px; }
+    .medical-category-card {
+      position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+      min-height: 340px; padding: clamp(24px, 3.2vw, 38px); overflow: hidden;
+      border: 1px solid rgba(255,255,255,.13); border-radius: 3px; background-size: cover; background-position: center;
+      text-decoration: none; transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
     }
-
-    .robotics-link-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 40px;
-      min-height: 350px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background-size: cover !important;
-      background-position: center !important;
-      text-decoration: none;
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    .medical-category-card::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(180deg, rgba(3,5,7,.18) 0%, rgba(3,5,7,.6) 40%, rgba(3,5,7,.96) 100%);
+      transition: opacity .35s ease;
     }
-    .robotics-link-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(5, 6, 7, 0.95) 0%, rgba(5, 6, 7, 0.6) 50%, rgba(5, 6, 7, 0.2) 100%);
-      z-index: 1;
-      transition: opacity 0.5s ease;
+    .medical-category-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,.42); box-shadow: 0 18px 45px rgba(0,0,0,.42); }
+    .medical-category-card:hover::before { opacity: .84; }
+    .medical-category-card .card-kicker { color: #d4bd91; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 13px; }
+    .medical-category-card h3 { color: #fff; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(27px, 3vw, 37px); line-height: 1.1; margin: 0 0 12px; max-width: 470px; }
+    .medical-category-card p { color: #d0d5da; font-size: 12px; line-height: 1.8; max-width: 490px; margin: 0 0 20px; }
+    .medical-category-card .card-link { color: #fff; font-size: 9px; letter-spacing: 1.7px; text-transform: uppercase; }
+    .medical-sa-panel {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 34px; align-items: center;
+      margin-top: 42px; padding: clamp(28px, 4vw, 48px); border: 1px solid rgba(201,168,106,.3);
+      background: radial-gradient(ellipse at 5% 0%, rgba(201,168,106,.12), transparent 50%), linear-gradient(140deg, rgba(19,23,27,.96), rgba(5,7,9,.98));
     }
-    .robotics-link-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--silver);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+    .medical-sa-panel .section-label { color: var(--gold); letter-spacing: 2px; margin-bottom: 16px; }
+    .medical-sa-panel h3 { color: #fff; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(30px, 4vw, 43px); font-weight: 500; line-height: 1.1; margin: 0 0 17px; }
+    .medical-sa-panel h3 span { color: #c9cdd1; }
+    .medical-sa-panel p { color: var(--text-soft); font-size: 13px; line-height: 1.9; margin: 0 0 14px; }
+    .medical-sa-scope { padding: 22px 23px; border-left: 2px solid var(--gold); background: rgba(255,255,255,.035); color: #c2c8ce; font-size: 11px; line-height: 1.85; }
+    .medical-sa-scope strong { color: #fff; font-weight: 600; }
+    .medical-sa-panel a { display: inline-flex; margin-top: 12px; color: #fff; text-decoration: none; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 8px; }
+    .medical-capability-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 38px; }
+    .medical-capability { padding: 25px 24px; min-height: 170px; border: 1px solid var(--border); background: linear-gradient(145deg, rgba(18,21,25,.75), rgba(6,8,10,.94)); }
+    .medical-capability span { display: block; color: var(--gold); font-size: 9px; letter-spacing: 1.8px; margin-bottom: 17px; }
+    .medical-capability h3 { color: #fff; font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; font-weight: 500; margin: 0 0 8px; }
+    .medical-capability p { color: var(--text-soft); font-size: 11px; line-height: 1.8; margin: 0; }
+    .medical-disclaimer { color: var(--silver-dark); font-size: 10px; line-height: 1.8; margin-top: 22px; max-width: 940px; }
+    @media (max-width: 850px) {
+      .medical-hero { min-height: 530px; } .medical-category-grid { grid-template-columns: 1fr; }
+      .medical-sa-panel { grid-template-columns: 1fr; } .medical-capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    .robotics-link-card:hover::before {
-      opacity: 0.9;
-    }
-    .robotics-link-content {
-      position: relative;
-      z-index: 2;
-    }
-    .robotics-link-content span {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-    .robotics-link-content h3 {
-      color: #fff;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 32px;
-      font-weight: 500;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-    .robotics-link-content p {
-      color: var(--text-soft);
-      font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 20px;
-      max-width: 90%;
-    }
-    .robotics-link-content .link-arrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #fff;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: gap 0.3s ease;
-    }
-    .robotics-link-card:hover .link-arrow {
-      gap: 15px;
+    @media (max-width: 600px) {
+      .medical-hero { min-height: 560px; }
+      .medical-hero .inner-hero-content { width: calc(100% - 40px); padding: 82px 0 72px; }
+      .medical-hero h1 { font-size: clamp(41px, 12vw, 58px); }
+      .medical-hero-meta { flex-direction: column; gap: 12px; }
+      .medical-category-card { min-height: 315px; padding: 25px 23px; }
+      .medical-capability-grid { grid-template-columns: 1fr; } .medical-capability { min-height: 0; }
     }
   </style>
 
@@ -210,105 +150,87 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
     <section class="inner-hero medical-hero">
       <div class="inner-hero-content">
-        <div class="section-label" style="margin-bottom: 20px; color: var(--gold);">MEDICAL TECHNOLOGY</div>
-        <h1>Complete Solutions. <span>For Every Hospital Need.</span></h1>
-        <p>Azadipour is your strategic partner for the supply of general and specialized medical equipment, continuously enhancing our portfolio to integrate the world's most advanced technologies into premier healthcare facilities.</p>
+        <div class="section-label">MEDICAL TECHNOLOGY · HOSPITAL SOLUTIONS</div>
+        <h1>Technology with Purpose. <span>Solutions for Modern Healthcare.</span></h1>
+        <p>Azadipour Medical connects healthcare requirements with selected medical technologies, equipment manufacturers and hospital-solution providers. Our portfolio spans specialist surgical systems, clinical infrastructure and focused care solutions.</p>
+        <div class="medical-hero-meta">
+          <span>Surgical &amp; Interventional Systems</span>
+          <span>Hospital Infrastructure</span>
+          <span>Specialty Care</span>
+        </div>
       </div>
-      <div class="inner-hero-decoration"></div>
     </section>
-
-    <!-- OVERVIEW SECTION -->
     <section class="section">
-      <div class="section-label">01 — COMPREHENSIVE SUPPLY PARTNER</div>
+      <div class="section-label">01 — OUR TECHNOLOGY PORTFOLIO</div>
       <div class="section-heading">
-        <h2>From General Equipment <span>To Specialized Technologies.</span></h2>
-        <p>We are actively expanding our product portfolio to become a complete supplier for hospitals. Our focus is on integrating highly advanced medical and surgical technologies into the region's healthcare infrastructure.</p>
+        <h2>Four Areas of <span>Clinical Technology.</span></h2>
+        <p>Explore the principal technology groups through dedicated pages with focused product and application information.</p>
       </div>
-      <div style="max-width: 800px; margin-top: 30px; color: var(--text-soft); line-height: 1.9; font-size: 15px;">
-        <p style="margin-bottom: 20px;">Azadipour operates as a comprehensive supplier for hospitals, covering a wide range of general medical equipment and highly specialized devices. We are committed to improving our portfolio by continuously adding cutting-edge technologies to meet the evolving needs of modern healthcare facilities.</p>
-        <p>Currently, our portfolio includes several advanced surgical robotic technologies. We hold dedicated sales lines for select global robotic products and are in active negotiations to further expand our offerings, ensuring our partner hospitals have priority access to the latest innovations in minimally invasive surgery.</p>
+      <p class="medical-intro-copy">We work across hospital departments and specialist clinical environments. Each opportunity is assessed according to the required configuration, technical specifications, manufacturer availability, applicable regulatory requirements and procurement process.</p>
+      <div class="medical-category-grid">
+        <a class="medical-category-card" href="robotic.html" style="background-image:url('assets/wemed-hero.webp');">
+          <span class="card-kicker">01 / SURGICAL &amp; INTERVENTIONAL</span>
+          <h3>Robotic and Minimally Invasive Technologies</h3>
+          <p>Interventional robotics, surgical navigation, endoscopy and precision-powered instruments for advanced procedures.</p>
+          <span class="card-link">Explore Surgical Technologies ↗</span>
+        </a>
+        <a class="medical-category-card" href="operating-room-solutions.html" style="background-image:url('assets/smart-hospital.webp');">
+          <span class="card-kicker">02 / HOSPITAL &amp; CLINICAL INFRASTRUCTURE</span>
+          <h3>Operating Rooms, Imaging and Diagnostics</h3>
+          <p>Operating-room systems, imaging platforms, laboratory solutions and equipment for hospital departments.</p>
+          <span class="card-link">Explore Hospital Solutions ↗</span>
+        </a>
+        <a class="medical-category-card" href="dental-implants.html" style="background-image:url('assets/hero-bg.webp');">
+          <span class="card-kicker">03 / DENTAL &amp; IMPLANTOLOGY</span>
+          <h3>Dental Implant Systems</h3>
+          <p>Implant platforms, connection designs, surgical instrumentation and manufacturer-based technical information.</p>
+          <span class="card-link">Explore Implant Systems ↗</span>
+        </a>
+        <a class="medical-category-card" href="periso-products.html" style="background-image:url('assets/rehabilitation-luxury.webp');">
+          <span class="card-kicker">04 / REHABILITATION &amp; SPECIALTY CARE</span>
+          <h3>Rehabilitation and Specialized Therapy</h3>
+          <p>Physiotherapy, rehabilitation equipment, pelvic-floor therapy and selected biofeedback technologies.</p>
+          <span class="card-link">Explore Specialty Care ↗</span>
+        </a>
+      </div>
+      <p class="medical-disclaimer">Product information is provided for professional enquiry and portfolio overview. Availability, technical configuration, regulatory status and supply conditions are confirmed for each specific product and destination market.</p>
+    </section>
+    <section class="section" style="padding-top:24px;">
+      <div class="medical-sa-panel">
+        <div>
+          <div class="section-label">02 — SA SMART HOSPITAL · GCC INITIATIVE</div>
+          <h3>Technology for the <span>Smart Hospital Vision.</span></h3>
+          <p>SA Smart Hospital is Azadipour Medical's GCC-focused healthcare initiative, exploring how robotic systems, connected infrastructure and intelligent clinical workflows may contribute to next-generation hospital projects.</p>
+          <p>WeMed interventional robotics is included in our current technology discussions for potential applications within the initiative. The ETcath200 platform is presented on our Robotic Surgery page.</p>
+          <a href="projects.html#sa-smart-hospital">Explore SA Smart Hospital ↗</a>
+        </div>
+        <div class="medical-sa-scope">
+          <strong>Territorial and authorization note.</strong> Azadipour Medical's current formal WeMed appointment is limited to the Sultanate of Oman. Any commercial activity or deployment outside Oman requires separate prior written authorization from WeMed, together with the relevant local regulatory and procurement approvals.
+        </div>
       </div>
     </section>
-
-    <!-- ROBOTICS HIGHLIGHT SECTION -->
-    <section class="section" style="background: #090c0f; border-top: 1px solid var(--border);">
-      <div class="section-label">02 — ADVANCED SURGICAL ROBOTICS</div>
-      <div class="section-heading">
-        <h2>Next-Generation <span>Robotic Systems.</span></h2>
-        <p>Explore our specialized robotic surgery solutions designed to elevate precision, reduce recovery times, and transform surgical outcomes.</p>
-      </div>
-
-      <div class="robotics-link-grid">
-        
-        <!-- Cardiac Robotics Card -->
-        <a href="robotic.html#cardiac" class="robotics-link-card" style="background-image: url('assets/cardiac-hero.jpg');">
-          <div class="robotics-link-content">
-            <span>Specialized Robotics</span>
-            <h3>Robotic Cardiac Surgery</h3>
-            <p>Advanced platforms for minimally invasive heart surgery, offering sub-millimeter precision for complex cardiac procedures.</p>
-            <div class="link-arrow">Explore Cardiac Robotics <span>↗</span></div>
-          </div>
-        </a>
-
-        <!-- Neurosurgery Robotics Card -->
-        <a href="robotic.html#neurosurgery" class="robotics-link-card" style="background-image: url('assets/robotic-hero.jpg');">
-          <div class="robotics-link-content">
-            <span>Specialized Robotics</span>
-            <h3>Robotic Neurosurgery</h3>
-            <p>State-of-the-art robotic navigation and robotic-assisted platforms for precise brain and spine interventions.</p>
-            <div class="link-arrow">Explore Neurosurgery Robotics <span>↗</span></div>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- PRODUCT PORTFOLIO CATEGORIES -->
     <section class="section">
-      <div class="section-label">03 — PRODUCT PORTFOLIO</div>
+      <div class="section-label">03 — HOSPITAL DEPARTMENT CAPABILITIES</div>
       <div class="section-heading">
-        <h2>Broad Capabilities. <span>Targeted Expertise.</span></h2>
-        <p>Our supply capabilities span across multiple hospital departments, ensuring a single, trusted source for diverse medical technology needs.</p>
+        <h2>Focused Support Across <span>Clinical Environments.</span></h2>
+        <p>Our team works with hospitals and manufacturers to assess requirements and develop suitable supply and technology pathways.</p>
       </div>
-      
-      <div class="solutions-grid">
-        <div class="solution-item">
-          <span>01</span>
-          <h3>Operating Room</h3>
-          <p>Integrated surgical suites, advanced lighting, tables, and digital operating room infrastructure.</p>
-        </div>
-        <div class="solution-item">
-          <span>02</span>
-          <h3>Critical Care (ICU)</h3>
-          <p>Ventilators, patient monitoring systems, and life-support technologies for intensive care units.</p>
-        </div>
-        <div class="solution-item">
-          <span>03</span>
-          <h3>Cardiovascular</h3>
-          <p>Advanced technologies supporting cardiac surgery, perfusion, and catheterization laboratories.</p>
-        </div>
-        <div class="solution-item">
-          <span>04</span>
-          <h3>Neurosurgery</h3>
-          <p>Precision equipment, navigation systems, and robotic platforms for complex neurological procedures.</p>
-        </div>
-        <div class="solution-item">
-          <span>05</span><h3>Dental Implantology</h3>
-          <p>Dental implant systems and related surgical instrumentation for specialized dental clinics and hospital projects.</p>
-          <a href="dental-implants.html" class="card-link">Explore Implant Systems ↗</a>
-        </div>
+      <div class="medical-capability-grid">
+        <article class="medical-capability"><span>01 / SURGERY</span><h3>Operating Room</h3><p>Surgical tables, lighting, integrated operating-room systems and specialist instrumentation.</p></article>
+        <article class="medical-capability"><span>02 / CRITICAL CARE</span><h3>ICU and Patient Monitoring</h3><p>Critical-care equipment, patient monitoring and selected life-support technologies.</p></article>
+        <article class="medical-capability"><span>03 / CARDIOVASCULAR</span><h3>Cardiac and Cath Lab</h3><p>Cardiac-care technologies, catheterization-laboratory systems and interventional solutions.</p></article>
+        <article class="medical-capability"><span>04 / NEUROSCIENCES</span><h3>Neurosurgery</h3><p>Navigation, precision instruments and robotic-assisted technologies for specialist procedures.</p></article>
+        <article class="medical-capability"><span>05 / DIAGNOSTICS</span><h3>Laboratory and Imaging</h3><p>Laboratory products, diagnostic equipment and imaging platforms for clinical services.</p></article>
+        <article class="medical-capability"><span>06 / SPECIALTY CARE</span><h3>Dental and Rehabilitation</h3><p>Implant systems, surgical accessories, physiotherapy and specialized rehabilitation solutions.</p></article>
       </div>
     </section>
-
-    <!-- CTA SECTION -->
-    <section class="section contact-section" style="border-top: 1px solid var(--border);">
-      <div class="section-label">PARTNER WITH US</div>
-      <h2 class="section-heading">Equip Your Facility <span>With the Best.</span></h2>
-      <p style="max-width: 600px; margin-bottom: 30px;">Contact our team to discuss how Azadipour can fulfill your hospital's complete medical technology requirements.</p>
-      <a href="contact.html" class="btn-primary">Contact Our Supply Team <span>↗</span></a>
+    <section class="section contact-section" style="border-top:1px solid var(--border);">
+      <div class="section-label">04 — PROFESSIONAL ENQUIRIES</div>
+      <h2 class="section-heading">Discuss Your <span>Technology Requirements.</span></h2>
+      <p style="max-width:650px;margin-bottom:30px;">Share your department requirements, project scope or product specifications. Our team will review the enquiry and coordinate the appropriate manufacturer or supply pathway.</p>
+      <a href="contact.html" class="btn-primary">Contact Azadipour Medical <span>↗</span></a>
     </section>
   </main>
 
