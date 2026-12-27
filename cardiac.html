@@ -73,6 +73,31 @@
     @media (max-width:900px) { .wemed-angiography-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:620px) { .wemed-angiography-grid { grid-template-columns:1fr; } .wemed-model-visual { min-height:205px; } .wemed-model-body { padding:22px; } }
 
+    .wemed-model-visual.has-taikon-gallery {
+      min-height:0;
+      display:block;
+      padding:0;
+      background:#07090c;
+    }
+    .wemed-model-visual.has-taikon-gallery::before,
+    .wemed-model-visual.has-taikon-gallery::after { display:none; }
+    .taikon-series-image {
+      display:block;
+      width:100%;
+      height:auto;
+      aspect-ratio:16 / 9;
+      object-fit:contain;
+      background:#07090c;
+    }
+    .wemed-model-visual.has-taikon-gallery .model-visual-caption {
+      left:0;
+      right:0;
+      bottom:0;
+      padding:8px 10px;
+      color:#f4f4f4;
+      background:rgba(8,10,12,.76);
+      text-align:center;
+    }
   </style>
 
   <script type="application/ld+json">
@@ -219,15 +244,14 @@
           <div class="wemed-model-body">
             <span class="model-type">WEMED · ANGIOGRAPHY PLATFORM</span>
             <h3>Pilot-C</h3>
-            <p>Product configuration and technical details will be presented from the manufacturer's approved materials and confirmed for each specific project.</p>
+            <p>Illustrative views of the WeMed Taikon angiography system series are shown above. The exact configuration and technical specifications of Taikon540 must be confirmed against model-specific manufacturer documentation.</p>
             <div class="model-reference">WE MED · MODEL OVERVIEW</div>
           </div>
         </article>
         <article class="wemed-model-card">
-          <div class="wemed-model-visual" aria-label="Taikon530 product image area">
-            <span class="model-category">MEDICAL ANGIOGRAPHY X-RAY SYSTEM</span>
-            <strong class="model-code">Taikon530</strong>
-            <span class="model-visual-caption">Product image not yet available</span>
+          <div class="wemed-model-visual has-taikon-gallery" aria-label="Representative WeMed Taikon series product views for Taikon530">
+            <img class="taikon-series-image" src="assets/taikon-series-gallery.webp" alt="Six representative views of the WeMed Taikon angiography system series; model-specific configurations may differ" width="480" height="270" loading="lazy" decoding="async">
+            <span class="model-visual-caption">TAIKON SERIES · REPRESENTATIVE VIEWS</span>
           </div>
           <div class="wemed-model-body">
             <span class="model-type">WEMED · ANGIOGRAPHY PLATFORM</span>
@@ -237,10 +261,9 @@
           </div>
         </article>
         <article class="wemed-model-card">
-          <div class="wemed-model-visual" aria-label="Taikon540 product image not yet available">
-            <span class="model-category">MEDICAL ANGIOGRAPHY X-RAY SYSTEM</span>
-            <strong class="model-code">Taikon540</strong>
-            <span class="model-visual-caption">Product image not yet available</span>
+          <div class="wemed-model-visual has-taikon-gallery" aria-label="Representative WeMed Taikon series product views for Taikon540">
+            <img class="taikon-series-image" src="assets/taikon-series-gallery.webp" alt="Six representative views of the WeMed Taikon angiography system series; model-specific configurations may differ" width="480" height="270" loading="lazy" decoding="async">
+            <span class="model-visual-caption">TAIKON SERIES · REPRESENTATIVE VIEWS</span>
           </div>
           <div class="wemed-model-body">
             <span class="model-type">WEMED · ANGIOGRAPHY PLATFORM</span>
