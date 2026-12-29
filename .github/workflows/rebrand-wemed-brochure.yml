@@ -60,8 +60,12 @@ jobs:
           if logo.width > max_logo_px:
               new_h = max(1, round(logo.height * max_logo_px / logo.width))
               logo = logo.resize((max_logo_px, new_h), Image.Resampling.LANCZOS)
+          # Composite onto the same dark cover colour and embed as an optimized JPEG
+          # to keep the PDF increase minimal while retaining the silver logo detail.
+          logo_rgb = Image.new("RGB", logo.size, (6, 8, 10))
+          logo_rgb.paste(logo, mask=logo.getchannel("A"))
           logo_io = io.BytesIO()
-          logo.save(logo_io, format="PNG", optimize=True, compress_level=9)
+          logo_rgb.save(logo_io, format="JPEG", quality=88, optimize=True, progressive=True)
           logo_bytes = logo_io.getvalue()
 
           # Add one matching-size back-cover page. Existing product pages are not edited.
