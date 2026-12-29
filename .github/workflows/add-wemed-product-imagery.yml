@@ -1,0 +1,300 @@
+name: Add official WeMed product images to operating room page
+
+on:
+  push:
+    paths:
+      - ".github/workflows/add-wemed-product-imagery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-product-imagery:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare image conversion
+        run: python -m pip install --disable-pip-version-check Pillow requests
+
+      - name: Download official WeMed images and create optimized WebP assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          import requests
+          from PIL import Image, ImageOps
+          import re
+
+          assets = Path("assets")
+          assets.mkdir(exist_ok=True)
+
+          sources = {
+              "wemed-phoenix-100.webp": "https://www.wemedmedical.com/uploads/202234821/mobile-c-arm-system-compact-x-ray-machine36138576835.jpg",
+              "wemed-phoenix-200.webp": "https://www.wemedmedical.com/uploads/34821/products/20240813131020fbc8e.jpg",
+              "wemed-phoenix-210.webp": "https://www.wemedmedical.com/uploads/34821/compact-mobile-c-arm-x-ray-system-phoenix-2001c7a8.png",
+              "wemed-taikon-530.webp": "https://www.wemedmedical.com/uploads/34821/medical-angiography-x-ray-system-taikonf9dac.jpg",
+              "wemed-taikon-540.webp": "https://www.wemedmedical.com/uploads/34821/page/taikon-540-flat-panel-detector-angiography-c93da5.jpg",
+          }
+
+          session = requests.Session()
+          session.headers.update({
+              "User-Agent": "Mozilla/5.0 (compatible; AzadipourMedicalProductMedia/1.0; +https://azadipourmedical.com)",
+              "Referer": "https://www.wemedmedical.com/"
+          })
+
+          report = []
+          dimensions = {}
+          for filename, url in sources.items():
+              response = session.get(url, timeout=45)
+              response.raise_for_status()
+              if not response.headers.get("Content-Type", "").lower().startswith("image/"):
+                  raise SystemExit(f"Source is not an image: {url} ({response.headers.get('Content-Type')})")
+
+              im = Image.open(BytesIO(response.content))
+              im = ImageOps.exif_transpose(im)
+              im.load()
+
+              # Preserve transparent product cut-outs; resize only oversized source files.
+              if max(im.size) > 1400:
+                  scale = 1400 / max(im.size)
+                  im = im.resize(
+                      (max(1, round(im.width * scale)), max(1, round(im.height * scale))),
+                      Image.Resampling.LANCZOS
+                  )
+
+              target = assets / filename
+              if im.mode not in ("RGB", "RGBA"):
+                  im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+              im.save(target, "WEBP", quality=83, method=6, exact=True)
+              check = Image.open(target)
+              check.verify()
+              dimensions[filename] = (im.width, im.height)
+              report.append({
+                  "file": filename,
+                  "source_bytes": len(response.content),
+                  "webp_bytes": target.stat().st_size,
+                  "width": im.width,
+                  "height": im.height
+              })
+          print("WEBP_REPORT:", report)
+
+          html_path = Path("operating-room-solutions.html")
+          html = html_path.read_text(encoding="utf-8")
+
+          # Replace three old text-only Phoenix placeholders with the official individual images.
+          phoenix = {
+              "Phoenix100": ("wemed-phoenix-100.webp", "Phoenix 100 mobile C-arm X-ray system"),
+              "Phoenix200": ("wemed-phoenix-200.webp", "Phoenix 200 mobile C-arm X-ray system"),
+              "Phoenix210": ("wemed-phoenix-210.webp", "Phoenix 210 mobile C-arm X-ray system"),
+          }
+          for model, (asset, alt) in phoenix.items():
+              pattern = re.compile(
+                  r'<div class="wemed-carm-visual" aria-label="' + re.escape(model) +
+                  r' product image area">.*?</div>',
+                  re.S
+              )
+              replacement = (
+                  '<div class="wemed-carm-visual has-product-image" aria-label="' + model + ' product image">'
+                  '<img src="assets/' + asset + '" alt="' + alt +
+                  '" width="' + str(dimensions[asset][0]) + '" height="' + str(dimensions[asset][1]) +
+                  '" loading="lazy" decoding="async">'
+                  '<span class="carm-category">MOBILE C-ARM X-RAY SYSTEM</span>'
+                  '</div>'
+              )
+              html, count = pattern.subn(lambda _: replacement, html, count=1)
+              if count != 1:
+                  raise SystemExit(f"Could not replace the {model} image placeholder (matches={count}).")
+
+          if "has-product-image" not in html:
+              raise SystemExit("Phoenix image replacement verification failed.")
+
+          # Add image presentation rules. Product images remain inside a fixed, clipped media stage.
+          css_anchor = '    .wemed-carm-visual .carm-caption { position:absolute; bottom:14px; color:#87919a; font:500 8px/1.4 "Inter",sans-serif; letter-spacing:1.5px; text-transform:uppercase; }'
+          css_new = css_anchor + '''
+              .wemed-carm-visual.has-product-image {
+                min-height:225px;
+                padding:0;
+                overflow:hidden;
+                background:linear-gradient(145deg,#f7f8f9,#e9edf0);
+                border-bottom:1px solid rgba(255,255,255,.08);
+              }
+              .wemed-carm-visual.has-product-image::before,
+              .wemed-carm-visual.has-product-image::after { display:none; }
+              .wemed-carm-visual.has-product-image > img {
+                position:absolute;
+                inset:0;
+                display:block;
+                width:100%;
+                height:100% !important;
+                max-width:100%;
+                max-height:100%;
+                min-width:0;
+                min-height:0;
+                padding:18px;
+                box-sizing:border-box;
+                object-fit:contain;
+                object-position:center;
+                background:transparent;
+              }
+              .wemed-carm-visual.has-product-image .carm-category {
+                position:absolute;
+                top:12px;
+                left:12px;
+                z-index:2;
+                margin:0;
+                padding:5px 8px;
+                color:#47515a;
+                background:rgba(255,255,255,.88);
+                border:1px solid rgba(30,40,50,.12);
+                letter-spacing:1.1px;
+              }
+              .wemed-carm-visual.has-product-image .carm-caption { display:none; }
+              .wemed-taikon-grid {
+                display:grid;
+                grid-template-columns:repeat(2,minmax(0,1fr));
+                gap:22px;
+                margin-top:42px;
+              }
+              .wemed-taikon-card {
+                display:flex;
+                min-width:0;
+                flex-direction:column;
+                overflow:hidden;
+                background:linear-gradient(155deg,#12171c,#080a0c);
+                border:1px solid rgba(255,255,255,.09);
+              }
+              .wemed-taikon-visual {
+                position:relative;
+                height:300px;
+                min-height:0;
+                overflow:hidden;
+                background:linear-gradient(145deg,#f7f8f9,#e9edf0);
+                border-bottom:1px solid rgba(255,255,255,.08);
+              }
+              .wemed-taikon-visual img {
+                display:block;
+                width:100%;
+                height:100%;
+                padding:20px;
+                box-sizing:border-box;
+                object-fit:contain;
+                object-position:center;
+              }
+              .wemed-taikon-body { display:flex; flex:1; flex-direction:column; padding:25px; }
+              .wemed-taikon-body .carm-maker {
+                color:#9da8b1;
+                font:600 8px/1.5 "Inter",sans-serif;
+                letter-spacing:1.5px;
+                text-transform:uppercase;
+                margin-bottom:10px;
+              }
+              .wemed-taikon-body h3 {
+                color:#f0ede8;
+                font:500 30px/1.1 "Cormorant Garamond",Georgia,serif;
+                margin:0 0 13px;
+              }
+              .wemed-taikon-body p { color:#9ca3af; font:400 12px/1.8 "Inter",sans-serif; margin:0 0 18px; }
+              .wemed-taikon-body .carm-reference {
+                margin-top:auto;
+                padding-top:14px;
+                border-top:1px solid rgba(255,255,255,.08);
+                color:#c4cbd1;
+                font:600 8px/1.5 "Inter",sans-serif;
+                letter-spacing:1.3px;
+                text-transform:uppercase;
+              }
+              @media (max-width:620px) {
+                .wemed-carm-visual.has-product-image { min-height:205px; }
+                .wemed-taikon-grid { grid-template-columns:1fr; }
+                .wemed-taikon-visual { height:235px; }
+                .wemed-taikon-body { padding:22px; }
+              }'''
+          if css_anchor not in html:
+              raise SystemExit("Could not find WeMed C-arm CSS anchor.")
+          html = html.replace(css_anchor, css_new, 1)
+
+          taikon_section = '''
+              <section class="section" id="taikon-angiography-portfolio" style="border-top:1px solid rgba(255,255,255,0.06);">
+                <div class="section-label">04 — FLOOR-MOUNTED ANGIOGRAPHY SYSTEMS</div>
+                <div class="section-heading">
+                  <h2>Advanced Angiography. <span>Precision Imaging.</span></h2>
+                  <p>Selected floor-mounted digital subtraction angiography platforms for dedicated catheterisation and interventional imaging suites. These systems are presented separately from the mobile Phoenix C-arm range.</p>
+                </div>
+                <div class="wemed-taikon-grid">
+                  <article class="wemed-taikon-card">
+                    <div class="wemed-taikon-visual">
+                      <img src="assets/wemed-taikon-530.webp" alt="WeMed Taikon 530 floor-mounted digital subtraction angiography system" width="''' + str(dimensions["wemed-taikon-530.webp"][0]) + '''" height="''' + str(dimensions["wemed-taikon-530.webp"][1]) + '''" loading="lazy" decoding="async">
+                    </div>
+                    <div class="wemed-taikon-body">
+                      <span class="carm-maker">FLOOR-MOUNTED DSA SYSTEM</span>
+                      <h3>Taikon 530</h3>
+                      <p>A floor-mounted angiography platform with a 7-axis gantry, dynamic flat-panel detector and carbon-fibre floating catheter table. Designed for dedicated interventional imaging suites.</p>
+                      <div class="carm-reference">WE MED · TAIKON 530</div>
+                    </div>
+                  </article>
+                  <article class="wemed-taikon-card">
+                    <div class="wemed-taikon-visual">
+                      <img src="assets/wemed-taikon-540.webp" alt="WeMed Taikon 540 floor-mounted digital subtraction angiography system" width="''' + str(dimensions["wemed-taikon-540.webp"][0]) + '''" height="''' + str(dimensions["wemed-taikon-540.webp"][1]) + '''" loading="lazy" decoding="async">
+                    </div>
+                    <div class="wemed-taikon-body">
+                      <span class="carm-maker">FLOOR-MOUNTED DSA SYSTEM</span>
+                      <h3>Taikon 540</h3>
+                      <p>A floor-mounted angiography platform for interventional diagnosis and treatment, featuring a 7-axis gantry and dynamic flat-panel imaging options.</p>
+                      <div class="carm-reference">WE MED · TAIKON 540</div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+          '''
+          insertion = '    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">\n      <div class="section-label">04 — CLINICAL APPLICATIONS</div>'
+          if insertion not in html:
+              raise SystemExit("Clinical Applications insertion marker not found.")
+          html = html.replace(insertion, taikon_section + '\n\n    <section class="section" style="border-top: 1px solid rgba(255,255,255,0.06);">\n      <div class="section-label">05 — CLINICAL APPLICATIONS</div>', 1)
+
+          html_path.write_text(html, encoding="utf-8")
+          print("HTML update complete. Five individual product images inserted, with separate DSA section.")
+          PY
+
+      - name: Verify image files and page content
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import re
+          html = Path("operating-room-solutions.html").read_text(encoding="utf-8")
+          names = [
+            "wemed-phoenix-100.webp","wemed-phoenix-200.webp","wemed-phoenix-210.webp",
+            "wemed-taikon-530.webp","wemed-taikon-540.webp"
+          ]
+          for name in names:
+              p=Path("assets")/name
+              if not p.exists() or p.stat().st_size > 600000:
+                  raise SystemExit(f"Missing or oversized optimized image: {name}")
+              with Image.open(p) as im:
+                  if im.format != "WEBP":
+                      raise SystemExit(f"Not WebP: {name}")
+              if f"assets/{name}" not in html:
+                  raise SystemExit(f"Image is not referenced in page: {name}")
+          for phrase in ["Phoenix100","Phoenix200","Phoenix210","Taikon 530","Taikon 540","04 — FLOOR-MOUNTED ANGIOGRAPHY SYSTEMS"]:
+              if phrase not in html:
+                  raise SystemExit(f"Missing expected portfolio content: {phrase}")
+          print("Verified five WebP files and individual model cards.")
+          PY
+
+      - name: Commit website image and page updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add operating-room-solutions.html assets/wemed-phoenix-100.webp assets/wemed-phoenix-200.webp assets/wemed-phoenix-210.webp assets/wemed-taikon-530.webp assets/wemed-taikon-540.webp
+          git commit -m "Add official Phoenix and Taikon product imagery in WebP"
+          git push
