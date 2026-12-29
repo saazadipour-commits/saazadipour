@@ -36,6 +36,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from io import BytesIO
+          import shutil
           import subprocess
           import fitz
           from PIL import Image
@@ -137,7 +138,7 @@ jobs:
               y+=42
 
           qr=qrcode.QRCode(version=4,error_correction=qrcode.constants.ERROR_CORRECT_M,box_size=8,border=2)
-          qr.add_data("https://azadipourmedical.com/contact.html")
+          qr.add_data("https://azadipourmedical.com/contact.html#luxuryContactForm")
           qr.make(fit=True)
           qr_img=qr.make_image(fill_color="#12304c",back_color="white").convert("RGB")
           qr_io=BytesIO()
@@ -193,6 +194,11 @@ jobs:
           for old in ["info@smartmann-medical.de","www.smartmann-medical.de","Zur Haidkoppel 4","+49 (0)40 855 001 85"]:
               if old in final_text:
                   raise SystemExit(f"Old contact data was not fully redacted: {old}")
+          final_links=check[-1].get_links()
+          required_uris=["tel:+96891646294","mailto:info@azadipourmedical.com","https://azadipourmedical.com"]
+          for uri in required_uris:
+              if not any(item.get("uri")==uri for item in final_links):
+                  raise SystemExit(f"Missing clickable contact link: {uri}")
 
           outdir=Path("/tmp/smartmann-preview")
           outdir.mkdir()
@@ -210,6 +216,7 @@ jobs:
               "Azadipour Medical phone, email, website and location inserted.\n"
           )
           (outdir/"report.txt").write_text(report,encoding="utf-8")
+          shutil.copy2(candidate,Path("/tmp/SmartMann_HnJ_Catalogue_Azadipour_FINAL.pdf"))
           print("FINAL_QA_REPORT:\n"+report)
           check.close()
           PY
@@ -222,3 +229,12 @@ jobs:
             /tmp/SmartMann_HnJ_Catalogue_Azadipour.pdf
             /tmp/smartmann-preview/*
           retention-days: 2
+
+      - name: Replace repository catalogue with optimized Azadipour version
+        run: |
+          cp /tmp/SmartMann_HnJ_Catalogue_Azadipour_FINAL.pdf assets/1797674072871_362954716_SMM-C1-CA01_Catalogue_English_compressed.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/1797674072871_362954716_SMM-C1-CA01_Catalogue_English_compressed.pdf
+          git commit -m "Update SmartMann catalogue with Azadipour contact details and optimize PDF"
+          git push
