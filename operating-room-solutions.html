@@ -52,8 +52,8 @@
     /* OR Product Cards */
     .or-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
       margin-top: 50px;
     }
     .or-card {
@@ -96,6 +96,49 @@
       text-transform: uppercase;
       color: #8a8f99;
       margin-bottom: 10px;
+    }
+    /* Manufacturer-approved product imagery; lazy-loaded to protect page speed. */
+    .or-card-media.is-product-gallery {
+      height: 220px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      background: radial-gradient(ellipse at 50% 45%, rgba(196,205,214,.12), transparent 62%), linear-gradient(145deg,#151a20,#090b0e 72%);
+    }
+    .or-card-media.is-product-gallery.single {
+      grid-template-columns: 1fr;
+    }
+    .or-card-media.is-product-gallery img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      object-fit: contain;
+      background: rgba(255,255,255,.015);
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .or-model-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 18px;
+    }
+    .or-model-pills span {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 9px;
+      border: 1px solid rgba(184,164,122,.24);
+      color: #cbd1d7;
+      background: rgba(255,255,255,.025);
+      font: 600 9px/1.35 'Inter', sans-serif;
+      letter-spacing: .45px;
+    }
+    .or-portfolio-note {
+      margin: 28px 0 0;
+      color: #89929b;
+      font: 400 11px/1.75 'Inter', sans-serif;
+      text-align: center;
     }
     .or-card-body {
       padding: 30px;
@@ -236,8 +279,8 @@
             "position": 1,
             "item": {
               "@type": "MedicalDevice",
-              "name": "Surgical Tables",
-              "description": "Mobile and stationary operating tables with modular accessories for complex surgical positioning.",
+              "name": "TAB and TABpro Operating Tables",
+              "description": "Operating tables including TABpro 500 and TABpro 600 modular platforms, TAB 300, TAB 400 and TAB 250 models, with model-dependent positioning and imaging options.",
               "purpose": "Surgical positioning"
             }
           },
@@ -246,8 +289,8 @@
             "position": 2,
             "item": {
               "@type": "MedicalDevice",
-              "name": "Examination & Surgical Lights",
-              "description": "LED examination and surgical lighting systems with shadow-free illumination and adjustable color temperature.",
+              "name": "LAM Series Surgical Lights",
+              "description": "LED operating lights including OptiVision and UltraVision, designed for homogeneous, shadow-reduced surgical-field illumination.",
               "purpose": "Surgical illumination"
             }
           },
@@ -256,9 +299,9 @@
             "position": 3,
             "item": {
               "@type": "MedicalDevice",
-              "name": "Intraoperative Imaging Systems",
-              "description": "Mobile and ceiling-mounted C-arms for real-time fluoroscopic imaging during surgical procedures.",
-              "purpose": "Intraoperative imaging"
+              "name": "IG KAM Surgical Field Imaging",
+              "description": "Full HD 1080p and 4K surgical-field imaging, with integrated or independently suspended camera configurations and optional wireless or motorized positioning features.",
+              "purpose": "Surgical-field imaging, documentation and clinical teaching"
             }
           },
           {
@@ -266,9 +309,9 @@
             "position": 4,
             "item": {
               "@type": "MedicalDevice",
-              "name": "Modular Operating Room Integration",
-              "description": "Integrated OR solutions combining tables, lights, and imaging for seamless clinical workflows.",
-              "purpose": "Operating room integration"
+              "name": "WeMed Mobile C-arm X-ray Systems",
+              "description": "Selected Phoenix100, Phoenix200 and Phoenix210 mobile C-arm systems for intraoperative X-ray imaging.",
+              "purpose": "Intraoperative X-ray imaging"
             }
           }
         ]
@@ -350,87 +393,80 @@
     </section>
 
     <section class="section" style="padding-top: 0;">
-      <div class="section-label">02 — PRODUCT PORTFOLIO</div>
+      <div class="section-label">02 — OPERATING ROOM PRODUCT PORTFOLIO</div>
       <div class="section-heading">
-        <h2>Four Pillars. <span>One Integrated Workflow.</span></h2>
-        <p>Each system is designed to integrate seamlessly into your operating room environment, enhancing efficiency and clinical outcomes.</p>
+        <h2>Core Platforms. <span>Clinical Precision.</span></h2>
+        <p>Explore selected operating-room equipment across patient positioning, surgical illumination and surgical-field imaging. Each range is presented by product family and model, with configuration options confirmed for the individual project.</p>
       </div>
 
       <div class="or-grid">
 
         <article class="or-card">
-          <div class="or-card-media">
-            <div class="placeholder-text">
-              <span>Modular Design</span>
-              Surgical Tables
-            </div>
+          <div class="or-card-media is-product-gallery">
+            <img src="https://www.ig-medical.com/assets/img/igm/tabpro-500/01.webp"
+                 alt="TABpro 500 modular operating table" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <img src="https://www.ig-medical.com/assets/img/igm/tabpro-600/03.webp"
+                 alt="TABpro 600 modular operating table" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           </div>
           <div class="or-card-body">
             <span class="or-tag">Patient Positioning</span>
-            <h3>Surgical Tables & Accessories</h3>
-            <p>Mobile and stationary operating tables with modular accessory systems for precise patient positioning across general, orthopedic, and specialized surgeries. Compatible with intraoperative imaging systems.</p>
+            <h3>Operating Tables & Accessories</h3>
+            <p>Modular and electro-hydraulic operating tables designed for stable patient positioning and access across general, orthopaedic and specialist procedures. The TABpro platforms use a six-section tabletop; selected configurations offer carbon-fibre imaging options and procedure-specific supports.</p>
+            <div class="or-model-pills">
+              <span>TABpro 500</span><span>TABpro 600</span><span>TAB 300</span><span>TAB 400</span><span>TAB 250</span>
+            </div>
             <div class="or-specs">
-              <div class="or-spec-item"><span>◆</span> Modular Accessories</div>
-              <div class="or-spec-item"><span>◆</span> High Load Capacity</div>
-              <div class="or-spec-item"><span>◆</span> Radiolucent Tops</div>
+              <div class="or-spec-item"><span>◆</span> TABpro 500: 500 kg stated capacity</div>
+              <div class="or-spec-item"><span>◆</span> TABpro 600: up to 600 kg</div>
+              <div class="or-spec-item"><span>◆</span> 450 mm slide on TABpro 600</div>
             </div>
           </div>
         </article>
 
         <article class="or-card">
-          <div class="or-card-media">
-            <div class="placeholder-text">
-              <span>Shadow-Free Illumination</span>
-              Examination Lights
-            </div>
+          <div class="or-card-media is-product-gallery">
+            <img src="https://www.ig-medical.com/assets/img/igm/lam-ii-series-optivision/01.webp"
+                 alt="OptiVision LED operating light" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <img src="https://www.ig-medical.com/assets/img/igm/lamiii-series-ultra-vision/02.webp"
+                 alt="UltraVision LED operating light" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           </div>
           <div class="or-card-body">
-            <span class="or-tag">Surgical Lighting</span>
-            <h3>Examination & Surgical Lights</h3>
-            <p>LED examination and surgical lighting systems delivering shadow-free illumination with adjustable color temperature and intensity. Designed for optimal visibility during delicate procedures and routine examinations.</p>
+            <span class="or-tag">Surgical Illumination</span>
+            <h3>LED Operating Lights</h3>
+            <p>Operating-light systems developed for homogeneous, shadow-reduced illumination of the surgical field. The range includes adjustable lighting options and distinct optical designs for different operating-room requirements.</p>
+            <div class="or-model-pills">
+              <span>LAM II · OptiVision</span><span>LAM III · UltraVision</span>
+            </div>
             <div class="or-specs">
-              <div class="or-spec-item"><span>◆</span> LED Technology</div>
-              <div class="or-spec-item"><span>◆</span> Adjustable Color Temp</div>
-              <div class="or-spec-item"><span>◆</span> Shadow-Free Optics</div>
+              <div class="or-spec-item"><span>◆</span> LED illumination</div>
+              <div class="or-spec-item"><span>◆</span> Sterilisable handle options</div>
+              <div class="or-spec-item"><span>◆</span> Configurable camera options</div>
             </div>
           </div>
         </article>
 
         <article class="or-card">
-          <div class="or-card-media">
-            <div class="placeholder-text">
-              <span>Mobile X-ray Imaging</span>
-              C-arm Systems
-            </div>
+          <div class="or-card-media is-product-gallery single">
+            <img src="https://www.ig-medical.com/assets/img/igm/ig-kam/02.webp"
+                 alt="Surgical-field imaging camera and operating-room workstation" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           </div>
           <div class="or-card-body">
-            <span class="or-tag">Intraoperative Imaging</span>
-            <h3>Mobile C-arm X-ray Systems</h3>
-            <p>Mobile C-arm X-ray systems for intraoperative imaging. The dedicated portfolio below presents selected WeMed systems for professional hospital enquiries.</p>
-            <a class="or-model-link" href="#mobile-c-arm-portfolio">Explore model range <span>↗</span></a>
-          </div>
-        </article>
-
-        <article class="or-card">
-          <div class="or-card-media">
-            <div class="placeholder-text">
-              <span>Seamless Integration</span>
-              Modular OR
+            <span class="or-tag">Surgical-Field Imaging</span>
+            <h3>Full HD & 4K Imaging Systems</h3>
+            <p>Camera systems for surgical-field visualisation, procedure documentation and clinical teaching. Available formats include 1080p Full HD and 4K, with integrated or independently suspended camera arrangements.</p>
+            <div class="or-model-pills">
+              <span>IG KAM HD</span><span>IG KAM 4K Pro</span><span>Wireless / Auto options</span>
             </div>
-          </div>
-          <div class="or-card-body">
-            <span class="or-tag">OR Integration</span>
-            <h3>Modular Operating Room Solutions</h3>
-            <p>Integrated operating room environments that combine surgical tables, lighting, and imaging into a unified workflow. Designed to reduce setup time and enhance surgical team coordination.</p>
             <div class="or-specs">
-              <div class="or-spec-item"><span>◆</span> Unified Workflow</div>
-              <div class="or-spec-item"><span>◆</span> Custom Configuration</div>
-              <div class="or-spec-item"><span>◆</span> Clinical Efficiency</div>
+              <div class="or-spec-item"><span>◆</span> 1080p Full HD / 4K</div>
+              <div class="or-spec-item"><span>◆</span> Wireless options by configuration</div>
+              <div class="or-spec-item"><span>◆</span> 3-axis motorised positioning on Auto models</div>
             </div>
           </div>
         </article>
 
       </div>
+      <p class="or-portfolio-note">Product specifications, accessories, availability and regulatory status are configuration- and market-dependent. Final details are confirmed against current manufacturer documentation before quotation or supply.</p>
     </section>
 
     <section class="section" id="mobile-c-arm-portfolio" style="border-top: 1px solid rgba(255,255,255,0.06);">
