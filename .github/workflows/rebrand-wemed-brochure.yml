@@ -92,10 +92,10 @@ jobs:
           logo_rect = fitz.Rect((W - logo_w) / 2, H * 0.16, (W + logo_w) / 2, H * 0.16 + logo_h)
           page.insert_image(logo_rect, stream=logo_bytes, keep_proportion=True, overlay=True)
 
-          def centered(text, y, font, size, color, charspace=0):
+          def centered(text, y, font, size, color):
               width = fitz.get_text_length(text, fontname=font, fontsize=size)
               x = (W - width) / 2
-              page.insert_text((x, y), text, fontname=font, fontsize=size, color=color, overlay=True, charspacing=charspace)
+              page.insert_text((x, y), text, fontname=font, fontsize=size, color=color, overlay=True)
 
           short = min(W, H)
           centered("AZADIPOUR MEDICAL", H * 0.16 + logo_h + short * 0.075, "tiro", short * 0.030, white, 1.1)
@@ -130,7 +130,7 @@ jobs:
                   lw = fitz.get_text_length(label, fontname="hebo", fontsize=label_size)
                   vw = fitz.get_text_length(value, fontname="helv", fontsize=value_size)
                   page.insert_text(((rect.x0 + rect.x1 - lw) / 2, y0 + card_h * 0.38),
-                                   label, fontname="hebo", fontsize=label_size, color=accent, overlay=True, charspacing=0.9)
+                                   label, fontname="hebo", fontsize=label_size, color=accent, overlay=True)
                   page.insert_text(((rect.x0 + rect.x1 - vw) / 2, y0 + card_h * 0.70),
                                    value, fontname="helv", fontsize=value_size, color=white, overlay=True)
           else:
