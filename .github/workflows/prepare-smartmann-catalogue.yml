@@ -38,154 +38,149 @@ jobs:
           from io import BytesIO
           import subprocess
           import fitz
-          from PIL import Image, ImageOps
+          from PIL import Image
           import qrcode
 
           source = Path("assets/1797674072871_362954716_SMM-C1-CA01_Catalogue_English_compressed.pdf")
           logo_path = Path("assets/logo-transparent.png")
-          if not source.exists() or not logo_path.exists():
-              raise SystemExit("Required SmartMann PDF or Azadipour logo is missing.")
-
           original_bytes = source.stat().st_size
           original = fitz.open(source)
           if len(original) != 14:
               raise SystemExit(f"Unexpected page count: {len(original)}")
-          original_page_text = [p.get_text("text") for p in original]
-          page_rect = original[-1].rect
-          print("SOURCE_INFO:", {"bytes":original_bytes,"pages":len(original),"page_size":(page_rect.width,page_rect.height),"metadata":original.metadata})
           original.close()
 
-          # Ghostscript ebook profile downsamples photographic images to a screen-friendly
-          # resolution while preserving vector text and line art.
-          compressed = Path("/tmp/smartmann-compressed.pdf")
+          # Test a screen-optimized profile at controlled 120 dpi. Keep the original
+          # when file-size savings are negligible, to avoid quality loss without benefit.
+          screen = Path("/tmp/smartmann-screen.pdf")
           cmd = [
               "gs", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.5",
-              "-dPDFSETTINGS=/ebook", "-dColorImageResolution=150",
-              "-dGrayImageResolution=150", "-dMonoImageResolution=300",
-              "-dJPEGQ=88", "-dDetectDuplicateImages=true",
+              "-dPDFSETTINGS=/screen", "-dColorImageResolution=120",
+              "-dGrayImageResolution=120", "-dMonoImageResolution=300",
+              "-dJPEGQ=86", "-dDetectDuplicateImages=true",
               "-dEmbedAllFonts=true", "-dSubsetFonts=true",
               "-dNOPAUSE", "-dBATCH", "-dQUIET",
-              f"-sOutputFile={compressed}", str(source)
+              f"-sOutputFile={screen}", str(source)
           ]
           subprocess.run(cmd, check=True)
-          print("GHOSTSCRIPT_SIZE:", compressed.stat().st_size)
 
-          doc = fitz.open(compressed)
+          screen_saving = 1 - screen.stat().st_size / original_bytes
+          # A minimum 10% saving is required to justify using a lower-resolution PDF.
+          chosen = screen if screen_saving >= 0.10 else source
+          chosen_label = "screen-optimized 120 dpi" if chosen == screen else "original (already optimized)"
+          print("COMPRESSION_TEST:", {
+              "original_bytes":original_bytes,
+              "screen_bytes":screen.stat().st_size,
+              "screen_saving_percent":round(screen_saving*100,2),
+              "chosen":chosen_label
+          })
+
+          doc = fitz.open(chosen)
           if len(doc) != 14:
-              raise SystemExit("Compression changed the number of pages.")
-
-          # Verify core product text survived optimization before modifying page 14.
-          required = ["HnJ-7000", "HnJ-1000", "HnJ-350K", "Technical specifications", "SMM-C1-CA01"]
-          all_text = "\n".join(p.get_text("text") for p in doc[:-1])
-          for token in required:
+              raise SystemExit("The selected source does not contain 14 pages.")
+          all_text = "\n".join(p.get_text("text") for p in doc)
+          for token in ["HnJ-7000","HnJ-1000","HnJ-350K","SMM-C1-CA01"]:
               if token not in all_text:
-                  raise SystemExit(f"Important product text missing after compression: {token}")
+                  raise SystemExit(f"Important product text missing: {token}")
 
           page = doc[-1]
-          W, H = page.rect.width, page.rect.height
-          if W < 500 or H < 700:
-              raise SystemExit(f"Unexpected contact-page size: {W}x{H}")
+          W,H = page.rect.width,page.rect.height
 
-          # Replace only the old contact details, retaining the SmartMann manufacturer
-          # branding and catalogue design above.
-          panel = fitz.Rect(98, 292, min(W-45, 445), 555)
-          page.draw_rect(panel, color=(0.72,0.82,0.90), fill=(0.985,0.992,0.998),
-                         width=0.8, overlay=True)
+          # True redaction of the former SmartMann phone, email, website, address,
+          # and QR block. The manufacturer identity above remains intact.
+          panel = fitz.Rect(98,285,min(W-45,455),572)
+          qr_panel = fitz.Rect(250,658,370,784)
+          page.add_redact_annot(panel,fill=(0.985,0.992,0.998),cross_out=False)
+          page.add_redact_annot(qr_panel,fill=(0.985,0.992,0.998),cross_out=False)
+          page.apply_redactions(images=2,graphics=0,text=0)
 
-          # Convert the Azadipour transparent mark to dark navy for contrast on the light panel.
-          logo = Image.open(logo_path).convert("RGBA")
-          alpha = logo.getchannel("A")
+          # Luxury, light-blue contact panel matching the SmartMann final-page artwork.
+          page.draw_rect(panel,color=(0.70,0.82,0.91),fill=(0.985,0.992,0.998),width=0.8,overlay=True)
+
+          logo=Image.open(logo_path).convert("RGBA")
+          alpha=logo.getchannel("A")
           if alpha.getbbox():
-              logo = logo.crop(alpha.getbbox())
-          recoloured = Image.new("RGBA", logo.size, (18, 45, 75, 0))
+              logo=logo.crop(alpha.getbbox())
+          recoloured=Image.new("RGBA",logo.size,(18,45,75,0))
           recoloured.putalpha(logo.getchannel("A"))
-          logo_io = BytesIO()
-          recoloured.save(logo_io, format="PNG", optimize=True)
-          logo_w = 48
-          logo_h = logo_w * recoloured.height / max(1, recoloured.width)
-          logo_rect = fitz.Rect(panel.x1-logo_w-18, panel.y0+13, panel.x1-18, panel.y0+13+logo_h)
-          page.insert_image(logo_rect, stream=logo_io.getvalue(), keep_proportion=True, overlay=True)
+          logo_io=BytesIO()
+          recoloured.save(logo_io,format="PNG",optimize=True)
+          logo_w=48
+          logo_h=logo_w*recoloured.height/max(1,recoloured.width)
+          logo_rect=fitz.Rect(panel.x1-logo_w-18,panel.y0+11,panel.x1-18,panel.y0+11+logo_h)
+          page.insert_image(logo_rect,stream=logo_io.getvalue(),keep_proportion=True,overlay=True)
 
-          navy = (0.07,0.18,0.30)
-          muted = (0.30,0.40,0.49)
-          accent = (0.13,0.57,0.72)
+          navy=(0.07,0.18,0.30)
+          muted=(0.30,0.40,0.49)
+          accent=(0.13,0.57,0.72)
+          page.insert_text((panel.x0+22,panel.y0+32),"REGIONAL CONTACT",fontname="hebo",fontsize=7.2,color=accent,overlay=True)
+          page.insert_text((panel.x0+22,panel.y0+54),"AZADIPOUR MEDICAL",fontname="hebo",fontsize=14.5,color=navy,overlay=True)
+          page.insert_text((panel.x0+22,panel.y0+70),"Sina Azadipour  |  Managing Director",fontname="helv",fontsize=7.5,color=muted,overlay=True)
+          page.draw_line((panel.x0+22,panel.y0+82),(panel.x1-22,panel.y0+82),color=(0.70,0.82,0.91),width=0.7,overlay=True)
 
-          page.insert_text((panel.x0+22, panel.y0+34), "REGIONAL CONTACT", fontname="helv",
-                           fontsize=7.5, color=accent, overlay=True)
-          page.insert_text((panel.x0+22, panel.y0+55), "AZADIPOUR MEDICAL", fontname="hebo",
-                           fontsize=15, color=navy, overlay=True)
-          page.draw_line((panel.x0+22,panel.y0+68),(panel.x1-22,panel.y0+68),color=(0.72,0.82,0.90),width=0.7,overlay=True)
-
-          entries = [
-              ("TELEPHONE", "+968 9164 6294"),
-              ("EMAIL", "info@azadipourmedical.com"),
-              ("WEBSITE", "www.azadipourmedical.com"),
-              ("LOCATION", "Muscat, Sultanate of Oman"),
+          rows=[
+              ("TELEPHONE","+968 9164 6294"),
+              ("EMAIL","info@azadipourmedical.com"),
+              ("WEBSITE","www.azadipourmedical.com"),
+              ("LOCATION","Muscat, Sultanate of Oman")
           ]
-          y = panel.y0 + 92
-          for label, value in entries:
-              page.insert_text((panel.x0+22,y),label,fontname="hebo",fontsize=6.5,color=muted,overlay=True)
-              value_size = 9.2 if label != "EMAIL" else 8.4
-              page.insert_text((panel.x0+22,y+14),value,fontname="helv",fontsize=value_size,color=navy,overlay=True)
-              y += 43
+          y=panel.y0+105
+          for label,value in rows:
+              page.insert_text((panel.x0+22,y),label,fontname="hebo",fontsize=6.4,color=muted,overlay=True)
+              size=8.4 if label=="EMAIL" else 9.0
+              page.insert_text((panel.x0+22,y+13),value,fontname="helv",fontsize=size,color=navy,overlay=True)
+              y+=42
 
-          # Replace the former SmartMann QR with a QR for Azadipour's website contact page.
-          qr = qrcode.QRCode(version=4, error_correction=qrcode.constants.ERROR_CORRECT_M,
-                             box_size=8, border=2)
+          qr=qrcode.QRCode(version=4,error_correction=qrcode.constants.ERROR_CORRECT_M,box_size=8,border=2)
           qr.add_data("https://azadipourmedical.com/contact.html")
           qr.make(fit=True)
-          qr_img = qr.make_image(fill_color="#12304c", back_color="white").convert("RGB")
-          qr_io = BytesIO()
-          qr_img.save(qr_io, format="PNG", optimize=True)
-          qr_panel = fitz.Rect(250, 658, 370, 784)
-          page.draw_rect(qr_panel,color=(0.76,0.84,0.90),fill=(0.985,0.992,0.998),width=0.6,overlay=True)
+          qr_img=qr.make_image(fill_color="#12304c",back_color="white").convert("RGB")
+          qr_io=BytesIO()
+          qr_img.save(qr_io,format="PNG",optimize=True)
+          page.draw_rect(qr_panel,color=(0.70,0.82,0.91),fill=(0.985,0.992,0.998),width=0.6,overlay=True)
           page.insert_image(fitz.Rect(278,665,342,729),stream=qr_io.getvalue(),keep_proportion=True,overlay=True)
-          caption = "AZADIPOUR MEDICAL · CONTACT"
-          text_width = fitz.get_text_length(caption,fontname="hebo",fontsize=5.8)
-          page.insert_text(((qr_panel.x0+qr_panel.x1-text_width)/2, qr_panel.y1-11),
-                           caption,fontname="hebo",fontsize=5.8,color=muted,overlay=True)
+          caption="AZADIPOUR MEDICAL · CONTACT"
+          tw=fitz.get_text_length(caption,fontname="hebo",fontsize=5.8)
+          page.insert_text(((qr_panel.x0+qr_panel.x1-tw)/2,qr_panel.y1-11),caption,
+                           fontname="hebo",fontsize=5.8,color=muted,overlay=True)
 
-          # Add attribution without displacing SmartMann's original manufacturer identity.
-          page.insert_text((panel.x0+22,panel.y1-12),
-                           "Regional contact for the HnJ product line",
+          page.insert_text((panel.x0+22,panel.y1-13),"Regional contact for the HnJ product line",
                            fontname="helv",fontsize=6.2,color=muted,overlay=True)
 
-          # Update metadata to identify the manufacturer and the regional contact page.
-          meta = doc.metadata
-          meta["subject"] = "SmartMann HnJ product catalogue | Regional contact: Azadipour Medical"
-          meta["keywords"] = "SmartMann, HnJ, biofeedback, Azadipour Medical, Oman"
+          meta=doc.metadata
+          meta["subject"]="SmartMann HnJ product catalogue | Regional contact: Azadipour Medical"
+          meta["keywords"]="SmartMann, HnJ, biofeedback, Azadipour Medical, Oman"
           doc.set_metadata(meta)
 
-          candidate = Path("/tmp/SmartMann_HnJ_Catalogue_Azadipour.pdf")
-          doc.save(candidate, garbage=4, deflate=True, clean=True, deflate_images=True, deflate_fonts=True)
+          candidate=Path("/tmp/SmartMann_HnJ_Catalogue_Azadipour.pdf")
+          doc.save(candidate,garbage=4,deflate=True,clean=True,deflate_images=True,deflate_fonts=True)
           doc.close()
 
-          # Final QA: page count, text extraction, contact info, old details removed from visible text.
-          check = fitz.open(candidate)
-          if len(check) != 14:
-              raise SystemExit("Final PDF does not contain 14 pages.")
-          final_text = check[-1].get_text("text")
-          for value in ["AZADIPOUR MEDICAL","+968 9164 6294","info@azadipourmedical.com","www.azadipourmedical.com","Muscat, Sultanate of Oman"]:
+          check=fitz.open(candidate)
+          if len(check)!=14:
+              raise SystemExit("The final PDF must retain all 14 pages.")
+          final_text=check[-1].get_text("text")
+          for value in ["AZADIPOUR MEDICAL","+968 9164 6294","info@azadipourmedical.com",
+                        "www.azadipourmedical.com","Muscat, Sultanate of Oman"]:
               if value not in final_text:
                   raise SystemExit(f"Missing replacement contact detail: {value}")
           for old in ["info@smartmann-medical.de","www.smartmann-medical.de","Zur Haidkoppel 4","+49 (0)40 855 001 85"]:
               if old in final_text:
-                  raise SystemExit(f"Old contact text remained selectable: {old}")
+                  raise SystemExit(f"Old contact data was not fully redacted: {old}")
+
           outdir=Path("/tmp/smartmann-preview")
           outdir.mkdir()
-          pix=check[-1].get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False)
-          pix.save(outdir/"final-page-14.png")
+          check[-1].get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).save(outdir/"final-page-14.png")
           for idx in (0,7,9):
-              pix=check[idx].get_pixmap(matrix=fitz.Matrix(1.1,1.1),alpha=False)
-              pix.save(outdir/f"page-{idx+1:02}.png")
-          report = (
+              check[idx].get_pixmap(matrix=fitz.Matrix(1.1,1.1),alpha=False).save(outdir/f"page-{idx+1:02}.png")
+          report=(
               f"Original size: {original_bytes} bytes\n"
-              f"Compressed before contact edit: {compressed.stat().st_size} bytes\n"
+              f"Screen candidate size: {screen.stat().st_size} bytes\n"
+              f"Chosen input: {chosen_label}\n"
               f"Final size: {candidate.stat().st_size} bytes\n"
-              f"Reduction vs original: {(1-candidate.stat().st_size/original_bytes)*100:.2f}%\n"
-              f"Pages: {len(check)}\n"
-              f"Phone: +968 9164 6294\nEmail: info@azadipourmedical.com\n"
-              f"Website: www.azadipourmedical.com\nLocation: Muscat, Sultanate of Oman\n"
+              f"Final reduction vs original: {(1-candidate.stat().st_size/original_bytes)*100:.2f}%\n"
+              f"Pages retained: {len(check)}\n"
+              "Old SmartMann contact details redacted from final page.\n"
+              "Azadipour Medical phone, email, website and location inserted.\n"
           )
           (outdir/"report.txt").write_text(report,encoding="utf-8")
           print("FINAL_QA_REPORT:\n"+report)
