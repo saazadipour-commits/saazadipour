@@ -25,7 +25,7 @@ jobs:
 
       - name: Add a lightweight Azadipour contact page
         run: |
-          python -m pip install --disable-pip-version-check pymupdf pillow
+          python -m pip install --disable-pip-version-check --no-deps PyMuPDF==1.26.7 Pillow
           python - <<'PY'
           from pathlib import Path
           from PIL import Image
@@ -98,12 +98,12 @@ jobs:
               page.insert_text((x, y), text, fontname=font, fontsize=size, color=color, overlay=True)
 
           short = min(W, H)
-          centered("AZADIPOUR MEDICAL", H * 0.16 + logo_h + short * 0.075, "tiro", short * 0.030, white, 1.1)
+          centered("AZADIPOUR MEDICAL", H * 0.16 + logo_h + short * 0.075, "tiro", short * 0.030, white)
           centered("GLOBAL MEDICAL TECHNOLOGY & HOSPITAL SOLUTIONS",
-                   H * 0.16 + logo_h + short * 0.115, "hebo", short * 0.0105, muted, 0.75)
+                   H * 0.16 + logo_h + short * 0.115, "hebo", short * 0.0105, muted)
 
           title_y = H * 0.60
-          centered("CONTACT & PARTNERSHIPS", title_y, "hebo", short * 0.014, accent, 1.45)
+          centered("CONTACT & PARTNERSHIPS", title_y, "hebo", short * 0.014, accent)
           page.draw_line((W * 0.35, title_y + short * 0.035), (W * 0.65, title_y + short * 0.035), color=faint, width=0.7)
           centered("For regional enquiries and partnership coordination",
                    title_y + short * 0.085, "helv", short * 0.013, muted)
@@ -138,13 +138,13 @@ jobs:
               row_gap = short * 0.075
               for i, (label, value) in enumerate(items):
                   y = y0 + i * row_gap
-                  centered(label, y, "hebo", short * 0.010, accent, 1.0)
+                  centered(label, y, "hebo", short * 0.010, accent)
                   centered(value, y + short * 0.028, "helv", short * 0.014, white)
                   if i < 2:
                       page.draw_line((W * 0.28, y + short * 0.043), (W * 0.72, y + short * 0.043), color=faint, width=0.55)
 
           centered("MUSCAT, SULTANATE OF OMAN  |  OMAN  •  GCC  •  INTERNATIONAL",
-                   H - margin * 0.72, "hebo", short * 0.0085, muted, 0.55)
+                   H - margin * 0.72, "hebo", short * 0.0085, muted)
 
           output = Path("/tmp/wemed-brochure-updated.pdf")
           doc.set_metadata({
