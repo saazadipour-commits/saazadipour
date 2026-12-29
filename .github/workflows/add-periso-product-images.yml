@@ -168,47 +168,40 @@ jobs:
               html = html.replace(old, new, 1)
 
           # Add image styling that is scoped to the Periso product cards only.
-          css_anchor = '''    .periso-card-media .placeholder-text span {
-      display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #8a8f99;
-      margin-bottom: 10px;
-    }'''
-          css_new = css_anchor + '''
-    .periso-card-media.has-product-image {
-      box-sizing: border-box;
-      width: 100%;
-      height: 240px;
-      min-height: 0;
-      max-height: 240px;
-      padding: 14px;
-      overflow: hidden;
-      isolation: isolate;
-      background: linear-gradient(145deg,#f5f6f7,#e9edef);
-    }
-    .periso-card-media.has-product-image > img {
-      display: block;
-      box-sizing: border-box;
-      width: 100%;
-      height: 100% !important;
-      min-width: 0;
-      min-height: 0 !important;
-      max-width: 100%;
-      max-height: 100% !important;
-      object-fit: contain;
-      object-position: center center;
-      background: transparent;
-    }
-    @media (max-width: 650px) {
-      .periso-card-media.has-product-image {
-        height: 215px;
-        max-height: 215px;
-        padding: 12px;
-      }
-    }'''
+          css_anchor = "    .periso-card-media .placeholder-text span {"
+          css_new = css_anchor + (
+              "\n    .periso-card-media.has-product-image {"
+              "\n      box-sizing: border-box;"
+              "\n      width: 100%;"
+              "\n      height: 240px;"
+              "\n      min-height: 0;"
+              "\n      max-height: 240px;"
+              "\n      padding: 14px;"
+              "\n      overflow: hidden;"
+              "\n      isolation: isolate;"
+              "\n      background: linear-gradient(145deg,#f5f6f7,#e9edef);"
+              "\n    }"
+              "\n    .periso-card-media.has-product-image > img {"
+              "\n      display: block;"
+              "\n      box-sizing: border-box;"
+              "\n      width: 100%;"
+              "\n      height: 100% !important;"
+              "\n      min-width: 0;"
+              "\n      min-height: 0 !important;"
+              "\n      max-width: 100%;"
+              "\n      max-height: 100% !important;"
+              "\n      object-fit: contain;"
+              "\n      object-position: center center;"
+              "\n      background: transparent;"
+              "\n    }"
+              "\n    @media (max-width: 650px) {"
+              "\n      .periso-card-media.has-product-image {"
+              "\n        height: 215px;"
+              "\n        max-height: 215px;"
+              "\n        padding: 12px;"
+              "\n      }"
+              "\n    }"
+          )
           if css_anchor not in html:
               raise SystemExit("Could not find Periso card CSS anchor; no page write performed.")
           html = html.replace(css_anchor, css_new, 1)
