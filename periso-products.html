@@ -94,19 +94,34 @@
       padding: 20px;
     }
     .periso-card-media .placeholder-text span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8a8f99;
+      margin-bottom: 10px;
+    }
+
+    /* Fixed, responsive image stage for each Periso device. */
     .periso-card-media.has-product-image {
       box-sizing: border-box;
+      display: flex;
+      flex: 0 0 210px;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      height: 240px;
-      min-height: 0;
-      max-height: 240px;
-      padding: 14px;
+      height: 210px;
+      min-height: 210px;
+      max-height: 210px;
+      padding: 12px;
       overflow: hidden;
-      isolation: isolate;
-      background: linear-gradient(145deg,#f5f6f7,#e9edef);
+      background: #f3f5f6;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .periso-card-media.has-product-image > img {
       display: block;
+      flex: 0 0 100%;
       box-sizing: border-box;
       width: 100%;
       height: 100% !important;
@@ -120,19 +135,14 @@
     }
     @media (max-width: 650px) {
       .periso-card-media.has-product-image {
-        height: 215px;
-        max-height: 215px;
-        padding: 12px;
+        flex-basis: 172px;
+        height: 172px;
+        min-height: 172px;
+        max-height: 172px;
+        padding: 10px;
       }
     }
-      display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #8a8f99;
-      margin-bottom: 10px;
-    }
+
     .periso-card-body {
       padding: 30px;
       display: flex;
@@ -441,7 +451,7 @@
         <!-- CTU MEGA 20 -->
         <article class="periso-card">
           <div class="periso-card-media has-product-image">
-            <img src="assets/periso-ctu-mega-20.webp?v=20261229-2043" alt="PERISO CTU MEGA 20 diamagnetic therapy pump" width="774" height="1200" loading="lazy" decoding="async">
+            <img src="assets/periso-ctu-mega-20.webp?v=20261229-2048" alt="PERISO CTU MEGA 20 diamagnetic therapy pump" width="774" height="1200" loading="lazy" decoding="async">
           </div>
           <div class="periso-card-body">
             <span class="periso-tag">Physiotherapy & Regeneration</span>
@@ -458,7 +468,7 @@
         <!-- CTU SHOCK WAVE -->
         <article class="periso-card">
           <div class="periso-card-media has-product-image">
-            <img src="assets/periso-ctu-s-wave.webp?v=20261229-2043" alt="PERISO CTU S Wave diamagnetic shock wave therapy system" width="699" height="1024" loading="lazy" decoding="async">
+            <img src="assets/periso-ctu-s-wave.webp?v=20261229-2048" alt="PERISO CTU S Wave diamagnetic shock wave therapy system" width="699" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="periso-card-body">
             <span class="periso-tag">Pain Therapy & Orthopedics</span>
@@ -475,7 +485,7 @@
         <!-- CTU V-WAVE -->
         <article class="periso-card">
           <div class="periso-card-media has-product-image">
-            <img src="assets/periso-ctu-v-wave.webp?v=20261229-2043" alt="PERISO CTU V Wave mechanical vibration therapy system" width="482" height="807" loading="lazy" decoding="async">
+            <img src="assets/periso-ctu-v-wave.webp?v=20261229-2048" alt="PERISO CTU V Wave mechanical vibration therapy system" width="482" height="807" loading="lazy" decoding="async">
           </div>
           <div class="periso-card-body">
             <span class="periso-tag">Neuromuscular Stimulation</span>
