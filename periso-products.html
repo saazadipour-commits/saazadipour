@@ -91,6 +91,37 @@
       padding: 20px;
     }
     .periso-card-media .placeholder-text span {
+    .periso-card-media.has-product-image {
+      box-sizing: border-box;
+      width: 100%;
+      height: 240px;
+      min-height: 0;
+      max-height: 240px;
+      padding: 14px;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(145deg,#f5f6f7,#e9edef);
+    }
+    .periso-card-media.has-product-image > img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100% !important;
+      min-width: 0;
+      min-height: 0 !important;
+      max-width: 100%;
+      max-height: 100% !important;
+      object-fit: contain;
+      object-position: center center;
+      background: transparent;
+    }
+    @media (max-width: 650px) {
+      .periso-card-media.has-product-image {
+        height: 215px;
+        max-height: 215px;
+        padding: 12px;
+      }
+    }
       display: block;
       font-family: 'Inter', sans-serif;
       font-size: 10px;
@@ -406,11 +437,8 @@
 
         <!-- CTU MEGA 20 -->
         <article class="periso-card">
-          <div class="periso-card-media">
-            <div class="placeholder-text">
-              <span>Diamagnetic Pump</span>
-              CTU MEGA 20
-            </div>
+          <div class="periso-card-media has-product-image">
+            <img src="assets/periso-ctu-mega-20.webp" alt="PERISO CTU MEGA 20 diamagnetic therapy pump" width="774" height="1200" loading="lazy" decoding="async">
           </div>
           <div class="periso-card-body">
             <span class="periso-tag">Physiotherapy & Regeneration</span>
@@ -426,11 +454,8 @@
 
         <!-- CTU SHOCK WAVE -->
         <article class="periso-card">
-          <div class="periso-card-media">
-            <div class="placeholder-text">
-              <span>Focal Shockwave</span>
-              CTU SHOCK WAVE
-            </div>
+          <div class="periso-card-media has-product-image">
+            <img src="assets/periso-ctu-s-wave.webp" alt="PERISO CTU S Wave diamagnetic shock wave therapy system" width="699" height="1024" loading="lazy" decoding="async">
           </div>
           <div class="periso-card-body">
             <span class="periso-tag">Pain Therapy & Orthopedics</span>
@@ -446,11 +471,8 @@
 
         <!-- CTU V-WAVE -->
         <article class="periso-card">
-          <div class="periso-card-media">
-            <div class="placeholder-text">
-              <span>Selective Vibration</span>
-              CTU V-WAVE
-            </div>
+          <div class="periso-card-media has-product-image">
+            <img src="assets/periso-ctu-v-wave.webp" alt="PERISO CTU V Wave mechanical vibration therapy system" width="482" height="807" loading="lazy" decoding="async">
           </div>
           <div class="periso-card-body">
             <span class="periso-tag">Neuromuscular Stimulation</span>
