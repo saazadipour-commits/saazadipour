@@ -128,6 +128,12 @@ jobs:
               page.insert_text((panel.x0+22,y),label,fontname="hebo",fontsize=6.4,color=muted,overlay=True)
               size=8.4 if label=="EMAIL" else 9.0
               page.insert_text((panel.x0+22,y+13),value,fontname="helv",fontsize=size,color=navy,overlay=True)
+              if label == "TELEPHONE":
+                  page.insert_link({"kind":fitz.LINK_URI,"from":fitz.Rect(panel.x0+18,y+1,panel.x0+190,y+18),"uri":"tel:+96891646294"})
+              elif label == "EMAIL":
+                  page.insert_link({"kind":fitz.LINK_URI,"from":fitz.Rect(panel.x0+18,y+1,panel.x0+260,y+18),"uri":"mailto:info@azadipourmedical.com"})
+              elif label == "WEBSITE":
+                  page.insert_link({"kind":fitz.LINK_URI,"from":fitz.Rect(panel.x0+18,y+1,panel.x0+260,y+18),"uri":"https://azadipourmedical.com"})
               y+=42
 
           qr=qrcode.QRCode(version=4,error_correction=qrcode.constants.ERROR_CORRECT_M,box_size=8,border=2)
@@ -154,6 +160,27 @@ jobs:
           candidate=Path("/tmp/SmartMann_HnJ_Catalogue_Azadipour.pdf")
           doc.save(candidate,garbage=4,deflate=True,clean=True,deflate_images=True,deflate_fonts=True)
           doc.close()
+
+          # Recompress after editing. This captures newly inserted QR/logo assets and
+          # removes any extra stream overhead introduced by the PDF editing pass.
+          post_gs=Path("/tmp/SmartMann_HnJ_Catalogue_Azadipour_optimized.pdf")
+          post_cmd=[
+              "gs","-sDEVICE=pdfwrite","-dCompatibilityLevel=1.5",
+              "-dPDFSETTINGS=/ebook","-dColorImageResolution=150",
+              "-dGrayImageResolution=150","-dMonoImageResolution=300",
+              "-dJPEGQ=88","-dDetectDuplicateImages=true",
+              "-dEmbedAllFonts=true","-dSubsetFonts=true",
+              "-dNOPAUSE","-dBATCH","-dQUIET",
+              f"-sOutputFile={post_gs}",str(candidate)
+          ]
+          subprocess.run(post_cmd,check=True)
+          if post_gs.stat().st_size < candidate.stat().st_size:
+              candidate=post_gs
+          print("POST_EDIT_COMPRESSION:", {
+              "edited_bytes":candidate.stat().st_size if candidate==post_gs else Path("/tmp/SmartMann_HnJ_Catalogue_Azadipour.pdf").stat().st_size,
+              "optimized_bytes":post_gs.stat().st_size,
+              "selected":candidate.name
+          })
 
           check=fitz.open(candidate)
           if len(check)!=14:
