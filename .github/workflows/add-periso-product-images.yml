@@ -1,0 +1,250 @@
+name: Add official Periso product images
+
+on:
+  push:
+    paths:
+      - ".github/workflows/add-periso-product-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-periso-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image tools
+        run: python -m pip install --disable-pip-version-check Pillow requests PyMuPDF==1.26.7
+
+      - name: Download official Periso images and optimize as WebP
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          import requests
+          import fitz
+          from PIL import Image, ImageOps
+
+          assets = Path("assets")
+          assets.mkdir(exist_ok=True)
+          session = requests.Session()
+          session.headers.update({
+              "User-Agent": "Mozilla/5.0 (compatible; AzadipourMedicalProductMedia/1.0; +https://azadipourmedical.com)",
+              "Referer": "https://www.periso.ch/"
+          })
+
+          sources = {
+              "periso-ctu-mega-20.webp": "https://www.periso.ch/wp-content/uploads/2024/11/CTU-Mega20-intera-2.jpg",
+              "periso-ctu-s-wave.webp": "https://www.periso.ch/wp-content/uploads/2026/09/CTUSWave2-1397x2048-1-699x1024.jpg",
+          }
+
+          def download(url):
+              response = session.get(url, timeout=60)
+              response.raise_for_status()
+              if not response.headers.get("Content-Type", "").lower().startswith("image/"):
+                  raise SystemExit(f"Official Periso source did not return an image: {url}")
+              return response.content
+
+          report = []
+          dimensions = {}
+          for filename, url in sources.items():
+              raw = download(url)
+              im = ImageOps.exif_transpose(Image.open(BytesIO(raw)))
+              im.load()
+              if max(im.size) > 1400:
+                  scale = 1400 / max(im.size)
+                  im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.Resampling.LANCZOS)
+              if im.mode not in ("RGB", "RGBA"):
+                  im = im.convert("RGB")
+              out = assets / filename
+              im.save(out, "WEBP", quality=83, method=6)
+              with Image.open(out) as check:
+                  check.verify()
+              dimensions[filename] = (im.width, im.height)
+              report.append({"file":filename,"source_bytes":len(raw),"webp_bytes":out.stat().st_size,"dimensions":im.size})
+
+          # CTU V-WAVE image: extract the largest product photograph from the
+          # manufacturer's own English catalogue, page 20 (zero-based page 19).
+          pdf_url = "https://www.periso.ch/wp-content/uploads/Brochures/CTU%20MEGA%2020_ENG.pdf"
+          pdf_response = session.get(pdf_url, timeout=90)
+          pdf_response.raise_for_status()
+          if "pdf" not in pdf_response.headers.get("Content-Type", "").lower() and not pdf_response.content.startswith(b"%PDF"):
+              raise SystemExit("Periso official catalogue download was not a valid PDF.")
+          doc = fitz.open(stream=pdf_response.content, filetype="pdf")
+          if len(doc) <= 19:
+              raise SystemExit("The official Periso catalogue does not contain the expected CTU V-WAVE page.")
+          page = doc[19]
+          candidates = []
+          seen = set()
+          for image_info in page.get_images(full=True):
+              xref = image_info[0]
+              if xref in seen:
+                  continue
+              seen.add(xref)
+              rects = page.get_image_rects(xref, transform=False)
+              if not rects:
+                  continue
+              rect = max(rects, key=lambda r: r.width * r.height)
+              area = rect.width * rect.height
+              if area < 15000:
+                  continue
+              extracted = doc.extract_image(xref)
+              if not extracted or not extracted.get("image"):
+                  continue
+              try:
+                  sample = Image.open(BytesIO(extracted["image"]))
+                  if sample.width < 260 or sample.height < 220:
+                      continue
+                  candidates.append((area, xref, extracted["image"], sample.size))
+              except Exception:
+                  continue
+          doc.close()
+          if not candidates:
+              raise SystemExit("Could not extract a suitable CTU V-WAVE product photograph from the official catalogue.")
+          # The largest raster image on the CTU V-WAVE page is the full device photograph.
+          candidates.sort(key=lambda item: item[0], reverse=True)
+          _, selected_xref, raw, selected_size = candidates[0]
+          vwave = ImageOps.exif_transpose(Image.open(BytesIO(raw)))
+          vwave.load()
+          if max(vwave.size) > 1400:
+              scale = 1400 / max(vwave.size)
+              vwave = vwave.resize((max(1, round(vwave.width * scale)), max(1, round(vwave.height * scale))), Image.Resampling.LANCZOS)
+          if vwave.mode not in ("RGB", "RGBA"):
+              vwave = vwave.convert("RGB")
+          vwave_path = assets / "periso-ctu-v-wave.webp"
+          vwave.save(vwave_path, "WEBP", quality=83, method=6)
+          with Image.open(vwave_path) as check:
+              check.verify()
+          dimensions["periso-ctu-v-wave.webp"] = (vwave.width, vwave.height)
+          report.append({
+              "file":"periso-ctu-v-wave.webp",
+              "source":"Official Periso CTU MEGA 20 English catalogue, CTU V-WAVE page",
+              "source_bytes":len(raw),
+              "webp_bytes":vwave_path.stat().st_size,
+              "dimensions":vwave.size,
+              "source_image_xref":selected_xref,
+              "candidate_images_on_page":len(candidates)
+          })
+
+          # Replace only the three existing image placeholders. Product copy is preserved.
+          html_path = Path("periso-products.html")
+          html = html_path.read_text(encoding="utf-8")
+          replacements = [
+              (
+                  '<div class="periso-card-media">\n            <div class="placeholder-text">\n              <span>Diamagnetic Pump</span>\n              CTU MEGA 20\n            </div>\n          </div>',
+                  "periso-ctu-mega-20.webp",
+                  "PERISO CTU MEGA 20 diamagnetic therapy pump"
+              ),
+              (
+                  '<div class="periso-card-media">\n            <div class="placeholder-text">\n              <span>Focal Shockwave</span>\n              CTU SHOCK WAVE\n            </div>\n          </div>',
+                  "periso-ctu-s-wave.webp",
+                  "PERISO CTU S Wave diamagnetic shock wave therapy system"
+              ),
+              (
+                  '<div class="periso-card-media">\n            <div class="placeholder-text">\n              <span>Selective Vibration</span>\n              CTU V-WAVE\n            </div>\n          </div>',
+                  "periso-ctu-v-wave.webp",
+                  "PERISO CTU V Wave mechanical vibration therapy system"
+              )
+          ]
+          for old, filename, alt in replacements:
+              if old not in html:
+                  raise SystemExit(f"Could not find exact original image placeholder for {filename}; no page write performed.")
+              width, height = dimensions[filename]
+              new = (
+                  '<div class="periso-card-media has-product-image">\n'
+                  f'            <img src="assets/{filename}" alt="{alt}" width="{width}" height="{height}" loading="lazy" decoding="async">\n'
+                  '          </div>'
+              )
+              html = html.replace(old, new, 1)
+
+          # Add image styling that is scoped to the Periso product cards only.
+          css_anchor = '''    .periso-card-media .placeholder-text span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8a8f99;
+      margin-bottom: 10px;
+    }'''
+          css_new = css_anchor + '''
+    .periso-card-media.has-product-image {
+      box-sizing: border-box;
+      width: 100%;
+      height: 240px;
+      min-height: 0;
+      max-height: 240px;
+      padding: 14px;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(145deg,#f5f6f7,#e9edef);
+    }
+    .periso-card-media.has-product-image > img {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100% !important;
+      min-width: 0;
+      min-height: 0 !important;
+      max-width: 100%;
+      max-height: 100% !important;
+      object-fit: contain;
+      object-position: center center;
+      background: transparent;
+    }
+    @media (max-width: 650px) {
+      .periso-card-media.has-product-image {
+        height: 215px;
+        max-height: 215px;
+        padding: 12px;
+      }
+    }'''
+          if css_anchor not in html:
+              raise SystemExit("Could not find Periso card CSS anchor; no page write performed.")
+          html = html.replace(css_anchor, css_new, 1)
+          html_path.write_text(html, encoding="utf-8")
+          print("PERISO_WEBP_REPORT:", report)
+          print("PERISO_IMAGE_DIMENSIONS:", dimensions)
+          print("PERISO_HTML_UPDATED: 3 product placeholders replaced; product descriptions and technical copy preserved.")
+          PY
+
+      - name: Verify WebP assets and page references
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          html = Path("periso-products.html").read_text(encoding="utf-8")
+          names = ["periso-ctu-mega-20.webp","periso-ctu-s-wave.webp","periso-ctu-v-wave.webp"]
+          for name in names:
+              p=Path("assets")/name
+              if not p.exists() or p.stat().st_size > 500000:
+                  raise SystemExit(f"Missing or oversized Periso WebP file: {name}")
+              with Image.open(p) as im:
+                  if im.format != "WEBP":
+                      raise SystemExit(f"File is not WebP: {name}")
+              if f"assets/{name}" not in html:
+                  raise SystemExit(f"Product page does not reference {name}")
+          if html.count('class="periso-card-media has-product-image"') != 3:
+              raise SystemExit("The Periso page must contain exactly three individual product image frames.")
+          if "placeholder-text" in html[html.find("<!-- PRODUCT CARDS -->"):html.find("<!-- CLINICAL INDICATIONS -->")]:
+              raise SystemExit("At least one product placeholder remains.")
+          print("Verified three separate optimized WebP product images and preserved product cards.")
+          PY
+
+      - name: Commit Periso page and images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add periso-products.html assets/periso-ctu-mega-20.webp assets/periso-ctu-s-wave.webp assets/periso-ctu-v-wave.webp
+          git commit -m "Add official Periso product photos in optimized WebP"
+          git push
