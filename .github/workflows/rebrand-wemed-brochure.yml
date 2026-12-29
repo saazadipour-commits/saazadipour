@@ -1,0 +1,196 @@
+name: Add Azadipour contact page to WeMed brochure
+
+on:
+  push:
+    paths:
+      - ".github/workflows/rebrand-wemed-brochure.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-brochure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Prepare PDF tools
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Add a lightweight Azadipour contact page
+        run: |
+          python -m pip install --disable-pip-version-check pymupdf pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import fitz
+          import io
+          import os
+
+          pdf_path = Path("assets/wemed-brochure.pdf")
+          logo_path = Path("assets/logo-transparent.png")
+          if not pdf_path.is_file() or not logo_path.is_file():
+              raise SystemExit("Required WeMed brochure or Azadipour logo asset is missing.")
+
+          original_size = pdf_path.stat().st_size
+          doc = fitz.open(pdf_path)
+          if len(doc) == 0:
+              raise SystemExit("The current WeMed brochure is empty.")
+
+          original_page_count = len(doc)
+          original_text = [p.get_text("text") for p in doc]
+          last = doc[-1]
+          W, H = float(last.rect.width), float(last.rect.height)
+          if W <= 0 or H <= 0:
+              raise SystemExit("Could not determine the brochure page dimensions.")
+
+          # Crop the transparent logo bounds and downsample it before embedding.
+          logo = Image.open(logo_path).convert("RGBA")
+          alpha = logo.getchannel("A")
+          bbox = alpha.getbbox()
+          if bbox:
+              logo = logo.crop(bbox)
+          max_logo_px = 720
+          if logo.width > max_logo_px:
+              new_h = max(1, round(logo.height * max_logo_px / logo.width))
+              logo = logo.resize((max_logo_px, new_h), Image.Resampling.LANCZOS)
+          logo_io = io.BytesIO()
+          logo.save(logo_io, format="PNG", optimize=True, compress_level=9)
+          logo_bytes = logo_io.getvalue()
+
+          # Add one matching-size back-cover page. Existing product pages are not edited.
+          page = doc.new_page(width=W, height=H)
+          page.draw_rect(page.rect, color=None, fill=(0.025, 0.032, 0.041), overlay=True)
+
+          margin = min(W, H) * 0.075
+          accent = (0.72, 0.76, 0.80)
+          muted = (0.61, 0.65, 0.70)
+          white = (0.94, 0.95, 0.96)
+          faint = (0.22, 0.25, 0.29)
+
+          # Fine silver frame and restrained accent rules.
+          frame = fitz.Rect(margin, margin, W - margin, H - margin)
+          page.draw_rect(frame, color=faint, width=0.65)
+          page.draw_line((margin, margin + 10), (margin + min(W * 0.18, 110), margin + 10), color=accent, width=1.15)
+
+          # Logo sizing is responsive to the original brochure's page proportions.
+          max_logo_w = W * 0.43
+          max_logo_h = H * 0.25
+          ratio = logo.width / max(1, logo.height)
+          logo_w = min(max_logo_w, max_logo_h * ratio)
+          logo_h = logo_w / ratio
+          logo_rect = fitz.Rect((W - logo_w) / 2, H * 0.16, (W + logo_w) / 2, H * 0.16 + logo_h)
+          page.insert_image(logo_rect, stream=logo_bytes, keep_proportion=True, overlay=True)
+
+          def centered(text, y, font, size, color, charspace=0):
+              width = fitz.get_text_length(text, fontname=font, fontsize=size)
+              x = (W - width) / 2
+              page.insert_text((x, y), text, fontname=font, fontsize=size, color=color, overlay=True, charspacing=charspace)
+
+          short = min(W, H)
+          centered("AZADIPOUR MEDICAL", H * 0.16 + logo_h + short * 0.075, "tiro", short * 0.030, white, 1.1)
+          centered("GLOBAL MEDICAL TECHNOLOGY & HOSPITAL SOLUTIONS",
+                   H * 0.16 + logo_h + short * 0.115, "hebo", short * 0.0105, muted, 0.75)
+
+          title_y = H * 0.60
+          centered("CONTACT & PARTNERSHIPS", title_y, "hebo", short * 0.014, accent, 1.45)
+          page.draw_line((W * 0.35, title_y + short * 0.035), (W * 0.65, title_y + short * 0.035), color=faint, width=0.7)
+          centered("For regional enquiries and partnership coordination",
+                   title_y + short * 0.085, "helv", short * 0.013, muted)
+
+          items = [
+              ("EMAIL", "info@azadipourmedical.com"),
+              ("WEBSITE", "www.azadipourmedical.com"),
+              ("TELEPHONE", "+968 9164 6294"),
+          ]
+          is_landscape = W / H > 1.18
+          if is_landscape:
+              gap = W * 0.018
+              card_w = (W * 0.76 - gap * 2) / 3
+              card_h = short * 0.115
+              total_w = card_w * 3 + gap * 2
+              x0 = (W - total_w) / 2
+              y0 = H * 0.69
+              for i, (label, value) in enumerate(items):
+                  x = x0 + i * (card_w + gap)
+                  rect = fitz.Rect(x, y0, x + card_w, y0 + card_h)
+                  page.draw_rect(rect, color=faint, fill=(0.045, 0.055, 0.068), width=0.55, overlay=True)
+                  label_size = short * 0.009
+                  value_size = min(short * 0.011, card_w * 0.075)
+                  lw = fitz.get_text_length(label, fontname="hebo", fontsize=label_size)
+                  vw = fitz.get_text_length(value, fontname="helv", fontsize=value_size)
+                  page.insert_text(((rect.x0 + rect.x1 - lw) / 2, y0 + card_h * 0.38),
+                                   label, fontname="hebo", fontsize=label_size, color=accent, overlay=True, charspacing=0.9)
+                  page.insert_text(((rect.x0 + rect.x1 - vw) / 2, y0 + card_h * 0.70),
+                                   value, fontname="helv", fontsize=value_size, color=white, overlay=True)
+          else:
+              y0 = H * 0.70
+              row_gap = short * 0.075
+              for i, (label, value) in enumerate(items):
+                  y = y0 + i * row_gap
+                  centered(label, y, "hebo", short * 0.010, accent, 1.0)
+                  centered(value, y + short * 0.028, "helv", short * 0.014, white)
+                  if i < 2:
+                      page.draw_line((W * 0.28, y + short * 0.043), (W * 0.72, y + short * 0.043), color=faint, width=0.55)
+
+          centered("MUSCAT, SULTANATE OF OMAN  |  OMAN  •  GCC  •  INTERNATIONAL",
+                   H - margin * 0.72, "hebo", short * 0.0085, muted, 0.55)
+
+          output = Path("/tmp/wemed-brochure-updated.pdf")
+          doc.set_metadata({
+              "title": "WeMed Official Brochure",
+              "author": "WeMed Medical | Azadipour Medical",
+              "subject": "WeMed product information with Azadipour Medical contact page",
+          })
+          doc.save(output, garbage=4, deflate=True, clean=True)
+          doc.close()
+
+          # Re-open and verify page count, preserved source text, and file-size impact.
+          check = fitz.open(output)
+          if len(check) != original_page_count + 1:
+              raise SystemExit("Page-count verification failed.")
+          if [p.get_text("text") for p in check[:-1]] != original_text:
+              raise SystemExit("Source-page text verification failed; original content changed.")
+          new_size = output.stat().st_size
+          growth = (new_size - original_size) / max(1, original_size) * 100
+          if growth > 12:
+              raise SystemExit(f"File grew by {growth:.1f}%; refusing to replace the website asset.")
+          # Save the new-page preview and file-size report as a workflow artifact for QA.
+          pix = check[-1].get_pixmap(matrix=fitz.Matrix(1.4, 1.4), alpha=False)
+          pix.save("/tmp/wemed-contact-page-preview.png")
+          Path("/tmp/wemed-brochure-size.txt").write_text(
+              f"Original: {original_size} bytes\\nUpdated: {new_size} bytes\\nGrowth: {growth:.2f}%\\n"
+              f"Original pages: {original_page_count}\\nUpdated pages: {len(check)}\\n",
+              encoding="utf-8"
+          )
+          check.close()
+          os.replace(output, pdf_path)
+          print(f"Verified brochure: {original_page_count} original pages preserved; one contact page appended; size growth {growth:.2f}%.")
+          PY
+
+      - name: Upload QA preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: wemed-brochure-qa
+          path: |
+            /tmp/wemed-contact-page-preview.png
+            /tmp/wemed-brochure-size.txt
+          retention-days: 7
+
+      - name: Commit the updated brochure
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/wemed-brochure.pdf
+          if git diff --cached --quiet; then
+            echo "No brochure changes to commit."
+            exit 0
+          fi
+          git commit -m "Update WeMed brochure with Azadipour contact back cover [skip ci]"
+          git push
