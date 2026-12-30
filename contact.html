@@ -358,6 +358,31 @@
       const urlParams = new URLSearchParams(window.location.search);
       const inquiryType = urlParams.get('inquiry');
 
+      // SmartMann catalogue requests from the Pelvic Floor & Biofeedback page.
+      if (inquiryType === 'smartmann-catalogue' && form) {
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+        const contextPanel = document.getElementById('inquiryContextPanel');
+        const contextKicker = contextPanel ? contextPanel.querySelector('.inquiry-context-kicker') : null;
+        const contextTitle = document.getElementById('inquiryContextTitle');
+        const contextDescription = document.getElementById('inquiryContextDescription');
+        const formSubject = document.getElementById('formSubject');
+        const enquirySource = document.getElementById('enquirySource');
+
+        if (subjectInput) subjectInput.value = 'SmartMann HnJ Product Catalogue Request';
+        if (messageInput) {
+          messageInput.placeholder = 'Please tell us your organisation, facility type and any specific SmartMann HnJ product information you require...';
+        }
+        if (contextKicker) contextKicker.textContent = 'CATALOGUE REQUEST · SMARTMANN';
+        if (contextTitle) contextTitle.textContent = 'Request the SmartMann HnJ Product Catalogue';
+        if (contextDescription) {
+          contextDescription.textContent = 'Please complete this form to request the official English SmartMann HnJ product-line catalogue. Include any relevant facility or project details. Our team will review your request and contact you.';
+        }
+        if (formSubject) formSubject.value = 'SmartMann HnJ Catalogue Request | Azadipour Medical';
+        if (enquirySource) enquirySource.value = 'Pelvic Floor & Biofeedback Page — SmartMann Catalogue Request';
+        if (contextPanel) contextPanel.hidden = false;
+      }
+
       // Contextual routing from the Investor Relations page.
       // The form remains editable and is submitted through the existing Formspree handler.
       if (inquiryType === 'strategic-investment' && form) {
